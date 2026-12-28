@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yuumB/SZOc/bqNrxig5Ofap9a8ids66TYVpZu1yF2nw=' 'sha256-6kpOC6d1Mu6DLH+IHE1tjrP/OoWxmKSLRG2GomIVnJI=' 'sha256-ubJQYb6kUE2WAwkG14/l85BkEI2RDSie99krWrAjRq8='; style-src 'sha256-dBBUZj8WxE8B6W7FbnEBmuvUKlluHJVZNoZDuJ3kIf4=' 'sha256-3YoEnHQh0yX8KdSzrLSBFE5FilKMgdZrRPxvv8UPecM=' 'sha256-8bn90N7OAZxlVxQPbjt8dbU4H0TNyzKI7rQPe5OFtaE=' 'sha256-j2W7nsA2RCkYQoKbAjhE/J548CK/xZyhamE+VtUUf4I=' 'sha256-XpA7rY5nwkbpws51gCJ3C/ZkK9NldCoVawtiJChmp7E=' 'sha256-9LSBLDVg+VwxuTQic5j1Q2dPhDbGdeE+pUZRxIHuFkI=' 'sha256-euWrxTHc1FzLBkgKkfoLOz5FHpW5PqNxrVfqP4dIOR8=' 'sha256-QOmHywwJ3/SD3q3YF+6aIOkg2fC+dGLkVRxcjCo/AOQ=' 'sha256-4u6vhI+w9UnvmsFKfxQm2HO9JJnID1SzB0Yg4tVxqR8=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yuumB/SZOc/bqNrxig5Ofap9a8ids66TYVpZu1yF2nw=' 'sha256-6kpOC6d1Mu6DLH+IHE1tjrP/OoWxmKSLRG2GomIVnJI=' 'sha256-ubJQYb6kUE2WAwkG14/l85BkEI2RDSie99krWrAjRq8='; style-src 'sha256-dBBUZj8WxE8B6W7FbnEBmuvUKlluHJVZNoZDuJ3kIf4=' 'sha256-3YoEnHQh0yX8KdSzrLSBFE5FilKMgdZrRPxvv8UPecM=' 'sha256-WRkDMcl4wN3TSKBJYmGXy+WSW4Wyc04X7uGiTEIZ1E4=' 'sha256-j2W7nsA2RCkYQoKbAjhE/J548CK/xZyhamE+VtUUf4I=' 'sha256-XpA7rY5nwkbpws51gCJ3C/ZkK9NldCoVawtiJChmp7E=' 'sha256-9LSBLDVg+VwxuTQic5j1Q2dPhDbGdeE+pUZRxIHuFkI=' 'sha256-euWrxTHc1FzLBkgKkfoLOz5FHpW5PqNxrVfqP4dIOR8=' 'sha256-QOmHywwJ3/SD3q3YF+6aIOkg2fC+dGLkVRxcjCo/AOQ=' 'sha256-4u6vhI+w9UnvmsFKfxQm2HO9JJnID1SzB0Yg4tVxqR8=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>G54 Labs | Mike Watkins, manufacturing and software engineer</title>
 <meta name="description" content="Mike Watkins: software engineer turned manufacturing engineer in San Diego. CNC programming, automation, GD&amp;T tools and AI projects.">
@@ -1420,6 +1420,20 @@ M30</textarea>
 @media(max-width:820px){.pj.open,.pj.big.open{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.open .pic{grid-column:1;grid-row:auto;margin-top:46px}.open .pic>img{max-height:420px}}
 @media(max-width:560px){.gal .pj#feeds-speeds,.pj,.has-open .pj.big:not(.open){grid-column:1/-1}.pic{height:210px}}
 ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,0,.15,1)}::view-transition-old(*),::view-transition-new(*){height:100%;overflow:clip;object-fit:cover;object-position:50% 0}::view-transition-old(root),::view-transition-new(root){height:auto;object-fit:fill}
+.more .flow{grid-column:1/-1}.flow h4+p{max-width:80ch}
+.net{margin-top:18px;border:2px dashed #737780;border-radius:5px;padding:14px clamp(12px,1.8vw,22px) clamp(12px,1.8vw,22px)}.net>p{margin:0 0 14px;font-weight:600;color:var(--soft)}
+.lane{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:16px 44px}.lane>div{position:relative;display:grid;gap:10px;align-content:stretch}
+.lane>div+div::before{content:"";position:absolute;left:-36px;top:50%;width:18px;height:4px;margin-top:-2px;background:#795900}.lane>div+div::after{content:"";position:absolute;left:-19px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:11px solid #795900;border-right:0}
+.nd{background:var(--tile);border:1px solid var(--line);border-radius:4px;padding:12px 14px;font-size:16px;line-height:1.4;color:var(--soft)}.nd b{display:block;color:var(--head);font:600 20px/1.15 "Barlow Semi Condensed","Arial Narrow",sans-serif;margin-bottom:3px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--tile);border:1px solid var(--line);border-radius:4px;overflow:hidden}.pr .nd{border:0;border-radius:0;display:flex;align-items:center}.pr .nd b{margin:0}.pr .nd+.nd{border-left:1px solid var(--line);background:#fff}
+.nd.core{background:var(--blue);border-color:var(--blue);color:#ECF1F7}.nd.core b{color:#fff}
+.code{grid-column:1/-1}.code>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.code section{background:var(--navy);color:#fff;border-radius:4px;padding:18px 20px;min-width:0}.code h5{margin:0 0 10px;font:600 21px/1.15 "Barlow Semi Condensed","Arial Narrow",sans-serif;color:#fff}
+.code pre{margin:0;overflow-x:auto;font:14px/1.6 "JetBrains Mono",Consolas,monospace;tab-size:2}.code i{font-style:normal;color:#FEC73F}.code em{font-style:normal;color:#B9C8D9}
+@media(max-width:900px){.lane{grid-template-columns:minmax(0,1fr);gap:34px}.lane>div+div::before{left:50%;top:-28px;width:4px;height:12px;margin:0 0 0 -2px}.lane>div+div::after{left:50%;top:-17px;margin:0 0 0 -8px;border:8px solid transparent;border-top:11px solid #795900;border-bottom:0}.code>div{grid-template-columns:minmax(0,1fr)}}
+.pr .nd{flex-direction:column;align-items:flex-start;justify-content:center}.pr .nd small{font-size:15px;color:var(--soft)}.more .fix.three{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-content:stretch}.code section.wide{grid-column:1/-1}
+.ports{grid-column:1/-1}.ports>div{overflow-x:auto;margin-top:14px}.ports table{width:100%;border-collapse:collapse}.ports th,.ports td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-top:1px solid var(--line)}.ports thead th{border:0;font-size:15px;color:var(--soft)}.ports tbody th{font-weight:600;color:var(--head)}.more .order{grid-column:1/-1;margin-bottom:-12px}
+@media(max-width:820px){.more{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.code pre{font-size:13px}.code section{padding:16px}.ports thead{display:none}.ports tr{display:block;padding:12px 0;border-top:1px solid var(--line)}.ports th,.ports td{display:block;border:0;padding:0}}
 </style>
 <section class="band" id="projects"><div class="in"><h2>Projects</h2>
 <div class="gal">
@@ -1443,8 +1457,67 @@ M30</textarea>
 <p>Orders that fail are dropped, and the reason goes back to Claude so it can do better next turn.</p></div></div><figure><img src="kneeboard.png" width="768" height="1024" alt="Generated pre-flight brief with a map, player taskings, intelligence leads and threats"><figcaption>A pre-flight brief the app generated for a simulated mission</figcaption></figure><button type="button" class="btn alt shut2">Close Red Actual</button></div><button type="button" class="shut" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> Close</button></article>
 <article class="pj" id="shoppulse">
 <figure class="pic"><svg viewBox="10 -50 480 350" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a status board: Haas GM-1 running, Sharp 4020 in alarm, Haas UMC1500SS idle and Doosan DVF6500 due for maintenance. Statuses are samples"><path d="M-300 -200H800V500H-300Z" fill="#C3C6D0"/><path d="M-300 236H800V500H-300Z" fill="#8D9199"/><path d="M228 226h44v40h-44Z" fill="#002546"/><rect x="34" y="12" width="432" height="218" rx="8" fill="#002546"/><g font-family="Barlow Semi Condensed,Arial Narrow,sans-serif" font-weight="600"><g transform="translate(50 28)"><rect width="194" height="88" rx="4" fill="#F6FAFF"/><rect width="194" height="34" rx="4" fill="#0D3B66"/><path d="M0 28h194v6H0Z" fill="#0D3B66"/><text x="12" y="24" fill="#fff" font-size="20">Running</text><text x="12" y="64" fill="#171C21" font-size="20">Haas GM-1</text></g><g transform="translate(256 28)"><rect width="194" height="88" rx="4" fill="#F6FAFF"/><rect width="194" height="34" rx="4" fill="#BA1A1A"/><path d="M0 28h194v6H0Z" fill="#BA1A1A"/><text x="12" y="24" fill="#fff" font-size="20">Alarm</text><text x="12" y="64" fill="#171C21" font-size="20">Sharp 4020</text></g><g transform="translate(50 126)"><rect width="194" height="88" rx="4" fill="#F6FAFF"/><rect width="194" height="34" rx="4" fill="#737780"/><path d="M0 28h194v6H0Z" fill="#737780"/><text x="12" y="24" fill="#fff" font-size="20">Idle</text><text x="12" y="64" fill="#171C21" font-size="20">Haas UMC1500SS</text></g><g transform="translate(256 126)"><rect width="194" height="88" rx="4" fill="#F6FAFF"/><rect width="194" height="34" rx="4" fill="#D7A318"/><path d="M0 28h194v6H0Z" fill="#D7A318"/><text x="12" y="24" fill="#171C21" font-size="20">PM due</text><text x="12" y="64" fill="#171C21" font-size="20">Doosan DVF6500</text></g></g></svg><span class="peek" aria-hidden="true">Shows what each CNC machine is doing, across Haas and Fanuc controls.<b>In development</b></span></figure>
-<div class="tx"><div class="tags"><span class="tag">In development</span></div><h3><button type="button" aria-controls="shoppulse-full">ShopPulse</button></h3><p class="what">Live machine status for maintenance</p><span class="view" aria-hidden="true">View project <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
-<div class="intro" id="shoppulse-full"><p>A system that will show the maintenance team what each CNC machine is doing in real time, across a mix of Haas and Fanuc controls. The goal is to spend less time on maintenance tickets and on scheduling preventive maintenance (PM).</p><h4>Controls it will connect to</h4><div class="tags"><span class="tag">Haas Next Generation</span><span class="tag">Haas Classic</span><span class="tag">Fanuc 31i</span><span class="tag">Fanuc 0i</span></div><small>Statuses in the picture are samples, not live data</small></div>
+<div class="tx"><div class="tags"><span class="tag">In development</span></div><h3><button type="button" aria-controls="shoppulse-full">ShopPulse</button></h3><p class="what">Live machine status for maintenance</p><span class="view" aria-hidden="true">View project and design <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+<div class="intro" id="shoppulse-full"><p>A system that will show the maintenance team what each CNC machine is doing in real time, across a mix of Haas and Fanuc controls. The goal is to spend less time on maintenance tickets and on scheduling preventive maintenance (PM).</p><h4>Controls it will connect to</h4><div class="tags"><span class="tag">Haas Next Generation</span><span class="tag">Haas Classic</span><span class="tag">Fanuc 31i</span><span class="tag">Fanuc 0i</span></div><small>Statuses in the picture are samples, not live data</small><p><strong>Design worked out with Claude as a coding partner.</strong></p></div>
+<div class="more"><figure class="flow"><h4>How it's designed</h4><p>Each control speaks its own language. Small readers turn them all into the same four states, so the board, the tickets and the PM list never need to know which brand they came from.</p>
+<div class="net"><p>Runs on the shop's own network, and only ever reads from the machines</p><div class="lane">
+<div><div class="pr"><div class="nd"><b>Haas Next Generation</b><small>10.10.20.11</small></div><div class="nd">MTConnect<small>HTTP, port 8082</small></div></div><div class="pr"><div class="nd"><b>Haas Classic</b><small>10.10.20.12</small></div><div class="nd">RS-232 through a converter<small>TCP port 4001, Setting 143 on</small></div></div><div class="pr"><div class="nd"><b>Fanuc 31i</b><small>10.10.20.13</small></div><div class="nd">FOCAS2 over Ethernet<small>TCP port 8193</small></div></div><div class="pr"><div class="nd"><b>Fanuc 0i</b><small>10.10.20.14</small></div><div class="nd">FOCAS2 over Ethernet<small>TCP port 8193</small></div></div></div>
+<div><div class="nd core"><b>Translate</b>Running, Idle, Alarm or Offline</div><div class="nd core"><b>Record</b>Saves each change with its time</div><div class="nd core"><b>Count</b>Adds up the hours each machine runs</div></div>
+<div><div class="nd"><b>Live board</b>What every machine is doing now</div><div class="nd"><b>Draft tickets</b>A person approves each one</div><div class="nd"><b>PM list</b>Due by hours run, not by calendar</div></div>
+</div></div><figcaption>MTConnect is an open standard for machine data. FOCAS is Fanuc's own library for its controls. The addresses here are made up, and the ports are common defaults.</figcaption></figure>
+<div class="ports"><h4>Network plan</h4><p>One small PC sits between two networks, so nothing in the office can reach a machine directly.</p><div><table><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Port</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><th scope="row">Collector PC, 10.10.20.5</th><td>The four machines</td><td>TCP 8082, 4001, 8193</td><td>Read states and alarms</td></tr>
+<tr><th scope="row">Office PCs and shop screens</th><td>Collector PC, 10.10.10.5</td><td>TCP 443 (HTTPS)</td><td>Open the board, after signing in</td></tr>
+<tr><th scope="row">Collector PC</th><td>Its own database</td><td>TCP 5432, on that PC only</td><td>Save changes and hours</td></tr>
+<tr><th scope="row">Anything else</th><td>The machine network</td><td>Blocked</td><td>Including the internet</td></tr></tbody></table></div></div>
+<div class="code"><h4>How it will work</h4><p>Pseudocode for the readers and the four main jobs. The times are starting points to tune on the floor.</p><div><section class="wide"><h5>The readers</h5><pre tabindex="0"><code>haas_next_gen:  GET http://10.10.20.11:8082/current     <em># MTConnect, answers in XML</em>
+                use Availability, Execution, Condition
+
+haas_classic:   send "?Q500" to 10.10.20.12:4001        <em># converter passes it to RS-232</em>
+                use the status word, drop the program and part count
+
+fanuc:          cnc_allclibhndl3(machine.ip, 8193)      <em># opens the FOCAS connection</em>
+                cnc_statinfo()                          <em># run, mode, alarm, e-stop</em>
+                cnc_rdalmmsg()                          <em># alarm number and text</em></code></pre></section><section><h5>1. Read every control the same way</h5><pre tabindex="0"><code><i>every</i> 2 seconds, <i>for each</i> machine:
+  raw   = reader[machine].read()   <em># read only</em>
+  state = translate(raw)
+  save_change(machine, state, now)
+
+translate(raw):
+  <i>if</i> no answer 3 times in a row:  <i>return</i> OFFLINE
+  <i>if</i> raw.alarm <i>or</i> raw.e_stop:     <i>return</i> ALARM
+  <i>if</i> raw.program_running:         <i>return</i> RUNNING
+  <i>otherwise</i>:                      <i>return</i> IDLE</code></pre></section><section><h5>2. Save only what changed</h5><pre tabindex="0"><code>save_change(machine, state, now):
+  machine.last_seen = now
+  last = open_period(machine)
+
+  <i>if</i> state == last.state:
+    <i>return</i>                 <em># nothing new to store</em>
+
+  close(last, at = now)
+  open(machine, state, at = now)
+  update_board(machine, state)</code></pre></section><section><h5>3. Draft a ticket, then ask a person</h5><pre tabindex="0"><code><i>every</i> minute, <i>for each</i> machine in ALARM:
+  <i>if</i> alarm has lasted over 5 minutes
+     <i>and no</i> ticket is open for this alarm:
+
+    draft = ticket(machine, alarm_code,
+                   started_at, recent_alarms)
+    send_for_review(draft)
+
+<i>when</i> a person approves:  open the ticket
+<i>when</i> a person rejects:   save the reason</code></pre></section><section><h5>4. Schedule PMs by hours run</h5><pre tabindex="0"><code><i>every</i> hour, <i>for each</i> PM task:
+  used = hours RUNNING since task.last_done
+  left = task.interval - used
+
+  <i>if</i> left &lt;= task.warning:
+    add to the PM list, least time left first
+
+<i>when</i> a PM is signed off:
+  task.last_done = now     <em># the count starts over</em></code></pre></section></div></div>
+<div class="fix three"><div><h4>Choice: a person approves tickets</h4><p>Some alarms clear in seconds, and some are an operator doing normal work. Waiting a few minutes and asking a person keeps false alarms from burying the maintenance team. Rejected drafts show which alarms to ignore next time.</p></div>
+<div><h4>Choice: collect as little as possible</h4><p>Program names and part counts can reveal customer work. Maintenance doesn't need them, so the design leaves them out and keeps only states, alarms and hours.</p></div>
+<div><h4>How I'll know it worked</h4><p>Measure these before the first machine is connected, then again after: time from a machine stopping to a ticket being opened, hours a week spent scheduling PMs, and PMs done on time.</p></div></div>
+<h4 class="order">Build order</h4><ol><li><b>One Haas</b>Put one Next Generation control on a screen, live. It proves the network and the four states.</li><li><b>Fanuc</b>Add the 31i, then the 0i. The board shouldn't have to change.</li><li><b>Haas Classic</b>Add the serial converter and its reader.</li><li><b>Act on it</b>Turn on draft tickets and PM hours once the states can be trusted.</li></ol><button type="button" class="btn alt shut2">Close ShopPulse</button></div>
 <button type="button" class="shut" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg> Close</button></article>
 <article class="pj" id="gdt-app">
 <figure class="pic"><svg viewBox="30 -45 440 310" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Position tolerance callout pointing to a hole">
