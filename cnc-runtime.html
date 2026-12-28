@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZMBbDbUPBElCB8hsW5hrOt4XauU0HXlb6h2mHcprI3g='; style-src 'sha256-jFPClnCsIuCPQTK0YpGJ/ZY5cLtPvOTQ7wRaPAHysWc=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Turn CNC machine run logs into average cycle times by part and a production schedule. Runs in your browser, with a sample log to try.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="G54 Labs">
+<meta property="og:url" content="https://g54labs.dev/cnc-runtime.html">
+<meta property="og:title" content="CNC Runtime Analysis">
+<meta property="og:description" content="Turn CNC machine run logs into average cycle times by part and a production schedule. Runs in your browser, with a sample log to try.">
+<meta property="og:image" content="https://g54labs.dev/preview.png">
+<link rel="canonical" href="https://g54labs.dev/cnc-runtime.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%230D3B66'/%3E%3Cg transform='translate(-30 -37.5) scale(.43)'%3E%3Cpath fill='%23fff' d='M175 173L208 173L208.00 154.00C208.00 129.88 196.12 118.00 172.00 118.00L147.00 118.00C122.88 118.00 111.00 129.88 111.00 154.00L111.00 260.00C111.00 284.12 122.88 296.00 147.00 296.00L172.00 296.00C196.12 296.00 208.00 284.12 208.00 260.00L208 201L160 201L160 225L175 225L175.00 262.00C175.00 268.03 172.03 271.00 166.00 271.00L153.00 271.00C146.97 271.00 144.00 268.03 144.00 262.00L144.00 151.00C144.00 144.97 146.97 142.00 153.00 142.00L166.00 142.00C172.03 142.00 175.00 144.97 175.00 151.00Z'/%3E%3C/g%3E%3Ccircle cx='80' cy='24' r='11' fill='%23D7A318'/%3E%3C/svg%3E">
+<title>CNC Runtime Analysis | G54 Labs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#171C21;--head:#002546;--blue:#0D3B66;--gold:#D7A318;--mute:#42474F;--line:#C3C6D0;--soft:#E9EEF4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--head);font-family:"Barlow Semi Condensed",Barlow,Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:30px}h3{font-size:21px;margin-bottom:6px}p{margin:0}
+.band{padding:clamp(28px,4vw,52px) max(16px,calc((100% - 1240px)/2),3vw)}.tint{background:var(--soft)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+input,textarea{width:100%;height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg)}
+textarea{height:auto;padding:10px 12px;resize:vertical;line-height:1.45;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mute{color:var(--mute);font-size:15px}.mt{margin-top:8px}.mt2{margin-top:22px!important}.wide{max-width:68ch;margin:10px 0 18px}
+.site{border-bottom:1px solid var(--line);padding:8px max(16px,calc((100% - 1240px)/2),3vw);display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}.site a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.site a:hover{text-decoration:underline}.site a:first-child{margin-right:auto}.site svg{display:block;width:150px;height:auto}
+.head{padding:18px max(16px,calc((100% - 1240px)/2),3vw)}.head h1{font-size:34px}.lead{margin-top:8px;font-size:17px;max-width:72ch}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);font-weight:600}
+.seg button:hover{border-color:var(--blue)}.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#in{padding:24px 3vw 32px max(16px,calc((100vw - 1240px)/2),3vw);background:var(--soft);display:grid;gap:18px;align-content:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.drop{background:var(--bg);border:1.5px dashed #737780;border-radius:4px;padding:14px}.drop.over{border-color:var(--blue);background:#DEE8F3}
+.drop input{border:0;height:auto;padding:0}.drop input::file-selector-button{min-height:44px;padding:0 16px;margin-right:12px;border:0;border-radius:3px;background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#loaded{font-weight:600;margin-top:8px}
+#out{background:var(--head);color:#fff;padding:24px max(16px,calc((100vw - 1240px)/2),3vw) 32px 3vw;display:grid;gap:20px;align-content:start}
+#what{font-weight:700;font-size:19px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;margin:0}.nums dt{font-weight:600;font-size:16px}.nums dd{margin:0;font:700 clamp(34px,4.6vw,60px)/1.05 "Barlow Semi Condensed",Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums}.nums small{display:block;font:500 15px/1.4 Barlow,Arial,sans-serif;color:#DEE3E9;margin-top:4px}
+#xerr:empty,#miss:empty,#found:empty{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.gold,.ghost{min-height:46px;padding:0 18px;border-radius:4px;font-weight:700;border:1.5px solid var(--gold);background:var(--gold);color:#261A00}.ghost{background:none;border-color:#fff;color:#fff}.gold:disabled{opacity:.5;cursor:default}
+.rowh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin:12px 0 10px;font-size:15px;font-weight:500}.key i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px}.k1{background:var(--blue)}.k2{background:var(--gold)}
+table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:10px 0 10px 18px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:middle}th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{border-top:0;font-size:15px;vertical-align:bottom;line-height:1.25}
+.part{display:inline-flex;gap:10px;align-items:center;min-height:44px;padding:0;border:0;background:none;font-weight:700;text-align:left}.part:hover span{text-decoration:underline}.part svg{flex:none;transition:transform .15s}.part[aria-expanded=true] svg{transform:rotate(90deg)}
+td small{display:block;font-size:14px;color:var(--mute);line-height:1.2}td b{font-size:18px}
+.bar{width:34%;text-align:left}.bar div{display:flex;height:22px}.bar i{display:block;height:100%}
+.runs>td{padding:0 0 18px;border:0}.runs table{background:var(--soft)}.runs th,.runs td{padding:8px 14px!important;text-align:left;font-size:15px}.runs .prog{overflow-wrap:anywhere}.runs tr:first-child td{border-top:1px solid var(--line)}
+.none{padding:24px 0;font-weight:600}
+.sgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px clamp(24px,4vw,56px)}.sin{display:grid;gap:16px;align-content:start}.sout{display:grid;gap:18px;align-content:start}
+#days td{font-size:18px}#days td.d{font:700 34px/1.1 "Barlow Semi Condensed",Barlow,Arial,sans-serif;color:var(--head)}#days tr>*{border-color:#A9B3C0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 40px;margin-top:18px}
+@media(max-width:820px){.sgrid{grid-template-columns:minmax(0,1fr)}.bar{display:none}.key{display:none}}
+@media(max-width:699px){#app{grid-template-columns:minmax(0,1fr)}#in,#out{padding-inline:16px}.hold{display:none}th,td{padding-left:10px}.runs .prog{display:none}.runs th,.runs td{padding:8px 6px!important}#days td.d{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{#in,.acts,.seg,.site,#sched,main>section:last-child,.lead{display:none!important}#app{display:block}#out{background:none;color:#000;padding:0}.nums small{color:#000}.band{padding:16px 0}.k1,.k2,.bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="site"><a href="./" aria-label="G54 Labs home"><svg viewBox="1 0 360 104" role="img" aria-label="G54 Labs"><path fill="none" stroke="#0A3459" stroke-width="7" stroke-linejoin="round" d="M130 16.5H5.5V99H160V47"/><g transform="translate(-22 -18.2) scale(.372)"><path fill="#0A3459" d="M175 173L208 173L208.00 154.00C208.00 129.88 196.12 118.00 172.00 118.00L147.00 118.00C122.88 118.00 111.00 129.88 111.00 154.00L111.00 260.00C111.00 284.12 122.88 296.00 147.00 296.00L172.00 296.00C196.12 296.00 208.00 284.12 208.00 260.00L208 201L160 201L160 225L175 225L175.00 262.00C175.00 268.03 172.03 271.00 166.00 271.00L153.00 271.00C146.97 271.00 144.00 268.03 144.00 262.00L144.00 151.00C144.00 144.97 146.97 142.00 153.00 142.00L166.00 142.00C172.03 142.00 175.00 144.97 175.00 151.00ZM323 118L231 118L231 209L281.00 209.00C287.70 209.00 291.00 212.30 291.00 219.00L291.00 262.00C291.00 268.03 288.03 271.00 282.00 271.00L271.00 271.00C264.97 271.00 262.00 268.03 262.00 262.00L262 238L229.5 238L229.50 260.00C229.50 284.12 241.38 296.00 265.50 296.00L288.00 296.00C312.12 296.00 324.00 284.12 324.00 260.00L324.00 219.50C324.00 195.38 312.12 183.50 288.00 183.50L263 183.5L263 143.5L323 143.5ZM395 118H425.5L369.5 234.5H402V196.5H433V234.5H452V260H433V296H402V260H337.5V233Z"/></g><circle cx="160" cy="24" r="12" fill="none" stroke="#D7A318" stroke-width="5.5"/><path fill="none" stroke="#D7A318" stroke-width="5.5" d="M137 24H183M160 1V47"/><g transform="translate(9.80 -249.29) scale(.665)"><path fill="#0A3459" fill-rule="evenodd" d="M280 415L296 415L296 516L325 516L325 529L280 529ZM349 415L372 415L394 529L378 529L373.4 502L348.6 502L344 529L328 529ZM360.5 429L371 489L350.5 489ZM406 415L441.50 415.00C454.90 415.00 461.50 421.60 461.50 435.00L461.50 455.00C461.50 463.04 458.13 469.08 451.28 473.29L455 471L452.24 469.03C458.78 473.70 462.00 479.96 462.00 488.00L462.00 509.00C462.00 522.40 455.40 529.00 442.00 529.00L406 529ZM422 428L439.00 428.00C443.69 428.00 446.00 430.31 446.00 435.00L446.00 457.00C446.00 461.69 443.69 464.00 439.00 464.00L422 464ZM422 477L439.00 477.00C443.69 477.00 446.00 479.31 446.00 484.00L446.00 509.00C446.00 513.69 443.69 516.00 439.00 516.00L422 516ZM511 448L527 448L527.00 435.00C527.00 421.60 520.40 415.00 507.00 415.00L495.50 415.00C482.10 415.00 475.50 421.60 475.50 435.00L475.50 457.00C475.50 470.40 482.10 477.00 495.50 477.00L504.00 477.00C508.69 477.00 511.00 479.31 511.00 484.00L511.00 509.00C511.00 513.69 508.69 516.00 504.00 516.00L499.00 516.00C494.31 516.00 492.00 513.69 492.00 509.00L492 496L475.5 496L475.50 509.00C475.50 522.40 482.10 529.00 495.50 529.00L507.50 529.00C520.90 529.00 527.50 522.40 527.50 509.00L527.50 484.00C527.50 470.60 520.90 464.00 507.50 464.00L499.00 464.00C494.31 464.00 492.00 461.69 492.00 457.00L492.00 435.00C492.00 430.31 494.31 428.00 499.00 428.00L504.00 428.00C508.69 428.00 511.00 430.31 511.00 435.00Z"/></g></svg></a><a href="./#projects">Projects</a><a href="./#gdt">GD&amp;T tools</a><a href="./#contact">Contact</a></header>
+<div class="head"><h1>CNC Runtime Analysis</h1><p class="mute lead">Reads the run logs off the machines, works out how long each part really takes, and turns that into a schedule.</p></div>
+<main>
+<section id="app">
+  <div id="in">
+    <div>
+      <label for="file">Machine run logs</label>
+      <div class="drop" id="drop"><input type="file" id="file" accept=".csv,.txt,.log" multiple aria-describedby="priv"><p id="loaded" role="status"></p></div>
+      <p class="mute mt" id="priv">Files are read in your browser. Nothing is uploaded or saved, and closing the page clears it.</p>
+      <div class="seg mt"><button type="button" id="sample">Use the sample log</button><button type="button" id="getsample">Download the sample</button></div>
+    </div>
+    <div><label for="prefix">Part numbers start with</label><input id="prefix" autocomplete="off" spellcheck="false"><div class="seg mt" id="found"></div></div>
+    <div class="two">
+      <div><label for="from">From date (optional)</label><input type="date" id="from"></div>
+      <div><label for="to">To date (optional)</label><input type="date" id="to"></div>
+    </div>
+  </div>
+  <div id="out">
+    <p id="what"></p>
+    <dl class="nums" id="nums"></dl>
+    <div class="acts"><button type="button" class="gold" id="xl">Export report to Excel</button><button type="button" class="ghost" id="print">Print</button></div>
+    <p id="xerr" role="alert"></p>
+  </div>
+</section>
+<section class="band" id="report">
+  <div class="rowh"><h2>Runtime by part</h2><div class="seg"><button type="button" id="all" aria-pressed="false">Show every run</button></div></div>
+  <p class="key"><span><i class="k1"></i>First operation</span><span><i class="k2"></i>Second operation</span></p>
+  <div id="tbl"></div>
+</section>
+<section class="band tint" id="sched">
+  <h2>Production schedule</h2>
+  <p class="wide">List the parts left to make, one per line. Repeat a part number to make it more than once.</p>
+  <div class="sgrid">
+    <div class="sin">
+      <div><label for="list">Parts to make</label><textarea id="list" rows="9" spellcheck="false"></textarea></div>
+      <div><label for="hrs">Machine hours per day</label><input id="hrs" type="number" inputmode="decimal" min="1" max="24" step="0.5" value="16"></div>
+    </div>
+    <div class="sout" aria-live="polite"><div id="days"></div><p id="miss"></p><div class="acts"><button type="button" class="gold" id="sx">Export schedule to Excel</button></div></div>
+  </div>
+</section>
+<section class="band">
+  <h2>How it reads a log</h2>
+  <div class="how">
+    <div><h3>Five columns</h3><p>Date and time, runtime as H:MM:SS, status, a second runtime that is ignored, and the program's file path.</p></div>
+    <div><h3>Finished runs count</h3><p>Averages use runs marked END. Runs marked INT were stopped early, so they are used only when a part has no finished run, and that part is labeled.</p></div>
+    <div><h3>Program names carry the part</h3><p>Names ending in OP1 and OP2 are the first and second operations. Names ending in -1 cut the holding fixture, which is timed but left out of cycle time.</p></div>
+    <div><h3>Two parts at once</h3><p>A program named for two parts, such as DEMO-300-411(412), has its time split evenly between them.</p></div>
+  </div>
+  <p class="wide mt2">The sample machines, parts and times are made up. The shop version also keeps a running log between visits.</p>
+</section>
+</main>
+<script>
+'use strict';
+function parseCSV(text) {
+    const rows = [];
+    for (const line of text.trim().split(/\r?\n/)) {
+        if (!line.trim()) continue;
+        rows.push(parseCSVLine(line));
+    }
+    return rows;
+}
+function parseCSVLine(line) {
+    const out = [];
+    let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === '"') { inQ = !inQ; }
+        else if (c === ',' && !inQ) { out.push(cur.trim()); cur = ''; }
+        else { cur += c; }
+    }
+    out.push(cur.trim());
+    return out;
+}
+function parseRuntime(val) {
+    if (!val) return null;
+    val = val.trim().replace(/^["']|["']$/g, '');
+    const parts = val.split(':');
+    if (parts.length === 3) {
+        return (parseInt(parts[0]) || 0) * 3600 + (parseInt(parts[1]) || 0) * 60 + (parseInt(parts[2]) || 0);
+    }
+    if (parts.length === 2) {
+        return (parseInt(parts[0]) || 0) * 60 + (parseInt(parts[1]) || 0);
+    }
+    const n = parseFloat(val);
+    return isNaN(n) ? null : Math.round(n);
+}
+function formatTime(sec) {
+    if (sec === null || sec === undefined) return '\u2014';
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = Math.floor(sec % 60);
+    if (h > 0) return `${h}:${pad(m)}:${pad(s)}`;
+    return `${m}:${pad(s)}`;
+}
+function pad(n) { return String(n).padStart(2, '0'); }
+function stripExtension(filename) {
+    return filename.replace(/\.[^.]+$/, '');
+}
+function getOpType(filename) {
+    const u = stripExtension(filename).toUpperCase();
+    if (u.endsWith('OP2')) return 'OP2';
+    if (u.endsWith('OP1')) return 'OP1';
+    if (/-1$/.test(u))     return 'HOLD';
+    return null;
+}
+function extractPartNumber(filename, prefix) {
+    const base = stripExtension(filename);
+    if (!prefix) prefix = base.split('-')[0] + '-';
+    const u = base.toUpperCase();
+    const pu = prefix.toUpperCase();
+    if (!u.startsWith(pu)) return null;
+    const opType = getOpType(filename);
+    if (!opType) return null;
+    if (opType === 'HOLD') {
+        const lastIdx = base.lastIndexOf('-1');
+        if (lastIdx === -1) return null;
+        const partNum = base.slice(0, lastIdx);
+        return partNum.toUpperCase().startsWith(pu) ? partNum : null;
+    }
+    const tripleIdx = base.indexOf('---');
+    if (tripleIdx !== -1) {
+        const partNum = base.substring(0, tripleIdx);
+        if (partNum.toUpperCase().startsWith(pu)) return partNum;
+    }
+    const segments = base.split('-');
+    const prefixParts = prefix.replace(/-$/, '').split('-');
+    const partParts = [...prefixParts];
+    let i = prefixParts.length;
+    while (i < segments.length && /^\d+$/.test(segments[i])) {
+        partParts.push(segments[i]);
+        i++;
+    }
+    if (partParts.length <= prefixParts.length) return null;
+    return partParts.join('-');
+}
+function isValidPartNumber(part) {
+    return /^[A-Za-z0-9-]+$/.test(part);
+}
+function expandPartNumbers(rawPart) {
+    const parenMatch = rawPart.match(/^(.+)\((\w+)\)$/);
+    if (parenMatch) {
+        const base   = parenMatch[1];
+        const suffix = parenMatch[2];
+        const lastDash = base.lastIndexOf('-');
+        const second = lastDash !== -1 ? base.substring(0, lastDash + 1) + suffix : base + '-' + suffix;
+        return [base, second];
+    }
+    const ampMatch = rawPart.match(/^(.+)&(\w+)$/);
+    if (ampMatch) {
+        const base   = ampMatch[1];
+        const suffix = ampMatch[2];
+        const lastDash = base.lastIndexOf('-');
+        const second = lastDash !== -1 ? base.substring(0, lastDash + 1) + suffix : base + '-' + suffix;
+        return [base, second];
+    }
+    return [rawPart];
+}
+function parseDate(val) {
+    if (!val) return null;
+    try {
+        const d = new Date(val);
+        if (!isNaN(d.getTime())) return d;
+    } catch (e) {}
+    return null;
+}
+function parseCSVToRows(text) {
+    const rows = parseCSV(text);
+    let start = 0;
+    if (rows.length > 0 && rows[0].length >= 3 && parseRuntime(rows[0][1]) === null) {
+        start = 1;
+    }
+    return rows.slice(start).filter(r => r.length >= 5);
+}
+function makeEntryKey(row) {
+    return (row[0] || '').trim() + '||' + (row[4] || '').trim();
+}
+function processRows(rows, prefix, dateFrom, dateTo) {
+    const partData  = {};
+    const intData   = {};
+    let processed = 0, skipped = 0;
+    const fromDate = dateFrom ? new Date(dateFrom + 'T00:00:00') : null;
+    const toDate   = dateTo   ? new Date(dateTo + 'T23:59:59') : null;
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const dateStr   = row[0];
+        const runtime   = parseRuntime(row[1]);
+        const status    = (row[2] || '').trim().toUpperCase();
+        const filePath  = (row[4] || '').trim();
+        const parts = filePath.replace(/\//g, '\\').split('\\');
+        const filename = parts[parts.length - 1].trim();
+        if (status !== 'END') {
+            if (runtime !== null) {
+                const intOp   = getOpType(filename);
+                const intPart = intOp ? extractPartNumber(filename, prefix) : null;
+                if (intPart) {
+                    const expanded = expandPartNumbers(intPart).filter(isValidPartNumber);
+                    if (!expanded.length) { skipped++; continue; }
+                    const baseRt  = Math.round(runtime / expanded.length);
+                    const runDate = parseDate(dateStr);
+                    if ((!fromDate || !runDate || runDate >= fromDate) &&
+                        (!toDate   || !runDate || runDate <= toDate)) {
+                        for (const p of expanded) {
+                            if (!intData[p]) intData[p] = { op1: [], hold: [], op2: [] };
+                            const adjRt = baseRt;
+                            const entry = { dateStr, date: runDate, runtime: adjRt, filename };
+                            if (intOp === 'OP1')  intData[p].op1.push(entry);
+                            if (intOp === 'HOLD') intData[p].hold.push(entry);
+                            if (intOp === 'OP2')  intData[p].op2.push(entry);
+                        }
+                    }
+                }
+            }
+            skipped++;
+            continue;
+        }
+        if (runtime === null) continue;
+        const opType = getOpType(filename);
+        if (!opType) continue;
+        const partNumber = extractPartNumber(filename, prefix);
+        if (!partNumber) continue;
+        const runDate = parseDate(dateStr);
+        if (fromDate && runDate && runDate < fromDate) continue;
+        if (toDate   && runDate && runDate > toDate)   continue;
+        const expandedParts = expandPartNumbers(partNumber).filter(isValidPartNumber);
+        if (!expandedParts.length) continue;
+        const adjustedRuntime = Math.round(runtime / expandedParts.length);
+        for (const part of expandedParts) {
+            if (!partData[part]) partData[part] = { op1: [], hold: [], op2: [] };
+            const adjRt = adjustedRuntime;
+            const entry = { dateStr, date: runDate, runtime: adjRt, filename };
+            if (opType === 'OP1')  partData[part].op1.push(entry);
+            if (opType === 'HOLD') partData[part].hold.push(entry);
+            if (opType === 'OP2')  partData[part].op2.push(entry);
+        }
+        processed++;
+    }
+    for (const [p, d] of Object.entries(intData)) {
+        if (!partData[p]) {
+            partData[p] = { ...d, intOnly: true };
+        }
+    }
+    return { partData, processed, skipped };
+}
+function processCSV(text, prefix, dateFrom, dateTo) {
+    return processRows(parseCSVToRows(text), prefix, dateFrom, dateTo);
+}
+function avgSec(arr) {
+    if (!arr || !arr.length) return null;
+    return Math.round(arr.reduce((s, e) => s + e.runtime, 0) / arr.length);
+}
+function totalSec(arr) {
+    if (!arr || !arr.length) return 0;
+    return arr.reduce((s, e) => s + e.runtime, 0);
+}
+function esc(str) {
+    return String(str || '')
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+// ---------- made-up sample log ----------
+function sampleRows(){
+ let s=54;const r=()=>(s=(s*16807)%2147483647)/2147483647,rows=[];
+ const P=[['100-104',62,31,9],['100-118',88,44,11],['100-126',41,22,0],['200-203',154,97,18],['200-217',203,121,22],['200-230',126,0,14],['200-245(246)',236,148,20],['300-308',271,139,26],['300-322',318,164,31],['300-411(412)',402,210,28],['400-505',74,58,0],['400-519',183,86,15],['400-533',0,0,0]];
+ const t=m=>{const x=Math.round(m*60);return pad(Math.floor(x/3600))+':'+pad(Math.floor(x%3600/60))+':'+pad(x%60)};
+ const add=(day,min,m,st,f)=>{const d=new Date(2026,10,2+day,6,min);const h=d.getHours();
+  rows.push([d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(h)+':'+pad(d.getMinutes())+':'+pad(Math.floor(r()*60)),t(m),st,t(m),'D:\\PROGRAMS\\'+f])};
+ P.forEach(([p,a,b,h],i)=>{const n='DEMO-'+p,k=['A','B','C'][i%3],nc='---NC'+(i%4+1)+'-'+k+'-';
+  if(h)add(i%5,i*17,h*(.95+r()*.1),'END',n.replace(/\(.*/,'')+'-1.NC');
+  const c=3+Math.floor(r()*5);
+  for(let j=0;j<c;j++){const day=Math.floor(j*25/c+r()*3);
+   if(a)add(day,Math.floor(r()*500),a*(.94+r()*.12),'END',n+nc+'OP1.NC');
+   if(b)add(day,Math.floor(r()*300)+500,b*(.94+r()*.12),'END',n+nc+'OP2.NC');
+   if(a&&r()<.3)add(day,Math.floor(r()*500),a*r()*.6,'INT',n+nc+'OP1.NC')}
+ });
+ add(20,15,51,'INT','DEMO-400-533---NC4-A-OP1.NC');add(21,30,66,'INT','DEMO-400-533---NC4-A-OP1.NC');
+ for(let j=0;j<6;j++)add(j*4,20,6+r()*3,'END','WARMUP.NC');
+ return rows.sort((x,y)=>new Date(x[0])-new Date(y[0]));
+}
+const SAMPLE_LIST=['DEMO-100-104','DEMO-100-104','DEMO-200-203','DEMO-200-217','DEMO-300-308','DEMO-300-322','DEMO-300-411','DEMO-400-519','DEMO-500-600'];
+// ---------- page ----------
+const $=i=>document.getElementById(i);
+let logRows=[],keys=new Set(),isSample=true,lastReportData=null,schedulePartNumbers=[],openRows=new Set();
+const many=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
+function addRows(rows){let n=0;for(const r of rows){const k=makeEntryKey(r);if(keys.has(k))continue;keys.add(k);logRows.push(r);n++}return n}
+function reset(){logRows=[];keys=new Set();openRows=new Set()}
+function prefixes(){const c={};for(const r of logRows){const f=(r[4]||'').split(/[\\/]/).pop().trim();if(!getOpType(f))continue;const m=f.match(/^[A-Za-z0-9]+-/);if(m)c[m[0].toUpperCase()]=(c[m[0].toUpperCase()]||0)+1}return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+function useSample(){reset();isSample=true;addRows(sampleRows());$('file').value='';$('prefix').value='DEMO-';$('from').value=$('to').value='';$('list').value=SAMPLE_LIST.join('\n');$('loaded').textContent='Sample log: '+many(logRows.length,'run')+' from four made-up machines';run()}
+async function load(files){
+ files=[...files].filter(f=>/\.(csv|txt|log)$/i.test(f.name));if(!files.length){$('loaded').textContent='Choose a .csv, .txt or .log file.';return}
+ let rows=[];
+ try{for(const f of files)rows=rows.concat(parseCSVToRows(await f.text()).filter(r=>parseRuntime(r[1])!==null&&/\d/.test(r[1])))}catch(e){$('loaded').textContent='That file could not be read. Try saving it again as a CSV.';return}
+ if(!rows.length){$('loaded').textContent='No runs found in '+(files.length>1?'those files':files[0].name)+'. Each line needs the five columns listed at the bottom of the page.';return}
+ if(isSample){reset();isSample=false;$('list').value=''}
+ const n=addRows(rows),d=rows.length-n;
+ $('loaded').textContent=many(logRows.length,'run')+' loaded'+(d?', '+many(d,'duplicate')+' skipped':'');
+ const p=prefixes(),cur=$('prefix').value.trim().toUpperCase();if(p.length&&!p.some(x=>x.startsWith(cur)&&cur))$('prefix').value=p[0];
+ run();
+}
+const op=(a,cls)=>{const v=avgSec(a);return `<td${cls?` class="${cls}"`:''}>${v===null?'–':`${formatTime(v)}<small>${many(a.length,'run')}</small>`}</td>`};
+function run(){
+ const prefix=$('prefix').value.trim(),res=processRows(logRows,prefix,$('from').value,$('to').value),pd=res.partData;
+ lastReportData={...res,prefix};
+ const parts=Object.keys(pd).sort();let total=0,part=0;
+ for(const p of parts){const d=pd[p];if(d.intOnly)part++;for(const a of [d.op1,d.hold,d.op2])total+=totalSec(a)}
+ $('what').textContent=(isSample?'Sample data, ':'')+(prefix?'parts starting with '+prefix:'all parts');
+ $('nums').innerHTML=[['Parts',parts.length,part?part+' with stopped runs only':'All have finished runs'],['Machine time',Math.round(total/3600).toLocaleString()+' h','All operations'],['Finished runs',res.processed.toLocaleString(),'Used for the averages'],['Stopped runs',res.skipped.toLocaleString(),'Left out where a finished run exists']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}<small>${x[2]}</small></dd></div>`).join('');
+ const px=isSample?[]:prefixes().slice(0,6);$('found').innerHTML=px.length>1?px.map(x=>`<button type="button" data-p="${esc(x)}" aria-pressed="${x===prefix.toUpperCase()}">${esc(x)}</button>`).join(''):'';
+ const cyc=p=>(avgSec(pd[p].op1)||0)+(avgSec(pd[p].op2)||0),top=Math.max(1,...parts.map(cyc));
+ $('tbl').innerHTML=parts.length?`<table><thead><tr><th scope="col">Part number</th><th scope="col">First op</th><th scope="col" class="hold">Fixture</th><th scope="col">Second op</th><th scope="col">Cycle time</th><th class="bar" aria-hidden="true"></th></tr></thead><tbody>${parts.map((p,i)=>{const d=pd[p],c=cyc(p),o=openRows.has(p);
+  return `<tr><td><button type="button" class="part" data-i="${i}" aria-expanded="${o}" aria-controls="r${i}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l6 5-6 5z" fill="#0D3B66"/></svg><span>${esc(p)}</span></button>${d.intOnly?'<small>Stopped runs only</small>':''}</td>${op(d.op1)}${op(d.hold,'hold')}${op(d.op2)}<td><b>${c?formatTime(c):'–'}</b></td><td class="bar" aria-hidden="true"><div><i class="k1" data-w="${(avgSec(d.op1)||0)/top*100}"></i><i class="k2" data-w="${(avgSec(d.op2)||0)/top*100}"></i></div></td></tr><tr class="runs" id="r${i}"${o?'':' hidden'}><td colspan="6">${o?runs(d):''}</td></tr>`}).join('')}</tbody></table>`
+  :`<p class="none">No parts match. ${logRows.length?'Check the part number prefix and the dates.':'Load a log to start.'}</p>`;
+ document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');
+ $('xl').disabled=!parts.length;$('all').setAttribute('aria-pressed',!!parts.length&&parts.every(p=>openRows.has(p)));
+ sched();
+}
+function runs(d){
+ const all=[...d.op1.map(e=>({...e,o:'First op'})),...d.hold.map(e=>({...e,o:'Fixture'})),...d.op2.map(e=>({...e,o:'Second op'}))].sort((a,b)=>a.date&&b.date?a.date-b.date:0);
+ return `<table><thead><tr><th scope="col">Date</th><th scope="col">Operation</th><th scope="col">Runtime</th><th scope="col" class="prog">Program</th></tr></thead><tbody>${all.map(e=>`<tr><td>${esc(e.dateStr||'–')}</td><td>${e.o}</td><td>${formatTime(e.runtime)}</td><td class="prog">${esc(e.filename)}</td></tr>`).join('')}</tbody></table>`}
+function hoursPer(){const h=parseFloat($('hrs').value);return h>0&&h<=24?h:null}
+function sched(){
+ schedulePartNumbers=parsePartNumberList($('list').value);
+ const pd=lastReportData.partData,byUp={};Object.keys(pd).forEach(k=>byUp[k.toUpperCase()]=pd[k]);
+ let sec=0,n=0;const miss=new Set(),est=new Set();
+ for(const p of schedulePartNumbers){const d=byUp[p.toUpperCase()];if(!d){miss.add(p);continue}sec+=(avgSec(d.op1)||0)+(avgSec(d.op2)||0);n++;if(d.intOnly)est.add(p)}
+ const h=hoursPer(),H=sec/3600;
+ $('days').innerHTML=!schedulePartNumbers.length?'<p class="none">List some parts to see how long they take.</p>':h===null?'<p class="none">Enter machine hours per day, from 1 to 24.</p>':
+  `<table><thead><tr><th scope="col">Machines</th><th scope="col">Hours each</th><th scope="col">Days</th></tr></thead><tbody>${[1,2,3].map(m=>`<tr><td>${m}</td><td>${(H/m).toFixed(1)}</td><td class="d">${(H/m/h).toFixed(1)}</td></tr>`).join('')}</tbody></table>`;
+ const list=x=>[...x].slice(0,8).join(', ')+(x.size>8?' and '+(x.size-8)+' more':'');
+ $('miss').textContent=!schedulePartNumbers.length?'':many(n,'part')+' timed. '+(miss.size?'Not in the log, so not counted: '+list(miss)+'. ':'')+(est.size?'Timed from stopped runs only: '+list(est)+'.':'');
+ $('sx').disabled=!n||h===null;
+}
+// ---------- Excel, loaded only when asked for ----------
+let lib;
+function excel(fn){$('xerr').textContent='';lib=lib||new Promise((ok,no)=>{const s=document.createElement('script');s.src='xlsx.bundle.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+ lib.then(fn).catch(e=>{lib=null;console.error(e);$('xerr').textContent='The Excel file could not be made. Check your connection and try again.'})}
+$('file').addEventListener('change',e=>e.target.files.length&&load(e.target.files));
+for(const t of ['dragover','dragleave','drop'])$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.toggle('over',t==='dragover');if(t==='drop')load(e.dataTransfer.files)});
+$('sample').addEventListener('click',useSample);
+$('getsample').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sampleRows().map(r=>r.join(',')).join('\r\n')+'\r\n'],{type:'text/csv'}));a.download='sample-run-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+for(const i of ['prefix','from','to'])$(i).addEventListener('input',run);
+$('found').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){$('prefix').value=b.dataset.p;run()}});
+$('tbl').addEventListener('click',e=>{const b=e.target.closest('.part');if(!b)return;const p=Object.keys(lastReportData.partData).sort()[b.dataset.i],r=$('r'+b.dataset.i),o=!openRows.has(p);o?openRows.add(p):openRows.delete(p);if(o)r.firstElementChild.innerHTML=runs(lastReportData.partData[p]);r.hidden=!o;b.setAttribute('aria-expanded',o)});
+$('all').addEventListener('click',()=>{const p=Object.keys(lastReportData.partData),o=p.every(x=>openRows.has(x));openRows=new Set(o?[]:p);run()});
+for(const i of ['list','hrs'])$(i).addEventListener('input',sched);
+$('xl').addEventListener('click',()=>excel(exportToExcel));$('sx').addEventListener('click',()=>excel(()=>exportSchedule(lastReportData.partData)));
+$('print').addEventListener('click',()=>print());
+useSample();
+function exportToExcel() {
+    if (!lastReportData) return;
+    const { partData, prefix, processed, skipped } = lastReportData;
+    const parts = Object.keys(partData).sort();
+    const rows = parts.map(part => {
+        const d = partData[part];
+        const op1Avg  = avgSec(d.op1);
+        const holdAvg = avgSec(d.hold);
+        const op2Avg  = avgSec(d.op2);
+        const cycle   = (op1Avg || 0) + (op2Avg || 0) || null;
+        return { part, op1Avg, op1Runs: d.op1.length, holdAvg, holdRuns: d.hold.length,
+                 op2Avg, op2Runs: d.op2.length, cycle };
+    });
+    const wb = XLSX.utils.book_new();
+    const today = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+    const dateStr = new Date().toISOString().split('T')[0];
+    const NAV  = "1A3A5C";
+    const BLUE = "2980B9";
+    const WHITE = "FFFFFF";
+    const ALT   = "F0F4F8";
+    const CYLFILL = "DBEAFE";
+    const GRAY  = "6B7280";
+    function s(value, type, style) {
+        return { v: value ?? '', t: type || 's', s: style || {} };
+    }
+    function hdrCell(value) {
+        return s(value, 's', {
+            font: { bold: true, color: { rgb: WHITE }, name: "Arial", sz: 10 },
+            fill: { fgColor: { rgb: NAV }, patternType: "solid" },
+            alignment: { horizontal: "center", vertical: "center", wrapText: true },
+            border: { bottom: { style: "medium", color: { rgb: NAV } } }
+        });
+    }
+    function dataCell(value, mono, bold, colorHex, fillHex, alignH) {
+        return s(value, 's', {
+            font: { bold: !!bold, color: { rgb: colorHex || "000000" },
+                    name: mono ? "Courier New" : "Arial", sz: 10 },
+            fill: fillHex ? { fgColor: { rgb: fillHex }, patternType: "solid" } : {},
+            alignment: { horizontal: alignH || "center", vertical: "center" }
+        });
+    }
+    function metaCell(value, fillHex) {
+        return s(value, 's', {
+            font: { color: { rgb: GRAY }, name: "Arial", sz: 9 },
+            fill: fillHex ? { fgColor: { rgb: fillHex }, patternType: "solid" } : {},
+            alignment: { horizontal: "center", vertical: "center" }
+        });
+    }
+    const ws1data = [];
+    ws1data.push([s(`CNC PART RUNTIME REPORT`, 's', {
+        font: { bold: true, sz: 14, color: { rgb: NAV }, name: "Arial" },
+        alignment: { horizontal: "left", vertical: "center" }
+    }), s(''), s(''), s(''), s(''), s(''), s(''), s('')]);
+    ws1data.push([s(`Part Family: ${prefix}  |  Generated: ${today}  |  ${processed} entries analyzed  |  ${skipped} stopped runs`, 's', {
+        font: { sz: 9, color: { rgb: GRAY }, name: "Arial" },
+        alignment: { horizontal: "left", vertical: "center" }
+    }), s(''), s(''), s(''), s(''), s(''), s(''), s('')]);
+    ws1data.push([s(''), s(''), s(''), s(''), s(''), s(''), s(''), s('')]);
+    ws1data.push([
+        hdrCell('PART NUMBER'),
+        hdrCell('OP 1\nAvg Runtime'),
+        hdrCell('OP 1\nRuns'),
+        hdrCell('-1 HOLD\nAvg Runtime'),
+        hdrCell('-1 HOLD\nRuns'),
+        hdrCell('OP 2\nAvg Runtime'),
+        hdrCell('OP 2\nRuns'),
+        hdrCell('EST. CYCLE TIME\nOP1 + OP2'),
+    ]);
+    rows.forEach((r, i) => {
+        const fill = i % 2 === 1 ? ALT : WHITE;
+        const cFill = r.cycle ? CYLFILL : fill;
+        ws1data.push([
+            dataCell(r.part,              true,  true,  NAV,  fill,  'left'),
+            dataCell(formatTime(r.op1Avg),  true,  false, '000000', fill),
+            metaCell(r.op1Runs || '—', fill),
+            dataCell(formatTime(r.holdAvg), true,  false, '000000', fill),
+            metaCell(r.holdRuns || '—', fill),
+            dataCell(formatTime(r.op2Avg),  true,  false, '000000', fill),
+            metaCell(r.op2Runs || '—', fill),
+            dataCell(formatTime(r.cycle),   true,  true,  NAV,  cFill),
+        ]);
+    });
+    ws1data.push([
+        s(`Total: ${rows.length} unique part numbers  |  Sum of est. cycle times: ${formatTime(rows.reduce((a,r)=>a+(r.cycle||0),0))}`, 's', {
+            font: { bold: true, sz: 9, color: { rgb: WHITE }, name: "Arial" },
+            fill: { fgColor: { rgb: NAV }, patternType: "solid" },
+            alignment: { horizontal: "left", vertical: "center" }
+        }),
+        s(''), s(''), s(''), s(''), s(''), s(''), s('')
+    ]);
+    const ws1 = XLSX.utils.aoa_to_sheet(ws1data);
+    ws1['!merges'] = [
+        { s:{r:0,c:0}, e:{r:0,c:7} },
+        { s:{r:1,c:0}, e:{r:1,c:7} },
+        { s:{r:2,c:0}, e:{r:2,c:7} },
+        { s:{r:ws1data.length-1,c:0}, e:{r:ws1data.length-1,c:7} },
+    ];
+    ws1['!cols'] = [
+        { wch: 22 }, { wch: 14 }, { wch: 7 },
+        { wch: 14 }, { wch: 7  },
+        { wch: 14 }, { wch: 7  }, { wch: 16 },
+    ];
+    ws1['!rows'] = [
+        { hpt: 22 }, { hpt: 14 }, { hpt: 6 }, { hpt: 30 },
+        ...rows.map(() => ({ hpt: 18 })),
+        { hpt: 20 }
+    ];
+    XLSX.utils.book_append_sheet(wb, ws1, "Runtime Report");
+    const withOps  = rows.filter(r => r.op1Avg || r.op2Avg);
+    const under5   = withOps.filter(r => (r.cycle||0) <  5*3600);
+    const mid      = withOps.filter(r => (r.cycle||0) >= 5*3600 && (r.cycle||0) <= 8*3600);
+    const over8    = withOps.filter(r => (r.cycle||0) >  8*3600);
+    const total_n  = withOps.length;
+    const ws2data = [];
+    ws2data.push([s('CNC RUNTIME — SUMMARY STATISTICS', 's', {
+        font: { bold: true, sz: 13, color: { rgb: NAV }, name: "Arial" },
+        alignment: { horizontal: "left", vertical: "center" }
+    }), s(''), s('')]);
+    ws2data.push([s(`Generated ${today}  ·  Prefix: ${prefix}`, 's', {
+        font: { sz: 9, color: { rgb: GRAY }, name: "Arial" },
+        alignment: { horizontal: "left", vertical: "center" }
+    }), s(''), s('')]);
+    ws2data.push([s(''), s(''), s('')]);
+    ws2data.push([hdrCell('Group'), hdrCell('# Parts'), hdrCell('% of Total')]);
+    const grpDefs = [
+        ['Under 5 hours  (< 5:00:00)',    under5, 'D1FAE5'],
+        ['5 to 8 hours  (5:00 – 8:00)',   mid,    'FEF3C7'],
+        ['Over 8 hours  (> 8:00:00)',      over8,  'FEE2E2'],
+    ];
+    grpDefs.forEach(([label, grp, bg]) => {
+        const pct = total_n ? `${(100*grp.length/total_n).toFixed(1)}%` : '0%';
+        ws2data.push([
+            s(label, 's', { font:{name:"Arial",sz:10}, fill:{fgColor:{rgb:bg},patternType:"solid"}, alignment:{horizontal:"left",vertical:"center"} }),
+            s(grp.length, 'n', { font:{bold:true,name:"Arial",sz:10}, fill:{fgColor:{rgb:bg},patternType:"solid"}, alignment:{horizontal:"center",vertical:"center"} }),
+            s(pct, 's', { font:{name:"Arial",sz:10}, fill:{fgColor:{rgb:bg},patternType:"solid"}, alignment:{horizontal:"center",vertical:"center"} }),
+        ]);
+    });
+    ws2data.push([s(''), s(''), s('')]);
+    ws2data.push([
+        s('Top 10 Longest Parts (by Est. Cycle Time)', 's', {
+            font: { bold: true, sz: 10, color: { rgb: NAV }, name: "Arial" },
+            alignment: { horizontal: "left", vertical: "center" }
+        }), s(''), s(''), s('')
+    ]);
+    ws2data.push([hdrCell('Part Number'), hdrCell('OP1 Avg'), hdrCell('OP2 Avg'), hdrCell('Cycle Time')]);
+    const top10 = [...rows]
+        .filter(r => !((r.op1Avg && r.op1Runs === 1) || (r.op2Avg && r.op2Runs === 1)))
+        .sort((a,b)=>(b.cycle||0)-(a.cycle||0)).slice(0,10);
+    top10.forEach((r, i) => {
+        const fill = i % 2 === 0 ? WHITE : ALT;
+        ws2data.push([
+            dataCell(r.part,              true, true,  NAV,     fill, 'left'),
+            dataCell(formatTime(r.op1Avg), true, false, '000000', fill),
+            dataCell(formatTime(r.op2Avg), true, false, '000000', fill),
+            dataCell(formatTime(r.cycle),  true, true,  NAV,     fill),
+        ]);
+    });
+    const ws2 = XLSX.utils.aoa_to_sheet(ws2data);
+    ws2['!merges'] = [
+        { s:{r:0,c:0}, e:{r:0,c:3} },
+        { s:{r:1,c:0}, e:{r:1,c:3} },
+        { s:{r:8,c:0}, e:{r:8,c:3} },
+    ];
+    ws2['!cols'] = [{ wch: 32 }, { wch: 13 }, { wch: 13 }, { wch: 14 }];
+    XLSX.utils.book_append_sheet(wb, ws2, "Summary Stats");
+    XLSX.writeFile(wb, `CNC_Runtime_Report_${dateStr}.xlsx`);
+}
+function parsePartNumberList(text) {
+    return text
+        .split(/[\r\n]+/)
+        .map(line => line.split(',')[0].trim())
+        .filter(p => p.length > 0 && isValidPartNumber(p));
+}
+function exportSchedule(pd) {
+    const today   = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+    const dateStr = new Date().toISOString().split('T')[0];
+    const hoursPerDay = hoursPer();
+    const NAV   = "1A3A5C";
+    const AMBER = "D97706";
+    const WHITE = "FFFFFF";
+    const ALT   = "F0F4F8";
+    const DARK  = "1E3A5F";
+    const GRAY  = "6B7280";
+    const GREEN = "065F46";
+    const GFILL = "D1FAE5";
+    const RFILL = "FEE2E2";
+    const RED   = "991B1B";
+    const YFILL = "FEF3C7";
+    const YLBL  = "78350F";
+    function s(value, type, style) {
+        return { v: value ?? '', t: type || 's', s: style || {} };
+    }
+    function hdr(value, bg, fg) {
+        return s(value, 's', {
+            font: { bold: true, color: { rgb: fg || WHITE }, name: "Arial", sz: 10 },
+            fill: { fgColor: { rgb: bg || NAV }, patternType: "solid" },
+            alignment: { horizontal: "center", vertical: "center", wrapText: true },
+            border: { bottom: { style: "medium", color: { rgb: bg || NAV } } }
+        });
+    }
+    function cell(value, opts = {}) {
+        return s(value, opts.type || 's', {
+            font: { bold: !!opts.bold, color: { rgb: opts.color || "333333" },
+                    name: opts.mono ? "Courier New" : "Arial", sz: opts.sz || 10 },
+            fill: opts.fill ? { fgColor: { rgb: opts.fill }, patternType: "solid" } : {},
+            alignment: { horizontal: opts.align || "center", vertical: "center" },
+            border: opts.border || {}
+        });
+    }
+    function numCell(value, opts = {}) {
+        return s(value.toFixed(opts.decimals ?? 2), 'n', {
+            font: { bold: !!opts.bold, color: { rgb: opts.color || "333333" },
+                    name: "Courier New", sz: opts.sz || 10 },
+            fill: opts.fill ? { fgColor: { rgb: opts.fill }, patternType: "solid" } : {},
+            alignment: { horizontal: "center", vertical: "center" }
+        });
+    }
+    let totalSeconds = 0;
+    let foundCount   = 0;
+    const partRows = [];
+    for (const rawPart of schedulePartNumbers) {
+        const key = Object.keys(pd).find(k => k.toUpperCase() === rawPart.toUpperCase()) || rawPart;
+        const d   = pd[key];
+        if (!d) {
+            partRows.push({ part: rawPart, op1: null, op2: null, total: null, found: false });
+            continue;
+        }
+        const op1 = avgSec(d.op1);
+        const op2 = avgSec(d.op2);
+        const total = (op1 || 0) + (op2 || 0);
+        totalSeconds += total;
+        foundCount++;
+        partRows.push({ part: rawPart, op1, op2, total, found: true });
+    }
+    const totalHours = totalSeconds / 3600;
+    const ws1data = [];
+    ws1data.push([s('CNC PRODUCTION SCHEDULE', 's', {
+        font: { bold: true, sz: 16, color: { rgb: WHITE }, name: "Arial" },
+        fill: { fgColor: { rgb: NAV }, patternType: "solid" },
+        alignment: { horizontal: "left", vertical: "center" }
+    }), s(''), s(''), s('')]);
+    ws1data.push([s(`Generated: ${today}  ·  ${foundCount} of ${schedulePartNumbers.length} parts found in log`, 's', {
+        font: { sz: 9, color: { rgb: GRAY }, name: "Arial" },
+        alignment: { horizontal: "left", vertical: "center" }
+    }), s(''), s(''), s('')]);
+    ws1data.push([s(''), s(''), s(''), s('')]);
+    ws1data.push([
+        hdr('PART NUMBER'),
+        hdr('OP 1\nAvg Runtime'),
+        hdr('OP 2\nAvg Runtime'),
+        hdr('TOTAL HOURS\nOP1 + OP2'),
+    ]);
+    partRows.forEach((r, i) => {
+        const fill = i % 2 === 0 ? WHITE : ALT;
+        if (!r.found) {
+            ws1data.push([
+                cell(r.part,  { mono: true, bold: true, color: NAV,   fill, align: 'left' }),
+                cell('—',     { color: 'AAAAAA', fill }),
+                cell('—',     { color: 'AAAAAA', fill }),
+                cell('Not in log', { color: 'AAAAAA', fill, sz: 9 }),
+            ]);
+        } else {
+            ws1data.push([
+                cell(r.part,                { mono: true, bold: true, color: NAV, fill, align: 'left' }),
+                cell(r.op1 ? formatTime(r.op1) : '—', { mono: true, color: r.op1 ? '111827' : 'AAAAAA', fill }),
+                cell(r.op2 ? formatTime(r.op2) : '—', { mono: true, color: r.op2 ? '111827' : 'AAAAAA', fill }),
+                numCell(r.total / 3600,     { bold: true, color: DARK, fill, decimals: 2 }),
+            ]);
+        }
+    });
+    ws1data.push([s(''), s(''), s(''), s('')]);
+    ws1data.push([
+        s('TOTAL RUN HOURS', 's', {
+            font: { bold: true, sz: 11, color: { rgb: WHITE }, name: "Arial" },
+            fill: { fgColor: { rgb: NAV }, patternType: "solid" },
+            alignment: { horizontal: "right", vertical: "center" }
+        }),
+        s(''), s(''),
+        s(totalHours.toFixed(2), 'n', {
+            font: { bold: true, sz: 13, color: { rgb: WHITE }, name: "Courier New" },
+            fill: { fgColor: { rgb: NAV }, patternType: "solid" },
+            alignment: { horizontal: "center", vertical: "center" }
+        })
+    ]);
+    ws1data.push([s(''), s(''), s(''), s('')]);
+    ws1data.push([s(''), s(''), s(''), s('')]);
+    ws1data.push([s(`PRODUCTION SCHEDULE  —  ${hoursPerDay}-HOUR WORKDAY`, 's', {
+        font: { bold: true, sz: 11, color: { rgb: WHITE }, name: "Arial" },
+        fill: { fgColor: { rgb: DARK }, patternType: "solid" },
+        alignment: { horizontal: "left", vertical: "center" }
+    }), s('', 's', { fill: { fgColor: { rgb: DARK }, patternType: "solid" } }),
+       s('', 's', { fill: { fgColor: { rgb: DARK }, patternType: "solid" } }),
+       s('', 's', { fill: { fgColor: { rgb: DARK }, patternType: "solid" } })]);
+    ws1data.push([
+        s('', 's', {}),
+        hdr('1 MACHINE',  NAV),
+        hdr('2 MACHINES', NAV),
+        hdr('3 MACHINES', NAV),
+    ]);
+    ws1data.push([
+        cell('Total Machine Hours', { bold: true, color: NAV, align: 'left' }),
+        numCell(totalHours,       { bold: true, color: '111827', fill: GFILL, decimals: 1 }),
+        numCell(totalHours / 2,   { bold: true, color: '111827', fill: YFILL, decimals: 1 }),
+        numCell(totalHours / 3,   { bold: true, color: '111827', fill: RFILL, decimals: 1 }),
+    ]);
+    ws1data.push([
+        cell(`Days Required  (${hoursPerDay}h/day)`, { bold: true, color: NAV, align: 'left' }),
+        numCell(totalHours / hoursPerDay,       { bold: true, color: GREEN, fill: GFILL, decimals: 1 }),
+        numCell(totalHours / 2 / hoursPerDay,   { bold: true, color: GREEN, fill: YFILL, decimals: 1 }),
+        numCell(totalHours / 3 / hoursPerDay,   { bold: true, color: GREEN, fill: RFILL, decimals: 1 }),
+    ]);
+    const ws1 = XLSX.utils.aoa_to_sheet(ws1data);
+    const totalRow  = 3 + partRows.length + 1;
+    const gridStart = totalRow + 3;
+    ws1['!merges'] = [
+        { s:{r:0,c:0}, e:{r:0,c:3} },
+        { s:{r:1,c:0}, e:{r:1,c:3} },
+        { s:{r:totalRow,c:0}, e:{r:totalRow,c:2} },
+        { s:{r:gridStart,c:0}, e:{r:gridStart,c:3} },
+    ];
+    ws1['!cols'] = [{ wch: 34 }, { wch: 15 }, { wch: 15 }, { wch: 15 }];
+    ws1['!rows'] = [{ hpt: 28 }, { hpt: 16 }];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws1, "Production Schedule");
+    XLSX.writeFile(wb, `CNC_Production_Schedule_${dateStr}.xlsx`);
+}
+</script>
+</body>
+</html>
