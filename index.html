@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yuumB/SZOc/bqNrxig5Ofap9a8ids66TYVpZu1yF2nw=' 'sha256-+o0MYFjlTZFBUShQ0pWGtVp5azTJ4z263Orp+CZUKxE=' 'sha256-6kpOC6d1Mu6DLH+IHE1tjrP/OoWxmKSLRG2GomIVnJI='; style-src 'sha256-dBBUZj8WxE8B6W7FbnEBmuvUKlluHJVZNoZDuJ3kIf4=' 'sha256-UZa76sMCOpT3mOPm5/mnBFTap1sD3JQsWzUHpKCGOnQ=' 'sha256-VkHpu+FFYIA6G/d+m0X1A9Gia3DvQUWid/cGvt+Xo/M=' 'sha256-XpA7rY5nwkbpws51gCJ3C/ZkK9NldCoVawtiJChmp7E=' 'sha256-9LSBLDVg+VwxuTQic5j1Q2dPhDbGdeE+pUZRxIHuFkI=' 'sha256-euWrxTHc1FzLBkgKkfoLOz5FHpW5PqNxrVfqP4dIOR8=' 'sha256-QOmHywwJ3/SD3q3YF+6aIOkg2fC+dGLkVRxcjCo/AOQ=' 'sha256-4u6vhI+w9UnvmsFKfxQm2HO9JJnID1SzB0Yg4tVxqR8=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yuumB/SZOc/bqNrxig5Ofap9a8ids66TYVpZu1yF2nw=' 'sha256-+o0MYFjlTZFBUShQ0pWGtVp5azTJ4z263Orp+CZUKxE=' 'sha256-TuIxZ/b9KtiVU+1kcZwLp5Si4vs7Ve3TK/L1TZNbIYQ='; style-src 'sha256-dBBUZj8WxE8B6W7FbnEBmuvUKlluHJVZNoZDuJ3kIf4=' 'sha256-UZa76sMCOpT3mOPm5/mnBFTap1sD3JQsWzUHpKCGOnQ=' 'sha256-VkHpu+FFYIA6G/d+m0X1A9Gia3DvQUWid/cGvt+Xo/M=' 'sha256-XpA7rY5nwkbpws51gCJ3C/ZkK9NldCoVawtiJChmp7E=' 'sha256-9LSBLDVg+VwxuTQic5j1Q2dPhDbGdeE+pUZRxIHuFkI=' 'sha256-euWrxTHc1FzLBkgKkfoLOz5FHpW5PqNxrVfqP4dIOR8=' 'sha256-QOmHywwJ3/SD3q3YF+6aIOkg2fC+dGLkVRxcjCo/AOQ=' 'sha256-4u6vhI+w9UnvmsFKfxQm2HO9JJnID1SzB0Yg4tVxqR8=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>G54 Labs | Mike Watkins, manufacturing and software engineer</title>
 <meta name="description" content="Mike Watkins: software engineer turned manufacturing engineer in San Diego. CNC programming, automation, GD&amp;T tools and AI projects.">
@@ -2035,11 +2035,12 @@ void main(){
   if(k>0.&&k<hit){col=vec3(.30,.33,.36)*(.55+.75*max(dot(n2,L),0.));}}
  gl_FragColor=vec4(col,1.);}`;
   const sh=(t,x)=>{const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
-  let P;try{P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,vs));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(P))}catch(e){console.warn(e);return null}
+  let P,uy,up,ut,us;const boot=()=>{try{P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,vs));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(P))}catch(e){console.warn(e);return false}
   gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);gl.useProgram(P);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
   for(const[k,x]of[['WRAP_S','CLAMP_TO_EDGE'],['WRAP_T','CLAMP_TO_EDGE'],['MIN_FILTER','LINEAR'],['MAG_FILTER','LINEAR']])gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_'+k],gl[x]);
-  const U=n=>gl.getUniformLocation(P,n),uy=U('yaw'),up=U('pitch'),ut=U('tool'),us=U('show');
+  const U=n=>gl.getUniformLocation(P,n);uy=U('yaw');up=U('pitch');ut=U('tool');us=U('show');return true};
+  if(!boot())return null;
   let yaw=-.5,pitch=.82,at=0,frac=0,y0=0,y1=NY-1,fresh=true,scrap=null,y=[0,0],zz=1,dia=.5;
   const stamp=(x,yy,z,r)=>{const cx=x/cell-.5,cy=yy/cell-.5,R=r/cell,dep=Math.min(255,Math.round(-z/.8*255));if(dep<=0)return;
     const a=Math.max(0,Math.ceil(cy-R)),b=Math.min(NY-1,Math.floor(cy+R));if(a<y0)y0=a;if(b>y1)y1=b;
@@ -2062,7 +2063,7 @@ void main(){
     y0=NY;y1=-1;gl.uniform1f(uy,yaw);gl.uniform1f(up,pitch);gl.uniform4f(ut,y[0]-6,4-y[1],zz,dia/2);gl.uniform1f(us,busy?1:0);gl.drawArrays(gl.TRIANGLES,0,3)};
   // Weight in pounds of the part once the leftover stock is gone
   const weigh=()=>{if(scrap===null)scrap=findScrap();let n=0;for(let k=0;k<NX*NY;k++)if(!scrap||!scrap[k])n+=Math.max(0,.75-map[k*2]/255*.8);return n*cell*cell*.0975};
-  return{v,reset,advance,finish,render,weigh,turn:(a,b)=>{yaw+=a;pitch=Math.min(1.5,Math.max(.25,pitch+b))}};
+  return{v,ok:()=>!gl.isContextLost(),again:()=>{fresh=true;return boot()},reset,advance,finish,render,weigh,turn:(a,b)=>{yaw+=a;pitch=Math.min(1.5,Math.max(.25,pitch+b))}};
 })();
 view=three?'3d':'top';let endT=0,held=false,onscreen=true;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function show(){
@@ -2079,12 +2080,18 @@ if(three){
   v.onpointerup=v.onpointercancel=()=>px=null;
   v.onkeydown=e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(k){e.preventDefault();held=true;three.turn(...k);if(time>=total)three.render(false)}};
   const seen=new IntersectionObserver(e=>{onscreen=e[0].isIntersecting});seen.observe(v);
+  // Graphics cards can drop a 3D picture at any time. Keep cutting in the top view, then go back to 3D when it returns.
+  const tabs=document.querySelector('.views');let back=false;
+  const lost=()=>{if(tabs.hidden)return;back=view==='3d';tabs.hidden=true;setView('top')};
+  v.addEventListener('webglcontextlost',e=>{e.preventDefault();lost()});
+  v.addEventListener('webglcontextrestored',()=>{if(!three.again())return;tabs.hidden=false;if(back)setView('3d')});
+  if(!three.ok())setTimeout(lost);
 }
 document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{setView(b.dataset.v)});
-function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;time=Math.min(total,time+dt*total/24);show();if(time<total)raf=requestAnimationFrame(tick);else{done();if(three&&!job.err){endT=t;last=t;raf=requestAnimationFrame(spin)}}}
-function run(src){
+function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;time=Math.min(total,time+dt*total/24);show();if(time<total)raf=requestAnimationFrame(tick);else{done();if(three&&!job.err&&!still){endT=t;last=t;raf=requestAnimationFrame(spin)}}}
+function run(src,play=true){
   cancelAnimationFrame(raf);job=parse(src);total=job.moves.reduce((a,m)=>a+m.t,0);three?.reset();held=false;$('wt').textContent='Cutting';
-  if(!total||still){time=total;show();done();return}
+  if(!total||(still&&!play)){time=total;show();done();if(total&&!job.err)$('msg').textContent='Press Run program to watch it cut.';return}
   time=0;$('msg').textContent='Running…';last=performance.now();raf=requestAnimationFrame(tick);
 }
 function size(){const w=Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1));if(w&&w!==cv.width){cv.width=w;cv.height=Math.round(w*2/3)}}
@@ -2094,7 +2101,7 @@ $('run').onclick=go;$('reset').onclick=()=>{$('code').value=PROGS[part];go()};
 document.querySelectorAll('.parts button').forEach(b=>b.onclick=()=>{part=b.dataset.p;document.querySelectorAll('.parts button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('code').value=PROGS[part];$('code').scrollTop=0;go()});
 
 setView(view);if(!three)document.querySelector(".views").hidden=true;
-run(PROGS.isogrid);
+run(PROGS.isogrid,false);
 }</script>
 
 </body></html>
