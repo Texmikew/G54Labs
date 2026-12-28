@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3GEkTzlXUc5nqn7YJzDulKONcjFOpL7w3q27n6Bk8JE='; style-src 'sha256-/Ryi4wizix2e7HQYQHp4YJfgFtYfAs200ZATllbB9hE=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Check hole and pin position, hole patterns, fasteners, flatness, profile, runout, countersinks and more, with the math shown. Inch or metric, free in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="G54 Labs">
+<meta property="og:url" content="https://g54labs.dev/gdt-tools.html">
+<meta property="og:title" content="GD&amp;T inspection tools">
+<meta property="og:description" content="Check hole and pin position, hole patterns, fasteners, flatness, profile, runout, countersinks and more, with the math shown. Inch or metric, free in your browser.">
+<meta property="og:image" content="https://g54labs.dev/preview.png">
+<link rel="canonical" href="https://g54labs.dev/gdt-tools.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%230D3B66'/%3E%3Cg transform='translate(-30 -37.5) scale(.43)'%3E%3Cpath fill='%23fff' d='M175 173L208 173L208.00 154.00C208.00 129.88 196.12 118.00 172.00 118.00L147.00 118.00C122.88 118.00 111.00 129.88 111.00 154.00L111.00 260.00C111.00 284.12 122.88 296.00 147.00 296.00L172.00 296.00C196.12 296.00 208.00 284.12 208.00 260.00L208 201L160 201L160 225L175 225L175.00 262.00C175.00 268.03 172.03 271.00 166.00 271.00L153.00 271.00C146.97 271.00 144.00 268.03 144.00 262.00L144.00 151.00C144.00 144.97 146.97 142.00 153.00 142.00L166.00 142.00C172.03 142.00 175.00 144.97 175.00 151.00Z'/%3E%3C/g%3E%3Ccircle cx='80' cy='24' r='11' fill='%23D7A318'/%3E%3C/svg%3E">
+<title>GD&amp;T inspection tools | G54 Labs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#171C21;--head:#002546;--blue:#0D3B66;--gold:#D7A318;--mute:#42474F;--line:#C3C6D0;--soft:#E9EEF4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--head);font-family:"Barlow Semi Condensed",Barlow,Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:30px}h3{font-size:21px;margin-bottom:6px}p{margin:0}
+.band{padding:clamp(28px,4vw,52px) max(16px,calc((100% - 1240px)/2),3vw)}.tint{background:var(--soft)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+input,textarea{width:100%;height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg)}
+textarea{height:auto;padding:10px 12px;resize:vertical;line-height:1.45;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mute{color:var(--mute);font-size:15px}.mt{margin-top:8px}.mt2{margin-top:22px!important}.wide{max-width:68ch;margin:10px 0 18px}
+.site{border-bottom:1px solid var(--line);padding:8px max(16px,calc((100% - 1240px)/2),3vw);display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}.site a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.site a:hover{text-decoration:underline}.site a:first-child{margin-right:auto}.site svg{display:block;width:150px;height:auto}
+.head{padding:18px max(16px,calc((100% - 1240px)/2),3vw)}.head h1{font-size:34px}.lead{margin-top:8px;font-size:17px;max-width:72ch}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);font-weight:600}
+.seg button:hover{border-color:var(--blue)}.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#in{padding:24px 3vw 32px max(16px,calc((100vw - 1240px)/2),3vw);background:var(--soft);display:grid;gap:18px;align-content:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.drop{background:var(--bg);border:1.5px dashed #737780;border-radius:4px;padding:14px}.drop.over{border-color:var(--blue);background:#DEE8F3}
+.drop input{border:0;height:auto;padding:0}.drop input::file-selector-button{min-height:44px;padding:0 16px;margin-right:12px;border:0;border-radius:3px;background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#loaded{font-weight:600;margin-top:8px}
+#out{background:var(--head);color:#fff;padding:24px max(16px,calc((100vw - 1240px)/2),3vw) 32px 3vw;display:grid;gap:20px;align-content:start}
+#what{font-weight:700;font-size:19px}
+
+.acts{display:flex;flex-wrap:wrap;gap:10px}.gold,.ghost{min-height:46px;padding:0 18px;border-radius:4px;font-weight:700;border:1.5px solid var(--gold);background:var(--gold);color:#261A00}.ghost{background:none;border-color:#fff;color:#fff}.gold:disabled{opacity:.5;cursor:default}
+table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:10px 0 10px 18px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:middle}th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{border-top:0;font-size:15px;vertical-align:bottom;line-height:1.25}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 40px;margin-top:18px}
+@media(max-width:699px){#app{grid-template-columns:minmax(0,1fr)}#in,#out{padding-inline:16px}}
+@media print{#in,#nav,#navm,.seg,.site,#basis,#cp{display:none!important}#app{display:block}#out{background:none;color:#000;padding:0}#math h3{color:#000}}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+select{width:100%;height:46px;padding:0 10px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);font:inherit;color:inherit}
+#nav{display:flex;flex-wrap:wrap;gap:14px 32px;padding:0 max(16px,calc((100% - 1240px)/2),3vw) 20px}#nav p{font-weight:600;font-size:15px;margin-bottom:6px;color:var(--mute)}#navm{display:none;padding:0 16px 16px}
+#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;align-items:end}#form>.w{grid-column:1/-1}#form small{display:block;font-weight:400;color:var(--mute);font-size:14px}#in h2+p{margin-top:8px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+textarea{white-space:pre;overflow:auto}
+#res{border-radius:5px;padding:16px 20px 18px;background:#123C61}#res b{display:block;font:700 clamp(28px,3.4vw,42px)/1.1 "Barlow Semi Condensed",Barlow,Arial,sans-serif}#res p{margin-top:6px;font-size:17px;font-weight:500}
+#res.ok{background:#fff;color:#171C21}#res.ok b{color:var(--head)}#res.no{background:#93000A}
+#pic svg{display:block;width:100%;max-height:300px;background:#F6FAFF;border-radius:5px}#pic:empty,#tab:empty,#math:empty,#nt:empty{display:none}
+#out table{font-size:16px}#out th,#out td{border-color:#52708E;padding:7px 0 7px 14px}#out th:first-child,#out td:first-child{padding-left:0}#out thead th{font-size:14px}.bad{color:#FFB4AB;font-weight:700}
+#math{overflow-x:auto}#math h3{color:#fff}#math ol{margin:0;padding-left:20px;display:grid;gap:3px;font-variant-numeric:tabular-nums}
+.ghost{background:none;border-color:#fff}#cpd{margin-left:8px}
+.fcf{display:inline-flex;border:2px solid #171C21;background:#fff;color:#171C21;font:600 24px/1 "Barlow Semi Condensed",Barlow,Arial,sans-serif}.fcf>*{padding:10px 14px;border-left:2px solid #171C21;display:flex;align-items:center;gap:6px}.fcf>:first-child{border:0}.fcf svg{width:28px!important;height:28px;background:none!important}.fcf i{font-style:normal;border:2px solid;border-radius:50%;width:27px;height:27px;display:grid;place-items:center;font-size:16px}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+@media(max-width:699px){#nav{display:none}#navm{display:block}}
+@media(max-width:420px){#form{gap:12px 10px}}
+#f_r{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header class="site"><a href="./" aria-label="G54 Labs home"><svg viewBox="1 0 360 104" role="img" aria-label="G54 Labs"><path fill="none" stroke="#0A3459" stroke-width="7" stroke-linejoin="round" d="M130 16.5H5.5V99H160V47"/><g transform="translate(-22 -18.2) scale(.372)"><path fill="#0A3459" d="M175 173L208 173L208.00 154.00C208.00 129.88 196.12 118.00 172.00 118.00L147.00 118.00C122.88 118.00 111.00 129.88 111.00 154.00L111.00 260.00C111.00 284.12 122.88 296.00 147.00 296.00L172.00 296.00C196.12 296.00 208.00 284.12 208.00 260.00L208 201L160 201L160 225L175 225L175.00 262.00C175.00 268.03 172.03 271.00 166.00 271.00L153.00 271.00C146.97 271.00 144.00 268.03 144.00 262.00L144.00 151.00C144.00 144.97 146.97 142.00 153.00 142.00L166.00 142.00C172.03 142.00 175.00 144.97 175.00 151.00ZM323 118L231 118L231 209L281.00 209.00C287.70 209.00 291.00 212.30 291.00 219.00L291.00 262.00C291.00 268.03 288.03 271.00 282.00 271.00L271.00 271.00C264.97 271.00 262.00 268.03 262.00 262.00L262 238L229.5 238L229.50 260.00C229.50 284.12 241.38 296.00 265.50 296.00L288.00 296.00C312.12 296.00 324.00 284.12 324.00 260.00L324.00 219.50C324.00 195.38 312.12 183.50 288.00 183.50L263 183.5L263 143.5L323 143.5ZM395 118H425.5L369.5 234.5H402V196.5H433V234.5H452V260H433V296H402V260H337.5V233Z"/></g><circle cx="160" cy="24" r="12" fill="none" stroke="#D7A318" stroke-width="5.5"/><path fill="none" stroke="#D7A318" stroke-width="5.5" d="M137 24H183M160 1V47"/><g transform="translate(9.80 -249.29) scale(.665)"><path fill="#0A3459" fill-rule="evenodd" d="M280 415L296 415L296 516L325 516L325 529L280 529ZM349 415L372 415L394 529L378 529L373.4 502L348.6 502L344 529L328 529ZM360.5 429L371 489L350.5 489ZM406 415L441.50 415.00C454.90 415.00 461.50 421.60 461.50 435.00L461.50 455.00C461.50 463.04 458.13 469.08 451.28 473.29L455 471L452.24 469.03C458.78 473.70 462.00 479.96 462.00 488.00L462.00 509.00C462.00 522.40 455.40 529.00 442.00 529.00L406 529ZM422 428L439.00 428.00C443.69 428.00 446.00 430.31 446.00 435.00L446.00 457.00C446.00 461.69 443.69 464.00 439.00 464.00L422 464ZM422 477L439.00 477.00C443.69 477.00 446.00 479.31 446.00 484.00L446.00 509.00C446.00 513.69 443.69 516.00 439.00 516.00L422 516ZM511 448L527 448L527.00 435.00C527.00 421.60 520.40 415.00 507.00 415.00L495.50 415.00C482.10 415.00 475.50 421.60 475.50 435.00L475.50 457.00C475.50 470.40 482.10 477.00 495.50 477.00L504.00 477.00C508.69 477.00 511.00 479.31 511.00 484.00L511.00 509.00C511.00 513.69 508.69 516.00 504.00 516.00L499.00 516.00C494.31 516.00 492.00 513.69 492.00 509.00L492 496L475.5 496L475.50 509.00C475.50 522.40 482.10 529.00 495.50 529.00L507.50 529.00C520.90 529.00 527.50 522.40 527.50 509.00L527.50 484.00C527.50 470.60 520.90 464.00 507.50 464.00L499.00 464.00C494.31 464.00 492.00 461.69 492.00 457.00L492.00 435.00C492.00 430.31 494.31 428.00 499.00 428.00L504.00 428.00C508.69 428.00 511.00 430.31 511.00 435.00Z"/></g></svg></a><a href="./#projects">Projects</a><a href="./#gdt">GD&amp;T tools</a><a href="./#contact">Contact</a></header>
+<div class="head"><div><h1>GD&amp;T inspection tools</h1><p class="mute lead">Do the inspection math at the bench, and see how each answer was worked out.</p></div>
+<div class="seg" id="unit" role="group" aria-label="Units"><button type="button" data-u="in" aria-pressed="true">Inch</button><button type="button" data-u="mm" aria-pressed="false">Metric</button></div></div>
+<main>
+<nav id="nav" aria-label="Tools"></nav>
+<div id="navm"><label for="navs">Tool</label><select id="navs"></select></div>
+<section id="app">
+  <div id="in"><div><h2 id="tt"></h2><p id="ti"></p></div><form id="form" autocomplete="off"></form>
+    <div class="seg"><button type="button" id="ex">Load the example</button><button type="button" id="clr">Clear</button></div></div>
+  <div id="out"><div id="res" role="status"></div><div id="pic"></div><div id="tab"></div><div id="math"></div><p id="nt"></p>
+    <div><button type="button" class="ghost" id="cp">Copy the result</button> <span id="cpd" role="status"></span></div></div>
+</section>
+<section class="band" id="basis"><h2>What the math assumes</h2><div class="how">
+<div><h3>Size comes first</h3><p>A hole or pin that fails its size limits fails here, and earns no bonus tolerance.</p></div>
+<div><h3>Use the right size for bonus</h3><p>For MMC, enter the largest pin that fits a hole, or the smallest ring that fits over a pin. A two-point reading can overstate the bonus.</p></div>
+<div><h3>Tolerances round down</h3><p>Fastener tolerances are never rounded up past the clearance you have.</p></div>
+<div><h3>The drawing decides</h3><p>Based on ASME Y14.5-2018. For learning and quick checks. Use the drawing and the standard to accept or reject parts.</p></div>
+</div></section>
+</main>
+<script>
+'use strict';
+// ---------- inspection math: no page code in here ----------
+const EPS=1e-9,RAD=Math.PI/180;
+// Convex minimum on [a,b] by golden section
+function gold(f,a,b,n=44){const g=.6180339887498949;let c=b-g*(b-a),d=a+g*(b-a),fc=f(c),fd=f(d);
+ for(let i=0;i<n;i++){if(fc<=fd){b=d;d=c;fd=fc;c=b-g*(b-a);fc=f(c)}else{a=c;c=d;fc=fd;d=a+g*(b-a);fd=f(d)}}return(a+b)/2}
+// Bonus and size check. kind hole|pin, mod R|M|L
+function sizeCheck(q){
+ const sizeOk=q.size>=q.min-EPS&&q.size<=q.max+EPS,hole=q.kind==='hole',mmc=hole?q.min:q.max,lmc=hole?q.max:q.min;
+ const bonus=q.mod==='R'||!sizeOk?0:Math.max(0,Math.abs(q.size-(q.mod==='M'?mmc:lmc)));
+ const vc=q.mod==='R'?null:q.mod==='M'?(hole?mmc-q.tol:mmc+q.tol):(hole?lmc+q.tol:lmc-q.tol);
+ return{sizeOk,mmc,lmc,bonus,allowed:q.tol+bonus,vc}}
+// a = center at the top surface, b = center at the far end (optional), depth between them.
+// proj = height of a projected zone above the top surface.
+function position(q){
+ const s=sizeCheck(q),d=(p,n)=>[p[0]-n[0],p[1]-n[1]],e1=d(q.a,q.nom),ends=[];
+ if(q.b){const e2=d(q.b,q.nom);
+  if(q.proj>0){const k=q.proj/q.depth;ends.push(['At the surface',e1],['Top of the projected zone',[e1[0]+(e1[0]-e2[0])*k,e1[1]+(e1[1]-e2[1])*k]])}
+  else ends.push(['At the top',e1],['At the bottom',e2])}
+ else ends.push(['Center',e1]);
+ const list=ends.map(([name,e])=>({name,dx:e[0],dy:e[1],act:2*Math.hypot(e[0],e[1])})),worst=list.reduce((m,x)=>x.act>m.act?x:m);
+ return{...s,list,worst,act:worst.act,posOk:worst.act<=s.allowed+EPS,ok:s.sizeOk&&worst.act<=s.allowed+EPS}}
+// rows [{n:[x,y],m:[x,y],allowed}], fit: lock | rotate | shift | free. shift = total datum clearance (diameter), spin = may it rotate
+function pattern(rows,fit,shift=0,spin=true){
+ const act=(r,p)=>2*Math.hypot(p[0]-r.n[0],p[1]-r.n[1]),over=(r,p)=>act(r,p)-r.allowed;
+ const before=rows.map(r=>act(r,r.m)),err=Math.max(...before)/2;
+ const mean=k=>[0,1].map(i=>rows.reduce((s,r)=>s+r[k][i],0)/rows.length);
+ const free=fit==='free',m0=free?mean('m'):[0,0],n0=free?mean('n'):[0,0];
+ const S=free?err*4+1e-12:fit==='shift'?shift/2:0,canSpin=free||fit==='rotate'||(fit==='shift'&&spin);
+ let A=0,B=0,rr=0;for(const r of rows){const mx=r.m[0]-m0[0],my=r.m[1]-m0[1],nx=r.n[0]-n0[0],ny=r.n[1]-n0[1];A+=mx*nx+my*ny;B+=mx*ny-my*nx;rr=Math.max(rr,Math.hypot(nx,ny))}
+ const t0=canSpin&&rr>0?Math.atan2(B,A):0,w=canSpin&&rr>0?Math.min(.5,6*err/rr+1e-12):0;
+ const at=(t,dx,dy)=>{const c=Math.cos(t),s=Math.sin(t);return rows.map(r=>{const x=r.m[0]-m0[0],y=r.m[1]-m0[1];return[c*x-s*y+n0[0]+dx,s*x+c*y+n0[1]+dy]})};
+ // worst overage for a turn and shift, with the turn done once
+ const solveShift=t=>{const p=at(t,0,0).map((v,i)=>[v[0]-rows[i].n[0],v[1]-rows[i].n[1],rows[i].allowed]);
+  const f=(dx,dy)=>{let m=-Infinity;for(const v of p){const o=2*Math.hypot(v[0]+dx,v[1]+dy)-v[2];if(o>m)m=o}return m};
+  if(!S)return[0,0,f(0,0)];
+  const iy=dx=>{const h=Math.sqrt(Math.max(0,S*S-dx*dx));return gold(dy=>f(dx,dy),-h,h,38)},dx=gold(x=>f(x,iy(x)),-S,S,38),dy=iy(dx);return[dx,dy,f(dx,dy)]};
+ let t=w?gold(t=>solveShift(t)[2],t0-w,t0+w,38):0,[dx,dy,v]=solveShift(t);
+ const none=rows.reduce((m,r)=>Math.max(m,over(r,r.m)),-Infinity);
+ let pts=at(t,dx,dy),move;
+ if(fit==='lock'||none<=v+1e-12){t=0;move=[0,0];pts=rows.map(r=>r.m)}
+ else{const c=Math.cos(t),s=Math.sin(t);move=[-c*m0[0]+s*m0[1]+n0[0]+dx,-s*m0[0]-c*m0[1]+n0[1]+dy]} // where the measured origin lands
+ const after=rows.map((r,i)=>act(r,pts[i]));
+ return{before,after,pts,turn:t/RAD,move,okBefore:rows.map((r,i)=>before[i]<=r.allowed+EPS),okAfter:rows.map((r,i)=>after[i]<=r.allowed+1e-7)}}
+// Fasteners. split = tapped part's share, 0 to 1. k = 1+2P/D when the tapped hole has no projected zone
+function fastener(kind,F,H,split=.5,k=1){const gap=H-F;if(kind==='float')return{gap,clear:gap,tapped:null};const u=gap/((1-split)+split*k);return{gap,clear:(1-split)*u,tapped:split*u}}
+const holeFor=(kind,F,Tc,Tt=0,k=1)=>kind==='float'?F+Tc:F+Tc+Tt*k;
+// Surface points [x,y,z]
+function plane(p){const n=p.length,m=[0,1,2].map(i=>p.reduce((s,q)=>s+q[i],0)/n);
+ const sx=Math.max(...p.map(q=>Math.abs(q[0]-m[0])))||1,sy=Math.max(...p.map(q=>Math.abs(q[1]-m[1])))||1,u=p.map(q=>[(q[0]-m[0])/sx,(q[1]-m[1])/sy,q[2]-m[2]]);
+ let a=0,b=0,c=0,d=0,e=0;for(const q of u){a+=q[0]*q[0];b+=q[0]*q[1];c+=q[1]*q[1];d+=q[0]*q[2];e+=q[1]*q[2]}
+ const det=a*c-b*b;if(n<4||det<1e-9*Math.max(a*c,1e-30)||!(a>0&&c>0))return null;
+ const A0=(d*c-e*b)/det,B0=(e*a-d*b)/det,raw=Math.max(...p.map(q=>q[2]))-Math.min(...p.map(q=>q[2]));
+ const f=(A,B)=>{let lo=Infinity,hi=-Infinity;for(const q of u){const r=q[2]-A*q[0]-B*q[1];if(r<lo)lo=r;if(r>hi)hi=r}return hi-lo};
+ // The best plane can't sit further from the least-squares plane than its spread allows, except on odd layouts, so widen until inside.
+ let w=2*f(A0,B0)+1e-15,A,B;for(let i=0;i<12;i++){const ib=x=>gold(y=>f(x,y),B0-w,B0+w,50);A=gold(x=>f(x,ib(x)),A0-w,A0+w,50);B=ib(A);if(Math.abs(A-A0)<.95*w&&Math.abs(B-B0)<.95*w)break;w*=4}
+ const kx=A/sx,ky=B/sy,cos=1/Math.sqrt(1+kx*kx+ky*ky),res=u.map(q=>(q[2]-A*q[0]-B*q[1])*cos),lo=Math.min(...res);
+ return{flat:Math.max(...res)-lo,parallel:raw,tilt:[Math.atan(kx)/RAD,Math.atan(ky)/RAD],res:res.map(r=>r-lo)}}
+// Profile. out = share of the zone outside true shape (adds material). + deviation is outside.
+function profile(T,out,hi,lo){const inn=T-out,mid=out-T/2,act=2*Math.max(Math.abs(hi-mid),Math.abs(lo-mid));return{inn,act,overOut:Math.max(0,hi-out),overIn:Math.max(0,-inn-lo),ok:hi<=out+EPS&&lo>=-inn-EPS}}
+// Evenly spaced indicator readings around one turn
+function runout(r){const n=r.length;let a=0,b=0;const m=r.reduce((s,v)=>s+v,0)/n;r.forEach((v,i)=>{a+=v*Math.cos(2*Math.PI*i/n);b+=v*Math.sin(2*Math.PI*i/n)});a*=2/n;b*=2/n;
+ const left=r.map((v,i)=>v-m-a*Math.cos(2*Math.PI*i/n)-b*Math.sin(2*Math.PI*i/n)),sp=v=>Math.max(...v)-Math.min(...v);
+ return{fim:sp(r),off:Math.hypot(a,b),dir:(Math.atan2(b,a)/RAD+360)%360,round:sp(left),left}}
+// Bench
+function countersink(ang,ball,h){const t=ang/2*RAD,R=ball/2,c=h-R;return{dia:2*(R/Math.cos(t)-c*Math.tan(t)),contact:ball*Math.cos(t),seat:c-R*Math.sin(t)}}
+const csHeight=(ang,ball,dia)=>{const t=ang/2*RAD,R=ball/2;return R+(R/Math.cos(t)-dia/2)/Math.tan(t)};
+const dovetail=(male,ang,pin,over)=>{const k=pin*(1+1/Math.tan(ang/2*RAD));return male?over-k:over+k};
+const sineBar=(len,ang)=>len*Math.sin(ang*RAD),angleBand=(len,ang)=>len*Math.tan(ang*RAD);
+const toRef=(reading,cPart,tPart,cGage,tGage)=>reading*(1+cGage*(tGage-68))/(1+cPart*(tPart-68));
+const plating=(hole,min,max,tLo,tHi)=>hole?{min:min+2*tHi,max:max+2*tLo}:{min:min-2*tLo,max:max-2*tHi};
+// Show two numbers with enough digits that they never contradict the verdict
+function pair(a,b,ok,d){for(let k=d;k<9;k++){const x=a.toFixed(k),y=b.toFixed(k);if((+x<=+y)===ok)return[x,y]}return[a.toFixed(9),b.toFixed(9)]}
+const down=(v,d)=>(Math.floor(v*10**d+1e-6)/10**d).toFixed(d);
+// ---------- page ----------
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let U='in',cur='pos',V={};
+const dp=()=>U==='in'?4:3,lead=s=>U==='in'?s.replace(/^(-?)0\./,'$1.'):s,L=(v,d=dp())=>lead((Math.abs(v)<.5/10**d?0:v).toFixed(d)),un=()=>U==='in'?' in':' mm',P2=(a,b,ok)=>pair(a,b,ok,dp()).map(lead);
+const n1=(k,l,ex,o={})=>({k,l,ex,t:'n',len:1,...o}),ch=(k,l,ex,o,x={})=>({k,l,ex,t:'c',o,w:1,...x}),ar=(k,l,ex,o={})=>({k,l,ex,t:'a',w:1,...o});
+const say=(ok,head,sub,x={})=>({ok,head,sub,...x});
+const MOD=[['M','At MMC'],['R','Regardless of size'],['L','At LMC']],KIND=[['hole','Hole'],['pin','Pin']];
+const circ=(x,y,r,a='')=>`<circle cx="${x}" cy="${y}" r="${r}" ${a}/>`,txt=(x,y,t,a='')=>`<text x="${x}" y="${y}" ${a}>${t}</text>`;
+const svg=(w,h,label,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}"><g font-family="Barlow,Arial,sans-serif" font-size="15" fill="#171C21">${b}</g></svg>`;
+const target=(pts,zone,base)=>{const m=Math.max(zone/2,...pts.map(p=>Math.hypot(p.x,p.y)))*1.15||1,k=135/m;
+ return svg(440,300,'Measured centers against the tolerance zone',circ(220,150,zone/2*k,'fill="#0D3B66" fill-opacity=".14" stroke="#0D3B66" stroke-width="2.5"')+(base&&base<zone?circ(220,150,base/2*k,'fill="none" stroke="#0D3B66" stroke-width="1.5" stroke-dasharray="6 5"'):'')+'<path d="M220 8V292M78 150H362" stroke="#737780" stroke-dasharray="14 4 4 4"/>'+pts.map(p=>circ(220+p.x*k,150-p.y*k,p.ghost?5:8,p.ghost?'fill="none" stroke="#5B6470" stroke-width="2"':`fill="${p.bad?'#BA1A1A':'#D7A318'}" stroke="#261A00" stroke-width="1.5"`)+(p.t?txt(231+p.x*k,145-p.y*k,p.t,'font-weight="600"'):'')).join('')+txt(10,24,'Zone ⌀'+L(zone)))};
+// Rows of numbers from a text box
+function table(s,min,max,what){const rows=[];for(const [i,l] of s.split(/\r?\n/).entries()){if(!l.trim())continue;const v=l.trim().split(/[\s,;]+/).map(Number);if(v.some(x=>!isFinite(x))){if(!rows.length&&/[a-z]/i.test(l))continue;throw`Line ${i+1} of ${what} has something that isn't a number.`}if(v.length<min||v.length>max)throw`Line ${i+1} of ${what} needs ${min===max?min:min+' to '+max} numbers.`;rows.push(v)}return rows}
+const IC={position:'<circle cx="12" cy="12" r="6"/><path d="M12 2v20M2 12h20"/>',straightness:'<path d="M3 12h18"/>',flatness:'<path d="M7 7h14l-4 10H3Z"/>',circularity:'<circle cx="12" cy="12" r="8"/>',cylindricity:'<circle cx="12" cy="12" r="5"/><path d="M4 20 9 4M15 20l5-16"/>',angularity:'<path d="M21 19H3L18 5"/>',perpendicularity:'<path d="M12 4v16M3 20h18"/>',parallelism:'<path d="M5 20 11 4M13 20l6-16"/>',line:'<path d="M3 17a9 9 0 0 1 18 0"/>',surface:'<path d="M3 17a9 9 0 0 1 18 0Z"/>',circular:'<path d="M5 20 18 6M11 6h7v7"/>',total:'<path d="M2 20 11 8M6 8h5v5M11 20l9-12M15 8h5v5M2 20h9"/>',concentricity:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',symmetry:'<path d="M7 6h10M3 12h18M7 18h10"/>'};
+const icon=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+// key: name, family, sentence for a surface, sentence for a hole or pin, how to check
+const SY={position:['Position','loc',null,'must sit within the zone at its exact location','Measure X and Y from the datums, then use the hole or pin position tool.'],
+flatness:['Flatness','form','The whole surface must lie between two parallel planes','The middle plane of the slot or tab must lie between two parallel planes','Take a grid of readings and remove the tilt. The flatness tool does this.'],
+straightness:['Straightness','form','Each line along the surface must lie between two parallel lines','The axis must stay within the zone along its length','Run an indicator along the line, or check the axis at several depths.'],
+circularity:['Circularity','round','Each cross-section must lie between two circles','Each cross-section must lie between two circles','Use a roundness tester. Two-point readings miss three-lobed parts.'],
+cylindricity:['Cylindricity','round','The whole surface must lie between two cylinders','The whole surface must lie between two cylinders','Use a roundness tester or a CMM with many points along the length.'],
+perpendicularity:['Perpendicularity','ori','The surface must lie between two planes square to the datum','The axis must stay within a zone square to the datum','Clamp to the datum on a square or angle plate and indicate the surface.'],
+parallelism:['Parallelism','ori','The surface must lie between two planes parallel to the datum','The axis must stay within a zone parallel to the datum','Set the datum on the plate and sweep the surface. High minus low is the answer.'],
+angularity:['Angularity','ori','The surface must lie between two planes at the exact angle to the datum','The axis must stay within a zone at the exact angle to the datum','Tilt the part on a sine bar so the surface reads level, then sweep it.'],
+surface:['Profile of a surface','prof','The whole surface must stay inside a zone that follows its true shape','The whole surface must stay inside a zone that follows its true shape','Take CMM or scan deviations from the model, then use the profile tool.'],
+line:['Profile of a line','prof','Each cross-section must stay inside a zone that follows its true shape','Each cross-section must stay inside a zone that follows its true shape','Trace or scan single cross-sections and compare them with the model.'],
+circular:['Circular runout','run','Each circle on the surface may move the indicator only this much in one turn','Each circle on the surface may move the indicator only this much in one turn','Turn the part on the datum axis and read the indicator at one place at a time.'],
+total:['Total runout','run','The whole surface may move the indicator only this much as the part turns','The whole surface may move the indicator only this much as the part turns','Turn the part on the datum axis while moving the indicator along the surface.'],
+concentricity:['Concentricity (older drawings)','old'],symmetry:['Symmetry (older drawings)','old']};
+const CTE=[['13.1','6061 or 7075 aluminum'],['6.8','4140 steel'],['6.0','17-4 PH stainless'],['9.6','304 stainless'],['8.9','316 stainless'],['4.8','Ti-6Al-4V titanium'],['7.2','Inconel 718']];
+const T={
+pos:{g:'Holes',n:'Hole or pin position',i:'Checks size first, then position with any bonus tolerance.',f:[
+ ch('kind','Feature','hole',KIND),ch('mod','Material condition','M',MOD),n1('min','Smallest size allowed','.250'),n1('max','Largest size allowed','.260'),n1('size','Measured size','.254'),n1('tol','Position tolerance, ⌀','.005'),
+ n1('nx','Nominal X','2.5000',{neg:1}),n1('ny','Nominal Y','1.2500',{neg:1}),n1('mx','Measured X','2.5036',{neg:1}),n1('my','Measured Y','1.2471',{neg:1}),
+ ch('deep','Where was it measured?','n',[['n','One depth'],['y','Top and bottom'],['p','Projected zone']]),
+ n1('bx','Measured X, far end','2.5030',{neg:1,if:v=>v.deep!=='n'}),n1('by','Measured Y, far end','1.2475',{neg:1,if:v=>v.deep!=='n'}),n1('depth','Distance between the two depths','.500',{if:v=>v.deep!=='n'}),n1('proj','Projected zone height','.750',{if:v=>v.deep==='p'})],
+ c(v){if(v.min>v.max)throw'The smallest size is larger than the largest size.';if(v.deep!=='n'&&!(v.depth>0))throw'The distance between depths has to be more than zero.';
+  const q={...v,nom:[v.nx,v.ny],a:[v.mx,v.my]};if(v.deep!=='n'){q.b=[v.bx,v.by];if(v.deep==='p'){if(!(v.proj>0))throw'The projected zone height has to be more than zero.';q.proj=v.proj}}
+  const r=position(q),[a,b]=P2(r.act,r.allowed,r.posOk),M=[];
+  if(v.mod!=='R')M.push(r.sizeOk?`Bonus = difference between ${L(v.size)} and ${L(v.mod==='M'?r.mmc:r.lmc)} = ${L(r.bonus)}`:'No bonus, because the size is out');
+  M.push(`Allowed = ${L(v.tol)}${v.mod==='R'?'':' + '+L(r.bonus)} = ⌀${b}`);for(const e of r.list)M.push(`${e.name}: 2 × √(${L(Math.abs(e.dx))}² + ${L(Math.abs(e.dy))}²) = ⌀${e===r.worst?a:L(e.act)}`);
+  if(r.vc!==null)M.push(`${v.mod==='M'?'Virtual condition':'Virtual condition at LMC'} = ${L(r.vc)}`);
+  const over=r.act-r.allowed;
+  return say(r.ok,!r.sizeOk?'Fails size':r.ok?'In tolerance':'Out of tolerance',!r.sizeOk?`${L(v.size)} is ${v.size<v.min?'under':'over'} the ${L(v.size<v.min?v.min:v.max)} limit. Position is ⌀${a} against ⌀${b}.`:`Position ⌀${a}, allowed ⌀${b}.`+(r.ok?'':` Over by ${L(Math.max(over,0),dp()+(over<.5/10**dp()?2:0))}.`),{math:M,svg:target(r.list.map((e,i)=>({x:e.dx,y:e.dy,bad:!r.posOk&&e===r.worst,t:r.list.length>1?i+1:''})),r.allowed,v.tol),
+   note:r.sizeOk&&!r.posOk&&v.mod==='M'&&v.size+(v.kind==='hole'?over:-over)<=v.max+EPS&&v.size+(v.kind==='hole'?over:-over)>=v.min-EPS?`Making the ${v.kind} ${L(Math.abs(over),dp()+1)} ${v.kind==='hole'?'larger':'smaller'} without moving it would earn enough bonus, and it would still be in size.`:v.kind==='hole'&&v.mod==='M'&&r.vc>0?`A functional gage pin for this hole is ⌀${L(r.vc)}, before gage tolerance.`:''})}},
+pat:{g:'Holes',n:'Hole pattern fit',i:'Finds the best shift and turn the callout allows, for a pattern that fails as measured.',f:[
+ ar('rows','Holes, one per line',`0 0 .0052 .0018 .253\n3 0 3.0049 -.0012 .254\n3 2 3.0071 1.9985 .253\n0 2 .0070 2.0019 .252\n1.5 1 1.5058 1.0006 .254`,{h:'Nominal X, nominal Y, measured X, measured Y, then measured size if there is bonus. Paste from a spreadsheet works.'}),
+ n1('tol','Position tolerance, ⌀','.007'),ch('mod','Material condition','M',MOD.slice(0,2)),n1('min','Smallest hole allowed','.250',{if:v=>v.mod==='M'}),n1('max','Largest hole allowed','.260',{if:v=>v.mod==='M'}),
+ ch('fit','What may the pattern do?','shift',[['lock','Nothing'],['rotate','Turn only'],['shift','Shift a set amount'],['free','Shift and turn freely']]),
+ n1('sh','Datum shift available, ⌀','.010',{if:v=>v.fit==='shift'}),ch('spin','Can it also turn?','y',[['y','Yes'],['n','No']],{if:v=>v.fit==='shift'})],
+ c(v){const t=table(v.rows,v.mod==='M'?5:4,5,'the hole list');if(!t.length)throw'Add at least one hole.';if(t.length>200)throw'Use 200 holes or fewer.';if(v.fit==='shift'&&v.sh<0)throw'Datum shift can\'t be negative.';if(v.mod==='M'&&v.min>v.max)throw'The smallest hole is larger than the largest.';
+  let bad=[];const rows=t.map((r,i)=>{const so=v.mod!=='M'||r[4]>=v.min-EPS&&r[4]<=v.max+EPS;if(!so)bad.push(i+1);return{n:[r[0],r[1]],m:[r[2],r[3]],so,allowed:v.tol+(v.mod==='M'&&so?r[4]-v.min:0)}});
+  const r=pattern(rows,v.fit,v.sh||0,v.spin==='y'),b0=r.okBefore.every(Boolean),b1=r.okAfter.every(Boolean),fails=r.okAfter.map((o,i)=>o?0:i+1).filter(Boolean),moved=Math.hypot(...r.move)>1e-9||Math.abs(r.turn)>1e-9;
+  const ok=b1&&!bad.length,mv=`shift X ${L(r.move[0])}, Y ${L(r.move[1])}${Math.abs(r.turn)>1e-7?`, turn ${r.turn.toFixed(4)}°`:''}`;
+  return say(ok,bad.length?'Fails size':b0?'Passes as measured':b1?'Passes after the shift':'Out of tolerance',bad.length?`Hole ${bad.join(', ')} is outside its size limits.`:b0?'No shift is needed.':b1?`It works with ${mv}.`:v.fit==='lock'?`Hole ${fails.join(', ')} is out.`:`Hole ${fails.join(', ')} is still out at the best fit.`,{
+   head2:['Hole','As measured','Best fit','Allowed'],rows:rows.map((q,i)=>{const [a,c]=P2(r.after[i],q.allowed,r.okAfter[i]);return[i+1,[L(r.before[i]),!r.okBefore[i]],[a,!r.okAfter[i]],c]}),
+   svg:target([...rows.map(q=>({x:q.m[0]-q.n[0],y:q.m[1]-q.n[1],ghost:1})),...rows.map((q,i)=>({x:r.pts[i][0]-q.n[0],y:r.pts[i][1]-q.n[1],bad:!r.okAfter[i]}))],Math.min(...rows.map(q=>q.allowed))),
+   math:moved?[`Best fit: ${mv}, measured at the datum origin`,'Every hole moves together, and the worst hole is made as good as it can be']:null,
+   note:'Open circles are as measured. Filled dots are after the fit. '+({lock:'',rotate:'Turn only is for a callout where a center datum locates the pattern and nothing stops it turning.',shift:'Datum shift is only there when a datum letter has an M after it. The turn is not limited here, so check it if a third datum controls turning.',free:'Shift and turn freely is for a callout that only locates the holes to each other, such as the lower line of a composite position callout.'})[v.fit]})}},
+fas:{g:'Holes',n:'Fastener tolerance',i:'Works out position tolerance from the clearance, or hole size from the tolerance.',f:[
+ ch('kind','Fastener','fixed',[['float','Floating (bolt and nut)'],['fixed','Fixed (tapped hole)']]),ch('want','Find','tol',[['tol','Position tolerance'],['hole','Hole size']]),n1('F','Fastener, largest ⌀','.250'),
+ n1('H','Hole, smallest ⌀','.266',{if:v=>v.want==='tol'}),{k:'split',l:"Tapped part's share, %",ex:'60',t:'n',if:v=>v.want==='tol'&&v.kind==='fixed'},n1('Tc','Clearance hole tolerance, ⌀','.007',{if:v=>v.want==='hole'}),n1('Tt','Tapped hole tolerance, ⌀','.010',{if:v=>v.want==='hole'&&v.kind==='fixed'}),
+ ch('pz','Projected zone on the tapped hole?','y',[['y','Yes'],['n','No']],{if:v=>v.kind==='fixed'}),n1('P','Clearance part, largest thickness','.375',{if:v=>v.kind==='fixed'&&v.pz==='n'}),n1('D','Thread engagement, smallest','.500',{if:v=>v.kind==='fixed'&&v.pz==='n'})],
+ c(v){const fx=v.kind==='fixed',no=fx&&v.pz==='n';if(!(v.F>0))throw'Enter a fastener size.';if(no&&!(v.D>0&&v.P>0))throw'Thickness and thread engagement have to be more than zero.';const k=no?1+2*v.P/v.D:1,nt=no?'Without a projected zone, a tilted thread uses up more clearance. That is included here.':fx?'Put the projected zone on the tapped hole, at least as tall as the clearance part is thick.':'Use this tolerance on the clearance holes in each part.';
+  if(v.want==='hole'){if(v.Tc<0||fx&&v.Tt<0)throw'A tolerance can\'t be negative.';const H=holeFor(v.kind,v.F,v.Tc,v.Tt,k),up=(Math.ceil(H*10**dp()-1e-6)/10**dp()).toFixed(dp());return say(null,`Hole ⌀${lead(up)} or larger`,'This is the smallest clearance hole at MMC.',{math:[fx?`${L(v.F)} + ${L(v.Tc)} + ${L(v.Tt)}${no?` × (1 + 2 × ${L(v.P)} ÷ ${L(v.D)})`:''} = ${L(H)}`:`${L(v.F)} + ${L(v.Tc)} = ${L(H)}`],note:nt})}
+  if(!(v.H>v.F))throw'The hole has to be larger than the fastener.';if(fx&&!(v.split>=0&&v.split<=100))throw'The share has to be from 0 to 100.';
+  const r=fastener(v.kind,v.F,v.H,v.split/100,k),D=x=>lead(down(x,dp()));
+  return say(null,fx?`⌀${D(r.clear)} and ⌀${D(r.tapped)}`:`⌀${D(r.clear)} at MMC`,fx?'Clearance hole first, then tapped hole. Clearance hole is at MMC.':'For the holes in each part.',{math:[`Clearance = ${L(v.H)} − ${L(v.F)} = ${L(r.gap)}`,...(fx?[no?`Used up = clearance tolerance + tapped tolerance × ${k.toFixed(2)}`:'Clearance tolerance + tapped tolerance = clearance',`Tapped part's share is ${v.split}%, rounded down`]:[])],note:nt})}},
+flat:{g:'Surfaces',n:'Flatness and parallelism',i:'Takes the setup tilt out of indicator or CMM readings for flatness, and keeps it for parallelism.',f:[
+ ar('pts','Readings, one per line','0 0 .0000\n4 0 .0021\n8 0 .0036\n0 3 .0011\n4 3 .0024\n8 3 .0049\n0 6 .0018\n4 6 .0040\n8 6 .0055',{h:'X, Y, then the indicator or Z reading.'}),n1('tol','Tolerance','.002'),ch('w','Check it as','f',[['f','Flatness'],['p','Parallelism to the plate']])],
+ c(v){const p=table(v.pts,3,3,'the readings');if(p.length>500)throw'Use 500 readings or fewer.';const r=plane(p);if(!r)throw'Flatness needs at least 4 readings that are not all in one line.';const x=v.w==='f'?r.flat:r.parallel,ok=x<=v.tol+EPS,[a,b]=P2(x,v.tol,ok),val=v.w==='f'?r.res:p.map(q=>q[2]-Math.min(...p.map(z=>z[2]))),m=Math.max(...val)||1,W=400/p.length;
+  return say(ok,ok?'In tolerance':'Out of tolerance',`${v.w==='f'?'Flatness':'Parallelism'} ${a}, allowed ${b}.`,{math:[`High minus low as read = ${L(r.parallel)}`,`Tilt found: ${r.tilt[0].toFixed(4)}° along X, ${r.tilt[1].toFixed(4)}° along Y`,`Between the two closest parallel planes = ${L(r.flat)}`],
+   svg:p.length<=40?svg(440,190,'Height of each reading above the lowest',val.map((q,i)=>`<rect x="${20+i*W}" y="${150-q/m*125}" width="${Math.max(2,W-4)}" height="${q/m*125+2}" fill="${q===m?'#D7A318':'#0D3B66'}"/>${p.length<=20?txt(20+i*W+(W-4)/2,172,i+1,'text-anchor="middle"'):''}`).join('')):'',note:(p.length<=40?`Bars show each reading above the lowest one${v.w==='f'?', with the tilt removed':''}. `:'')+'More readings give a truer answer. Few readings can miss the high spot.'})}},
+prof:{g:'Surfaces',n:'Profile',i:'Works for equal zones and for unequal zones marked with a circled U.',f:[
+ n1('tol','Total profile tolerance','.010'),ch('u','Zone','e',[['e','Equal both ways'],['u','Unequal (circled U)']]),n1('out','Number after the U','.002',{if:v=>v.u==='u',h:'The part of the zone that adds material.'}),n1('hi','Most outward deviation','.0060',{neg:1,h:'Plus means extra material.'}),n1('lo','Most inward deviation','-.0010',{neg:1,h:'Minus means missing material.'})],
+ c(v){if(v.hi<v.lo)throw'The most outward deviation is lower than the most inward one.';const o=v.u==='u'?v.out:v.tol/2;if(!(v.tol>0))throw'The tolerance has to be more than zero.';if(o<0||o>v.tol)throw'The number after the U has to be from zero to the total tolerance.';const r=profile(v.tol,o,v.hi,v.lo),[a,b]=P2(r.act,v.tol,r.ok),m=Math.max(o,r.inn,Math.abs(v.hi),Math.abs(v.lo))*1.15,Y=x=>95-x/m*80;
+  return say(r.ok,r.ok?'In tolerance':'Out of tolerance',`Profile value ${a}, allowed ${b}.${r.overOut>EPS?` Extra material is ${L(r.overOut)} over.`:''}${r.overIn>EPS?` Missing material is ${L(r.overIn)} over.`:''}`,{math:[`Zone runs from ${L(-r.inn)} to +${L(o)}`,`Middle of the zone = ${L(o-v.tol/2)}`,`Profile value = 2 × the largest distance from the middle = ${a}`],
+   svg:svg(440,190,'Profile zone with the measured deviations',`<rect x="70" y="${Y(o)}" width="350" height="${Y(-r.inn)-Y(o)}" fill="#0D3B66" fill-opacity=".16" stroke="#0D3B66"/><path d="M70 ${Y(0)}H420" stroke="#171C21" stroke-width="2.5"/>${[[v.hi,190],[v.lo,320]].map(([d,x])=>`<path d="M${x} ${Y(0)}V${Y(d)}" stroke="#795900" stroke-width="2"/>`+circ(x,Y(d),8,`fill="${d>o+EPS||d<-r.inn-EPS?'#BA1A1A':'#D7A318'}" stroke="#261A00"`)+txt(x+14,Y(d)+5,(d>0?'+':'')+L(d),'font-weight="600"')).join('')}${txt(8,18,'Outside')}${txt(8,184,'Inside')}`),note:'The profile value follows the ASME Y14.5.1-2019 method. Some CMM reports list the raw deviations or use another method.'})}},
+run:{g:'Surfaces',n:'Runout',i:'Splits an indicator sweep into off-center and out-of-round.',f:[ar('r','Readings around one turn','.0010 .0021 .0032 .0036 .0037 .0028 .0021 .0009 -.0001 -.0006 -.0007 .0001',{h:'Evenly spaced, in order, 6 or more. Plus means a high spot.',r:4}),n1('tol','Circular runout tolerance','.004')],
+ c(v){const r=v.r.trim().split(/[\s,;]+/).map(Number);if(r.some(x=>!isFinite(x)))throw'The readings have something that isn\'t a number.';if(r.length<6)throw'Enter at least 6 evenly spaced readings.';const q=runout(r),ok=q.fim<=v.tol+EPS,[a,b]=P2(q.fim,v.tol,ok),m=r.reduce((s,x)=>s+x,0)/r.length,sc=34/(Math.max(...r.map(x=>Math.abs(x-m)))||1),pt=(x,i)=>{const t=2*Math.PI*i/r.length,R=85+x*sc;return[220+R*Math.cos(t),130-R*Math.sin(t)]};
+  return say(ok,ok?'In tolerance':'Out of tolerance',`Runout ${a}, allowed ${b}.`,{math:[`High minus low = ${a}`,`Center is off by ${L(q.off)}, toward ${q.dir.toFixed(0)}° from the first reading`,`Off-center adds about 2 × ${L(q.off)} = ${L(2*q.off)}`,`Out-of-round left over = ${L(q.round)}`],svg:svg(440,260,'Indicator readings around the part, exaggerated',circ(220,130,85,'fill="none" stroke="#737780" stroke-dasharray="5 5"')+`<path d="M${r.map((x,i)=>pt(x-m,i).map(z=>z.toFixed(1)).join(' ')).join('L')}Z" fill="#0D3B66" fill-opacity=".14" stroke="#0D3B66" stroke-width="2.5"/>`+r.map((x,i)=>circ(...pt(x-m,i),4,'fill="#D7A318" stroke="#261A00"')).join('')+txt(352,126,'Start')),note:(q.off*2>q.round?'Most of this is the part running off-center, so check the setup and the datum first.':'Most of this is the shape of the part, so re-centering will not fix it.')+' Out-of-round here is an estimate, not a roundness test.'})}},
+csk:{g:'Bench',n:'Countersink',i:'Gets the countersink diameter from a gage ball, or the ball height to aim for.',f:[ch('want','Find','d',[['d','Diameter from ball height'],['h','Ball height from diameter']]),{k:'ang',l:'Included angle, degrees',ex:'100',t:'n'},n1('ball','Ball diameter','.3750'),n1('h','Top of ball above the surface','.2644',{if:v=>v.want==='d'}),n1('d','Countersink diameter','.4000',{if:v=>v.want==='h'}),n1('hole','Hole diameter','.1910')],
+ c(v){if(!(v.ang>0&&v.ang<180))throw'The angle has to be between 0 and 180.';if(!(v.ball>0))throw'Enter a ball diameter.';const h=v.want==='d'?v.h:csHeight(v.ang,v.ball,v.d),r=countersink(v.ang,v.ball,h);if(r.dia<=0)throw'The ball sits too high for a countersink at this angle. Check the numbers.';if(r.seat>EPS)throw'The ball would sit on the edge, not on the cone. Use a smaller ball.';if(r.contact<=v.hole)throw'The ball would touch the hole edge, not the cone. Use a larger ball.';
+  return say(null,v.want==='d'?`⌀${L(r.dia)}`:`${L(h)} above the surface`,v.want==='d'?'Countersink diameter at the surface.':`Ball height for a ⌀${L(v.d)} countersink.`,{math:[`Half angle = ${(v.ang/2).toFixed(2)}°, ball radius = ${L(v.ball/2)}`,'Diameter = 2 × (radius ÷ cos half − (height − radius) × tan half)',`The ball touches the cone at ⌀${L(r.contact)}`],svg:BALL(),note:`On this countersink, ${L(U==='in'?.001:.02,3)} of ball height changes the diameter by ${L((U==='in'?.001:.02)*2*Math.tan(v.ang/2*RAD))}.`})}},
+dov:{g:'Bench',n:'Dovetail',i:'Turns a measurement over or between two pins into the dovetail width.',f:[ch('m','Dovetail','y',[['y','Male, over the pins'],['n','Female, between the pins']]),{k:'ang',l:'Angle, degrees',ex:'60',t:'n',h:'Between the floor and the slanted side.'},n1('pin','Pin diameter','.2500'),n1('over','Measured over or between pins','2.6830')],
+ c(v){if(!(v.ang>0&&v.ang<90))throw'The angle has to be between 0 and 90.';if(!(v.pin>0))throw'Enter a pin diameter.';const w=dovetail(v.m==='y',v.ang,v.pin,v.over);if(w<=0)throw'Those numbers give a width below zero. Check the measurement.';return say(null,L(w)+un(),v.m==='y'?'Width at the narrow root, corner to corner.':'Width at the wide floor, corner to corner.',{math:[`Two pins take up ${L(v.pin)} × (1 + 1 ÷ tan ${(v.ang/2).toFixed(2)}°) = ${L(Math.abs(v.over-w))}`,`${L(v.over)} ${v.m==='y'?'−':'+'} ${L(Math.abs(v.over-w))} = ${L(w)}`],svg:DOVE(v.m==='y'),note:'The corners are treated as sharp. The pins have to clear any relief or radius.'})}},
+ang:{g:'Bench',n:'Angles and sine bar',i:'Gets the gage block stack for an angle, or how far an angle tolerance moves a surface.',f:[ch('w','Find','s',[['s','Gage block stack'],['a','Angle from a stack'],['b','Angle tolerance as distance']]),n1('len','Sine bar length','5.0000',{ll:v=>v.w==='b'?'Length of the surface':'Sine bar length'}),{k:'a',l:'Angle, degrees',ex:'22.5',t:'n',if:v=>v.w==='s'},n1('st','Stack height','1.9134',{if:v=>v.w==='a'}),{k:'t',l:'Tolerance, ± degrees',ex:'0.5',t:'n',if:v=>v.w==='b'}],
+ c(v){if(!(v.len>0))throw'Enter a length.';if(v.w==='s'){if(!(v.a>=0&&v.a<=90))throw'The angle has to be from 0 to 90.';const h=sineBar(v.len,v.a);return say(null,L(h)+un(),'Gage block stack.',{math:[`${L(v.len)} × sin ${v.a}° = ${L(h)}`],note:v.a>45?'Above 45°, small stack errors make large angle errors. Set the other angle from the side if you can.':''})}
+  if(v.w==='a'){if(!(v.st>=0&&v.st<=v.len))throw'The stack can\'t be taller than the bar is long.';const a=Math.asin(v.st/v.len)/RAD,m=Math.round(a*3600),d=Math.floor(m/3600);return say(null,a.toFixed(4)+'°',`${d}° ${Math.floor(m%3600/60)}′ ${m%60}″`,{math:[`Angle whose sine is ${L(v.st)} ÷ ${L(v.len)}`]})}
+  if(!(v.t>0&&v.t<45))throw'The tolerance has to be between 0 and 45.';const b=angleBand(v.len,v.t);return say(null,`±${L(b)}${un()}`,`At the far end of a ${L(v.len)} long surface.`,{math:[`${L(v.len)} × tan ${v.t}° = ${L(b)}`],note:'A ± angle fans out with length. Angularity uses a zone with the same width all the way along.'})}},
+tmp:{g:'Bench',n:'Temperature',i:'Corrects a length measured warm or cold to 68°F (20°C).',f:[n1('len','Measured length','24.0050'),{k:'mat',l:'Material',ex:'13.1',t:'s',o:CTE,w:1},{k:'tp',l:'Part temperature',ex:'83',t:'n',neg:1,temp:1},ch('g','The gage','s',[['s','Already corrected to 68°F'],['w','Steel, at its own temperature']]),{k:'tg',l:'Gage temperature',ex:'75',t:'n',neg:1,temp:1,if:v=>v.g==='w'}],
+ c(v){if(!(v.len>0))throw'Enter a length.';const F=t=>U==='in'?t:t*1.8+32,w=v.g==='w',x=toRef(v.len,v.mat*1e-6,F(v.tp),w?6.4e-6:0,w?F(v.tg):68),e=v.len-x,dT=F(v.tp)-68;if(Math.abs(dT)>150)throw'That temperature is too far from 68°F for this simple correction.';return say(null,L(x)+un(),`True length at ${U==='in'?'68°F':'20°C'}. The reading was ${L(Math.abs(e))} ${e>=0?'long':'short'}.`,{math:[`Part is ${Math.abs(U==='in'?dT:dT/1.8).toFixed(1)}° ${dT>=0?'warm':'cold'} and changes ${L(Math.abs(v.len*v.mat*1e-6*dT))}`,...(w?['The steel gage changes too, at 6.4 millionths per °F']:[]),`Material rate: ${v.mat} millionths per °F`],note:'Rates are typical handbook values. Letting the part soak to room temperature is still better.'})}},
+plt:{g:'Bench',n:'Plating',i:'Gives the size to machine before plating or coating.',f:[ch('k','Feature','hole',KIND),n1('min','Finished size, smallest','.2500'),n1('max','Finished size, largest','.2520'),n1('lo','Buildup per side, least','.0002'),n1('hi','Buildup per side, most','.0004')],
+ c(v){if(v.min>v.max||v.lo>v.hi)throw'A smallest value is larger than its largest value.';if(v.lo<0)throw'Buildup can\'t be negative.';const r=plating(v.k==='hole',v.min,v.max,v.lo,v.hi);if(r.min>r.max+EPS)return say(false,'No size works','The plating varies more than the finished size limits allow.',{math:[`Plating can change the size by ${L(2*(v.hi-v.lo))} on its own, and the limits are only ${L(v.max-v.min)} apart`]});
+  return say(null,`${L(r.min)} to ${L(r.max)}`,`Machine the ${v.k} to this size before plating.`,{math:v.k==='hole'?[`Smallest: ${L(v.min)} + 2 × ${L(v.hi)} = ${L(r.min)}`,`Largest: ${L(v.max)} + 2 × ${L(v.lo)} = ${L(r.max)}`]:[`Smallest: ${L(v.min)} − 2 × ${L(v.lo)} = ${L(r.min)}`,`Largest: ${L(v.max)} − 2 × ${L(v.hi)} = ${L(r.max)}`],note:'Enter buildup, not total coating thickness. Hard anodize grows into the part as well, and about half its thickness is buildup.'})}},
+call:{g:'Drawing',n:'Read a callout',i:'Build the callout from the drawing to see what it means and whether it is written correctly.',f:[{k:'s',l:'Symbol',ex:'perpendicularity',t:'s',o:Object.entries(SY).map(([k,s])=>[k,s[0]]),w:1},ch('on','It points to','fos',[['fos','A hole, pin, slot or tab'],['srf','A surface']]),n1('tol','Tolerance','.003'),ch('dia','⌀ in front of the tolerance?','y',[['y','Yes'],['n','No']],{w:0}),ch('mod','Letter after the tolerance','M',[['R','None'],['M','M'],['L','L']]),{k:'dat',l:'Datum letters, in order',ex:'A',t:'t',opt:1,w:1}],
+ c(v){const s=SY[v.s],fam=s[1],D=v.dat.toUpperCase().match(/[A-Z]+/g)||[],bad=[],fos=v.on==='fos';if(D.length>3)throw'A callout has up to three datum letters.';if(!(v.tol>0)&&!(v.tol===0&&v.mod!=='R'))throw'The tolerance has to be more than zero, unless it has an M or L.';
+  const frame=`<div class="fcf"><span>${icon(v.s)}</span><span>${v.dia==='y'?'⌀':''}${lead(String(v.tol))}${v.mod==='R'?'':`<i>${v.mod}</i>`}</span>${D.map(d=>`<span>${esc(d)}</span>`).join('')}</div>`;
+  if(fam==='old')return say(false,'Removed in 2018',`${s[0].split(' ')[0]} is not in ASME Y14.5-2018.`,{html:frame,math:['On an older drawing, the edition named in the notes still applies','On a new drawing, use position, profile or runout, depending on what the part has to do']});
+  if((fam==='form'||fam==='round')&&D.length)bad.push('Form controls never use a datum.');if((fam==='ori'||fam==='run')&&!D.length)bad.push('This control needs a datum.');
+  if(v.s==='position'&&!fos)bad.push('Position is for features of size, such as holes and pins. Use profile for a surface.');
+  if(['run','prof','round'].includes(fam)&&v.mod!=='R')bad.push(`${s[0]} can't have an M or L after the tolerance.`);else if(v.mod!=='R'&&!fos)bad.push('M and L only work on features of size, such as holes and pins.');
+  if(v.dia==='y'&&(['run','prof','round'].includes(fam)||v.s==='flatness'||!fos))bad.push('This zone is not round, so it should not have a ⌀.');
+  const m=[fos?(v.s==='position'?`The center of the feature ${s[3]}`:s[3]):s[2]||'',`The zone is ${v.dia==='y'?'a cylinder ⌀':''}${lead(String(v.tol))}${v.dia==='y'?'':' wide'}${un()}`].filter(Boolean);
+  if(D.length)m.push(D.length>1?`Set the part on datum ${D[0]} first, then ${D.slice(1).join(', then ')}`:`Measure from datum ${D[0]}`);
+  if(v.mod==='M')m.push('It applies at the smallest hole or largest pin. As the size moves away from that, the zone grows by the same amount');if(v.mod==='L')m.push('It applies at the largest hole or smallest pin. As the size moves away from that, the zone grows by the same amount');if(v.mod==='R'&&fos&&(fam==='loc'||fam==='ori'))m.push('With no letter, the zone stays the same at every size');
+  if(v.s==='position'&&!D.length)m.push('With no datums, it only relates features to each other, such as holes in line');if(fam==='prof')m.push(D.length?'The datums hold it in place, so it can control location and angle as well as shape':'With no datums, it controls shape, not location');
+  return say(bad.length?false:null,bad.length?'Check this callout':s[0],bad.length?bad.join(' '):'Written correctly, as far as these rules go.',{html:frame,mh:'What it means',math:bad.length?null:m,note:bad.length?'':'How to check it: '+(fos&&fam==='ori'?'Set the part on the datum, then measure the center at two depths, or indicate a close-fitting gage pin at two heights.':fos&&v.s==='flatness'?'Measure both sides at matching points and work out the middle of each pair.':s[4])})}}};
+const BALL=()=>svg(440,210,'Gage ball resting in a countersink',`<path d="M20 110H110L190 177V205H20ZM420 110H330L250 177V205H420Z" fill="#C3C6D0" stroke="#002546" stroke-width="2"/>`+circ(220,111,70,'fill="#D7A318" fill-opacity=".85" stroke="#261A00" stroke-width="2"')+`<path d="M225 41H385M335 110H385M375 41V110" stroke="#171C21"/>${txt(382,81,'Height')}`);
+const DOVE=m=>m?svg(440,190,'Male dovetail with a pin in each corner',`<path d="M20 185V130H130L95 60H345L310 130H420V185Z" fill="#C3C6D0" stroke="#002546" stroke-width="2"/>`+[88,352].map(x=>circ(x,104,25,'fill="#D7A318" stroke="#261A00" stroke-width="2"')).join('')+`<path d="M63 104V20M377 104V20M63 30H377" stroke="#171C21"/><path d="M130 150H310M130 142V158M310 142V158" stroke="#171C21"/>${txt(220,24,'Over the pins','text-anchor="middle"')}${txt(220,175,'Width','text-anchor="middle"')}`):svg(440,190,'Female dovetail with a pin in each corner',`<path d="M20 185V50H125L85 130H355L315 50H420V185Z" fill="#C3C6D0" stroke="#002546" stroke-width="2"/>`+[125,315].map(x=>circ(x,105,25,'fill="#D7A318" stroke="#261A00" stroke-width="2"')).join('')+`<path d="M150 105V60M290 105V60M150 72H290M85 150H355M85 142V158M355 142V158" stroke="#171C21"/>${txt(220,64,'Between pins','text-anchor="middle"')}${txt(220,173,'Width','text-anchor="middle"')}`);
+// ---------- form ----------
+const conv=(s,k,neg)=>s.replace(/-?\d*\.?\d+(?:e-?\d+)?/gi,n=>{const v=+n*k;return String(+v.toFixed(U==='mm'?4:5)).replace(/^(-?)0\./,U==='in'?'$1.':'$10.')});
+const temp=s=>s.trim()===''||!isFinite(+s)?s:String(+(U==='mm'?(+s-32)/1.8:+s*1.8+32).toFixed(2));
+function example(id){const o={};for(const f of T[id].f)o[f.k]=U==='mm'?(f.len||f.t==='a'?conv(f.ex,25.4):f.temp?temp(f.ex):f.ex):f.ex;return o}
+const shown=(f,v)=>!f.if||f.if(v);
+function form(){const t=T[cur],v=V[cur];$('tt').textContent=t.n;$('ti').textContent=t.i;
+ $('form').innerHTML=t.f.filter(f=>shown(f,v)).map(f=>{const id='f_'+f.k,h=f.h?`<small>${esc(f.h)}</small>`:'',lab=esc(f.ll?f.ll(v):f.l);
+  if(f.t==='c')return`<fieldset${f.w?' class="w"':''}><legend>${lab}</legend><div class="seg">${f.o.map(o=>`<button type="button" data-k="${f.k}" data-v="${o[0]}" aria-pressed="${v[f.k]===o[0]}">${esc(o[1].replace('68°F',U==='mm'?'20°C':'68°F'))}</button>`).join('')}</div></fieldset>`;
+  if(f.t==='s')return`<div class="w"><label for="${id}">${lab}</label><select id="${id}" data-f="${f.k}">${f.o.map(o=>`<option value="${o[0]}"${v[f.k]===o[0]?' selected':''}>${esc(o[1])}</option>`).join('')}</select></div>`;
+  if(f.t==='a')return`<div class="w"><label for="${id}">${lab}${h}</label><textarea id="${id}" data-f="${f.k}" rows="${f.r||7}" spellcheck="false">${esc(v[f.k])}</textarea></div>`;
+  return`<div${f.w?' class="w"':''}><label for="${id}">${lab}${f.temp?U==='mm'?', °C':', °F':''}${h}</label><input id="${id}" data-f="${f.k}" value="${esc(v[f.k])}"${f.t==='n'&&!f.neg?' inputmode="decimal"':''} spellcheck="false"></div>`}).join('')}
+function read(id,raw){const o={},miss=[];for(const f of T[id].f){if(!shown(f,raw))continue;const s=String(raw[f.k]).trim();
+ if(f.t==='n'){const x=Number(s);if(s==='')miss.push(f.l);else if(!isFinite(x))throw`${f.l} isn't a number.`;else if(x<0&&!f.neg)throw`${f.l} can't be negative.`;o[f.k]=x}
+ else if(f.t==='s'&&f.k==='mat')o[f.k]=+s;else{if(f.t==='a'&&!s)miss.push(f.l);o[f.k]=s}}
+ if(miss.length)throw{miss};return o}
+function solve(id,raw){try{return T[id].c(read(id,raw))}catch(e){if(e&&e.miss)return say(null,'Needs more numbers','Still empty: '+e.miss.join('; ')+'.',{wait:1});if(typeof e==='string')return say(null,'Check the numbers',e,{wait:1});throw e}}
+let last;
+function calc(){const r=last=solve(cur,V[cur]);$('res').className=r.ok===true?'ok':r.ok===false?'no':'';$('res').innerHTML=`<b>${esc(r.head)}</b><p>${esc(r.sub)}</p>`;$('pic').innerHTML=(r.html||'')+(r.svg||'');
+ $('tab').innerHTML=r.rows?`<table><thead><tr>${r.head2.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${r.rows.map(q=>`<tr>${q.map(c=>Array.isArray(c)?`<td${c[1]?' class="bad"':''}>${c[0]}${c[1]?' out':''}</td>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'';
+ $('math').innerHTML=r.math?`<h3>${r.mh||'How it was worked out'}</h3><ol>${r.math.map(m=>`<li>${esc(m)}</li>`).join('')}</ol>`:'';$('nt').textContent=r.note||'';$('cp').hidden=!!r.wait;$('cpd').textContent='';
+ try{localStorage.setItem('gdt-tools-v1',JSON.stringify({U,cur,V}))}catch(e){}}
+function show(id){cur=id;V[id]=V[id]||example(id);document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===id));$('navs').value=id;form();calc()}
+const groups=[...new Set(Object.values(T).map(t=>t.g))],inG=g=>Object.entries(T).filter(([,t])=>t.g===g);
+$('nav').innerHTML=groups.map(g=>`<div><p>${g}</p><div class="seg">${inG(g).map(([k,t])=>`<button type="button" data-t="${k}">${t.n}</button>`).join('')}</div></div>`).join('');
+$('navs').innerHTML=groups.map(g=>`<optgroup label="${g}">${inG(g).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('')}</optgroup>`).join('');
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)});$('navs').addEventListener('change',e=>go(e.target.value));
+const go=id=>{show(id);try{history.replaceState(null,'','#'+id)}catch(e){}};
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',e=>{const k=e.target.dataset.f;if(k){V[cur][k]=e.target.value;calc()}});
+$('form').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const {k,v}=b.dataset;V[cur][k]=v;form();calc();document.querySelector(`[data-k="${k}"][data-v="${v}"]`)?.focus()});
+$('ex').addEventListener('click',()=>{V[cur]=example(cur);form();calc()});
+$('clr').addEventListener('click',()=>{for(const f of T[cur].f)if('nat'.includes(f.t))V[cur][f.k]='';form();calc();$('form').querySelector('input,textarea')?.focus()});
+const units=()=>document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===U));
+$('unit').addEventListener('click',e=>{const u=e.target.dataset.u;if(!u||u===U)return;U=u;const k=u==='mm'?25.4:1/25.4;for(const id in V)for(const f of T[id].f){const s=V[id][f.k];V[id][f.k]=f.len||f.t==='a'?conv(s,k):f.temp?temp(s):s}units();form();calc()});
+$('cp').addEventListener('click',async()=>{const r=last,s=[T[cur].n+': '+r.head,r.sub,...(r.rows?[r.head2.join('\t'),...r.rows.map(q=>q.map(c=>Array.isArray(c)?c[0]+(c[1]?' out':''):c).join('\t'))]:[]),...(r.math||[])].join('\n');try{await navigator.clipboard.writeText(s);$('cpd').textContent='Copied'}catch(e){$('cpd').textContent='Copying is blocked here. Select the text instead.'}});
+try{const s=JSON.parse(localStorage.getItem('gdt-tools-v1'));if(s&&T[s.cur]){U=s.U==='mm'?'mm':'in';cur=s.cur;for(const id in s.V)if(T[id])V[id]={...example(id),...Object.fromEntries(Object.entries(s.V[id]).filter(([,x])=>typeof x==='string'))}}}catch(e){}
+if(T[location.hash.slice(1)])cur=location.hash.slice(1);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(T[h]&&h!==cur)show(h)});
+units();show(cur);
+</script>
+</body>
+</html>
