@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+mR2PEwWEmyWlgfY+56tKa2S1Yg03yBHxu1ZLL6fm2w='; style-src 'sha256-vk1XYCba3NaLuRUAnQz3QT3zKrsnsbnzBrp+Bji1RYE=' 'sha256-BPv1BfWubT4fn7MpO7vfr9gjmAhvwUfxsN/NjG8lAhk=' 'sha256-YBCT22rMfSfYUafLZr7ki1JxaNTyw06yyj81Fp+jON0=' 'sha256-n5QgVMBQ2TYjXaBlu0w0JqSviMsZ3U5EqP/ENzbxXd0=' 'sha256-qnIw6ciGrDfj0XFPsF+VTIOAWw6lpATb5fTLawwhtdA=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Look up spindle speed and feed rate for end mills, face mills, and HSS, cobalt and carbide drills in 23 materials, with the published charts behind each number.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="G54 Labs">
+<meta property="og:url" content="https://g54labs.dev/feeds-speeds.html">
+<meta property="og:title" content="Feeds and speeds lookup">
+<meta property="og:description" content="Look up spindle speed and feed rate for end mills, face mills, and HSS, cobalt and carbide drills in 23 materials, with the published charts behind each number.">
+<meta property="og:image" content="https://g54labs.dev/preview.png">
+<link rel="canonical" href="https://g54labs.dev/feeds-speeds.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%230D3B66'/%3E%3Cg transform='translate(-30 -37.5) scale(.43)'%3E%3Cpath fill='%23fff' d='M175 173L208 173L208.00 154.00C208.00 129.88 196.12 118.00 172.00 118.00L147.00 118.00C122.88 118.00 111.00 129.88 111.00 154.00L111.00 260.00C111.00 284.12 122.88 296.00 147.00 296.00L172.00 296.00C196.12 296.00 208.00 284.12 208.00 260.00L208 201L160 201L160 225L175 225L175.00 262.00C175.00 268.03 172.03 271.00 166.00 271.00L153.00 271.00C146.97 271.00 144.00 268.03 144.00 262.00L144.00 151.00C144.00 144.97 146.97 142.00 153.00 142.00L166.00 142.00C172.03 142.00 175.00 144.97 175.00 151.00Z'/%3E%3C/g%3E%3Ccircle cx='80' cy='24' r='11' fill='%23D7A318'/%3E%3C/svg%3E">
+<title>Feeds and speeds lookup | G54 Labs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#171C21;--head:#002546;--blue:#0D3B66;--gold:#D7A318;--mute:#42474F;--line:#C3C6D0;--soft:#E9EEF4;--iso:#1c65a6;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--head)}h1,h2,h3,.big{font-family:"Barlow Semi Condensed",Barlow,Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:30px}p{margin:0}
+.band{padding:clamp(28px,4vw,52px) max(16px,calc((100% - 1240px)/2),3vw)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+input,select{width:100%;height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg)}
+label,legend{display:block;font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.scroll{overflow-x:auto}
+.mute{color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tint{background:var(--soft)}.wide{max-width:75ch;margin:10px 0 18px}.stack{width:100%;border-collapse:collapse}.stack th,.stack td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}.stack thead th{border:0;font-size:15px}.stack tbody th{width:24%}@media(max-width:700px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-top:1px solid var(--line)}.stack th,.stack td{display:block;border:0;padding:2px 0;width:auto!important}.stack td:last-child::before{content:'Max depth '}}#ex{margin-top:6px}#diah{margin:6px 0}.opts{display:grid;gap:16px;padding-top:8px}#what{font-weight:700;font-size:19px;display:flex;gap:10px;align-items:baseline}#what::before{content:"";flex:none;width:14px;height:14px;border-radius:2px;background:var(--iso)}#sp{max-width:68ch;margin:10px 0 18px}.mt{margin-top:10px}.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;margin-top:18px}.warn{max-width:75ch;margin-top:20px}.srch{margin:26px 0 8px;font-size:22px}#links{margin:0;padding-left:20px;display:grid;gap:8px}#links a{color:inherit;font-weight:600}
+</style>
+</head>
+<body>
+
+<style>
+.site{border-bottom:1px solid var(--line);padding:8px max(16px,calc((100% - 1240px)/2),3vw);display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}.site a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.site a:hover{text-decoration:underline}.site a:first-child{margin-right:auto}.site svg{display:block;width:150px;height:auto}
+.head{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:16px max(16px,calc((100% - 1240px)/2),3vw)}
+.head h1{font-size:34px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);font-weight:600}
+.seg button:hover{border-color:var(--blue)}.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#in{padding:22px 3vw 32px max(16px,calc((100vw - 1240px)/2),3vw);background:var(--soft);display:grid;gap:18px;align-content:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+#sizes button{min-width:48px;padding:0 9px}
+#err{color:#93000A;font-weight:600;font-size:15px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+#out{background:var(--head);color:#fff;padding:22px max(16px,calc((100vw - 1240px)/2),3vw) 32px 3vw}
+#stick{position:sticky;top:18px;display:grid;gap:16px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nums{background:var(--iso);color:var(--on);border-radius:5px;padding:14px 18px 16px}.nums .big{font-size:clamp(46px,7vw,92px);font-variant-numeric:tabular-nums}
+.nums span,.sub dt{font-weight:600;font-size:16px}
+.sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.sub dt{font-size:15px}.sub dd{margin:0;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+#pic{width:100%;max-height:190px;display:block}
+#code{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;color:var(--head);border-radius:4px;padding:6px 6px 6px 14px;font-weight:700;font-size:19px}
+#code button{min-height:44px;padding:0 16px;border:0;border-radius:3px;background:var(--gold);color:#261A00;font-weight:700}
+#notes{margin:0;padding-left:20px;font-weight:500;display:grid;gap:4px}
+#ins{border:1px solid #8A9DB3;border-radius:5px;padding:14px 18px 16px}#ins h3{color:#fff;font-size:21px}#ins p{margin:6px 0 10px}#ins dl{margin:0;display:grid;gap:8px}#ins dl div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px}#ins dt{font-weight:700}#ins dd{margin:0}
+#mini{display:none}
+@media(max-width:699px){#app{grid-template-columns:minmax(0,1fr)}#in,#out{padding-inline:16px}#stick{position:static}
+#mini{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;gap:12px;background:var(--head);color:#fff;padding:10px 16px;font-weight:700;font-size:20px;border-top:2px solid var(--gold);font-variant-numeric:tabular-nums}}
+</style>
+<header class="site"><a href="./" aria-label="G54 Labs home"><svg viewBox="1 0 360 104" role="img" aria-label="G54 Labs"><path fill="none" stroke="#0A3459" stroke-width="7" stroke-linejoin="round" d="M130 16.5H5.5V99H160V47"/><g transform="translate(-22 -18.2) scale(.372)"><path fill="#0A3459" d="M175 173L208 173L208.00 154.00C208.00 129.88 196.12 118.00 172.00 118.00L147.00 118.00C122.88 118.00 111.00 129.88 111.00 154.00L111.00 260.00C111.00 284.12 122.88 296.00 147.00 296.00L172.00 296.00C196.12 296.00 208.00 284.12 208.00 260.00L208 201L160 201L160 225L175 225L175.00 262.00C175.00 268.03 172.03 271.00 166.00 271.00L153.00 271.00C146.97 271.00 144.00 268.03 144.00 262.00L144.00 151.00C144.00 144.97 146.97 142.00 153.00 142.00L166.00 142.00C172.03 142.00 175.00 144.97 175.00 151.00ZM323 118L231 118L231 209L281.00 209.00C287.70 209.00 291.00 212.30 291.00 219.00L291.00 262.00C291.00 268.03 288.03 271.00 282.00 271.00L271.00 271.00C264.97 271.00 262.00 268.03 262.00 262.00L262 238L229.5 238L229.50 260.00C229.50 284.12 241.38 296.00 265.50 296.00L288.00 296.00C312.12 296.00 324.00 284.12 324.00 260.00L324.00 219.50C324.00 195.38 312.12 183.50 288.00 183.50L263 183.5L263 143.5L323 143.5ZM395 118H425.5L369.5 234.5H402V196.5H433V234.5H452V260H433V296H402V260H337.5V233Z"/></g><circle cx="160" cy="24" r="12" fill="none" stroke="#D7A318" stroke-width="5.5"/><path fill="none" stroke="#D7A318" stroke-width="5.5" d="M137 24H183M160 1V47"/><g transform="translate(9.80 -249.29) scale(.665)"><path fill="#0A3459" fill-rule="evenodd" d="M280 415L296 415L296 516L325 516L325 529L280 529ZM349 415L372 415L394 529L378 529L373.4 502L348.6 502L344 529L328 529ZM360.5 429L371 489L350.5 489ZM406 415L441.50 415.00C454.90 415.00 461.50 421.60 461.50 435.00L461.50 455.00C461.50 463.04 458.13 469.08 451.28 473.29L455 471L452.24 469.03C458.78 473.70 462.00 479.96 462.00 488.00L462.00 509.00C462.00 522.40 455.40 529.00 442.00 529.00L406 529ZM422 428L439.00 428.00C443.69 428.00 446.00 430.31 446.00 435.00L446.00 457.00C446.00 461.69 443.69 464.00 439.00 464.00L422 464ZM422 477L439.00 477.00C443.69 477.00 446.00 479.31 446.00 484.00L446.00 509.00C446.00 513.69 443.69 516.00 439.00 516.00L422 516ZM511 448L527 448L527.00 435.00C527.00 421.60 520.40 415.00 507.00 415.00L495.50 415.00C482.10 415.00 475.50 421.60 475.50 435.00L475.50 457.00C475.50 470.40 482.10 477.00 495.50 477.00L504.00 477.00C508.69 477.00 511.00 479.31 511.00 484.00L511.00 509.00C511.00 513.69 508.69 516.00 504.00 516.00L499.00 516.00C494.31 516.00 492.00 513.69 492.00 509.00L492 496L475.5 496L475.50 509.00C475.50 522.40 482.10 529.00 495.50 529.00L507.50 529.00C520.90 529.00 527.50 522.40 527.50 509.00L527.50 484.00C527.50 470.60 520.90 464.00 507.50 464.00L499.00 464.00C494.31 464.00 492.00 461.69 492.00 457.00L492.00 435.00C492.00 430.31 494.31 428.00 499.00 428.00L504.00 428.00C508.69 428.00 511.00 430.31 511.00 435.00Z"/></g></svg></a><a href="./#projects">Projects</a><a href="./#gdt">GD&amp;T tools</a><a href="./#contact">Contact</a></header>
+<div class="head">
+  <h1>Feeds and speeds lookup</h1>
+  <div class="seg" id="unit" role="group" aria-label="Units"></div>
+</div>
+<main>
+<section id="app">
+  <div id="in">
+    <div><label for="mat">Material</label><select id="mat"></select><p class="mute" id="ex"></p></div>
+    <fieldset id="temperw"><legend>Temper</legend><div class="seg" id="temper"></div></fieldset>
+    <fieldset><legend>Tool</legend><div class="seg" id="tool"></div></fieldset>
+    <div>
+      <label for="dia">Diameter</label>
+      <input id="dia" autocomplete="off" spellcheck="false" aria-describedby="diah err">
+      <p class="mute" id="diah">Type 1/2, .375, 12mm, #7 or a letter size such as F.</p>
+      <p id="err" role="alert"></p>
+      <div class="seg" id="sizes"></div>
+    </div>
+    <div class="two">
+      <div id="flw"><label for="fl" id="fllab">Flutes</label><select id="fl"></select></div>
+      <div id="depw"><label for="dep">Hole depth, × diameter</label><input id="dep" type="number" inputmode="decimal" min="0.1" step="0.5"></div>
+      <div><label for="max">Spindle max RPM</label><input id="max" type="number" inputmode="numeric" min="100" step="100"></div>
+    </div>
+    <fieldset id="fcutw"><legend>Kind of cut</legend><div class="seg" id="fcut"></div></fieldset>
+    <fieldset id="wetw"><legend>Coolant</legend><div class="seg" id="wet"></div></fieldset>
+    <fieldset id="woc"><legend>Width of cut</legend><div class="seg" id="cut"></div></fieldset>
+    <fieldset><legend>Surface speed</legend><div class="seg" id="pace"></div></fieldset>
+    <details id="more"><summary>Coating, tool shape and maker's numbers</summary>
+      <div class="opts">
+        <fieldset id="coatw"><legend>Coating</legend><div class="seg" id="coat"></div></fieldset>
+        <fieldset id="tscw"><legend>Coolant</legend><div class="seg" id="tsc"></div></fieldset>
+        <fieldset id="shapew"><legend>End shape</legend><div class="seg" id="shape"></div></fieldset>
+        <div id="apw"><label for="ap" id="apl">Ball depth of cut</label><input id="ap" inputmode="decimal" autocomplete="off"></div>
+        <fieldset id="longw"><legend>Reach</legend><div class="seg" id="long"></div></fieldset>
+        <div class="two">
+          <div><label for="osfm" id="osl">Maker's speed</label><input id="osfm" inputmode="decimal" autocomplete="off" placeholder="Use charts"></div>
+          <div><label for="ofd" id="ofl">Maker's chip load</label><input id="ofd" inputmode="decimal" autocomplete="off" placeholder="Use charts"></div>
+        </div>
+        <p class="mute">If the cutter came with its own numbers, enter them here. They replace the chart averages.</p>
+      </div>
+    </details>
+  </div>
+  <div id="out"><div id="stick">
+    <p id="what"></p>
+    <div class="nums" aria-live="polite">
+      <div><span>Spindle, RPM</span><div class="big" id="rpm"></div></div>
+      <div><span id="fu"></span><div class="big" id="feed"></div></div>
+    </div>
+    <dl class="sub"><div><dt id="su"></dt><dd id="sfm"></dd></div><div><dt id="cu"></dt><dd id="chip"></dd></div><div><dt id="xu"></dt><dd id="xx"></dd></div></dl>
+    <svg id="pic" viewBox="0 0 520 180" role="img" aria-label="Diagram of the cut"></svg>
+    <div id="code"><span id="gc"></span><button id="copy">Copy</button></div>
+    <div id="ins"></div>
+    <ul id="notes"></ul>
+  </div></div>
+</section>
+
+<style>
+.src{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:4px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.src b{font-weight:600}.src small{display:block;font-size:14px;color:var(--mute)}
+.bar{position:relative;height:26px;background:var(--soft)}
+.bar i{position:absolute;top:0;bottom:0;background:var(--blue);min-width:5px}
+.bar u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink)}
+.src>span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.src{grid-template-columns:minmax(0,1fr) auto}.bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band">
+  <h2 id="sh"></h2>
+  <p id="sp"></p>
+  <div id="srcs"></div>
+</section>
+
+<style>
+#chart{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#chart th,#chart td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}
+#chart th:first-child,#chart td:first-child{text-align:left}
+#chart thead th{font-size:14px;vertical-align:bottom}
+#chart button{border:0;background:none;padding:6px 0;text-align:left;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px}
+#chart button::before{content:"";flex:none;width:14px;height:28px;background:var(--c)}
+#chart tr[aria-current] td{background:var(--bg);font-weight:700}
+#q{max-width:340px;margin:16px 0 10px}
+@media(max-width:600px){#chart{font-size:14px}#chart th,#chart td{padding:6px 4px}}
+</style>
+<section class="band tint">
+  <h2 id="ch"></h2>
+  <p class="mute mt">Uses the tool, size and settings above. Pick a material to load it.</p>
+  <input id="q" type="search" placeholder="Find a material or grade" aria-label="Find a material or grade">
+  <div class="scroll"><table id="chart"><thead><tr><th>Material</th><th id="t1"></th><th>RPM</th><th id="t2"></th><th id="t3"></th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<style>
+#types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px 32px;margin-top:22px}
+#types div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px}
+#types svg{width:52px;height:112px}
+#types h3{margin:0 0 4px;font-size:19px}
+#types p{font-size:15.5px}
+</style>
+<section class="band">
+  <h2>Common end mills and where they fit</h2>
+  <div id="types"></div>
+</section>
+
+<section class="band tint" id="face-mills">
+  <h2>Picking a face mill body and insert</h2>
+  <p class="wide">Haas Tooling sizes and limits. Other brands make the same styles under their own names, and an insert only fits the cutter it was made for.</p>
+  <table class="stack"><thead><tr><th>Style</th><th>Good for</th><th>Insert</th><th>Max depth</th></tr></thead><tbody id="fms"></tbody></table>
+  <div class="how">
+    <p><b>2 in.</b> 5 inserts on the octagon body or 4 on the double-sided square. Rated to 6,200 RPM. The easiest on a small spindle.</p>
+    <p><b>2.5 in.</b> 5 inserts on either body, rated to 5,000 RPM. A good middle size for a 40-taper machine.</p>
+    <p><b>3 in.</b> 6 inserts on either body, rated to 4,100 RPM. Covers more per pass but asks for more torque.</p>
+    <p><b>Edge letters.</b> In Kennametal's codes, F is sharp, E is honed, and S is honed with a small land. Go stronger as the cut gets heavier.</p>
+  </div>
+</section>
+
+<section class="band">
+  <h2>How the numbers are worked out</h2>
+  <div class="how">
+    <p><b>Speed.</b> Each chart's range is reduced to its midpoint. Cautious is the lowest midpoint, Start is a third of the way up to the highest, and Push is two thirds. RPM = 3.82 × SFM ÷ diameter.</p>
+    <p><b>Feed.</b> Chip load is the plain average of the charts at your diameter, interpolated between listed sizes. A chart that stops short of your diameter is left out of the feed. The speed setting does not change it, because too light a chip rubs instead of cutting.</p>
+    <p><b>Chip thinning.</b> Below half-diameter width of cut, chip load is divided by 2√(r − r²), where r is width of cut ÷ diameter. At 10% that is a 1.67× feed.</p>
+    <p><b>Tempers.</b> The charts separate aluminum alloys but rarely tempers, so speed and feed follow the alloy. Picking a temper changes the hardness and handling notes, not the numbers.</p>
+    <p><b>Reductions.</b> Full slots run 20% slower. Extra-long end mills run 25% slower. Holes past 2× diameter run 25% slower, or 25% less speed and feed past 5× with coolant through the tool.</p>
+    <p><b>Face mills.</b> Speeds assume about three quarters of the cutter is engaged. RPM never goes past the Haas body limit. Horsepower uses rough values per cubic inch per minute and ignores spindle losses.</p>
+  </div>
+  <p class="warn"><b>These are starting points, not guarantees.</b> The tool maker's data for your exact part number comes first. Rigidity, stickout, runout, workholding and coolant all move the right answer. Prove out a new tool with feed and rapid overrides turned down.</p>
+  <h3 class="srch">Published charts used</h3>
+  <ul id="links"></ul>
+</section>
+</main>
+<div id="mini" aria-hidden="true"><span id="m1"></span><span id="m2"></span></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- DATA: inches. Feeds are typed in ten-thousandths, "lo-hi" or single ---------- */
+const SRC={
+ RL:['RedLine Tools','General carbide end mills p.216, HSS and cobalt end mills p.220, cobalt and HSS drills p.340, carbide drills p.338. Drill tables read from the reprint at jobline.ai','https://redlinetools.com/customer/docs/SKUDocs/General-Purpose-Carbide-Endmills-Speeds-Feeds-p216.pdf'],
+ HV:['Harvey Tool','General machining guidelines for carbide end mills','https://harveytool.com/resources/general-machining-guidelines'],
+ NX:['Nexgen Tooling','Slotting table for carbide end mills','https://www.nexgentooling.com/speeds-and-feeds-calculator/'],
+ UP:['Penn Engineering','University shop chart for carbide and HSS end mills','https://medesign.seas.upenn.edu/index.php/Guides/FeedsAndSpeeds'],
+ MO:['Morse Cutting Tools','HSS and cobalt drill recommendations','https://cuttingtoolsales.com/wp-content/uploads/2015/11/Morse_Drills_Speeds.pdf'],
+ MS:['Accupro, via MSC','Coolant-fed carbide drills. Used for flood only where it is slower than the flood charts','https://www1.mscdirect.com/images/solutions/SolidCarbideDrill.pdf'],
+ TP:['True Precision Machining','A machine shop\'s speed and feed library, with rows for 6061-T6 and 7075-T6/T651','https://www.trueprecisionmachining.com/engineering/calculators/speed-feed/'],
+ NO:['Nox Metals','Supplier roughing guide with rows for 6061-T651, 7075-T651 and 7050-T7451. It does not say where its numbers come from','https://noxmetals.com/blog/aluminum-speeds-feeds-6061-7075-7050'],
+ HM:['Haas HTM end mills','Haas Tooling chart for general carbide end mills in steel, stainless, iron, titanium and superalloys. Range runs from its slotting speed to its side-cutting speed','https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/milling/end_mills/speeds-and-feeds/End%20Mills_03-3136%20to%2003-3155,%20HTM,%20Speeds%20and%20Feeds,%20Inch.pdf'],
+ HA:['Haas HSAM2 end mills','Haas Tooling chart for carbide aluminum end mills. Range runs from slotting to half-width side cutting. Haas says to slow down for harder stock, so it is not used for 7075, 7050 or 2024','https://www.haastooling.com/content/dam/haascnc/ecommerce-assets/linedrawings/milling/end_mills/speeds-and-feeds/03-0564%20to%2003-0587%20end%20mills,%20hsam2,%20speeds%20and%20feeds,%20inch.pdf'],
+ HE:['Haas cobalt end mills','Haas Tooling chart for uncoated cobalt end mills. It assumes a 10% width of cut, so mostly its speeds are used here','https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/milling/end_mills/speeds-and-feeds/Cobalt%20End%20Mill%20Speed%20n%20Feed%20(03-2897%20n%2003-2978%20to%2003-2994).pdf'],
+ HC:['Haas cobalt drills','Haas Tooling chart for its cobalt jobber drill sets','https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/speeds-and-feeds/Cobalt_Jobber_Drill_Sets_Feeds_and_Speeds%20(0003).pdf'],
+ HD:['Haas carbide drills','Haas Tooling chart for general purpose carbide drills','https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/linedrawings/holemaking/carbide_drills/speed-n-feeds/Carbide%20Drills,%20General%20Purpose,%20Speeds%20and%20Feeds,%20Inch.pdf'],
+ HT:['Haas coolant-fed drills','Haas Tooling chart for high-performance carbide drills, 3/16 to 9/32 in. Used for flood only where it is slower than the flood charts','https://www.haascnc.com/content/dam/haascnc/ecommerce-assets/speeds-and-feeds/HCD_TSC_04.pdf'],
+ KH:['Kennametal HARVI I','Chart for coated high-performance end mills, catalog page B173. Rows follow Kennametal\'s own list of grades in each material group','https://ecomm.productivity.com/customer/docs/skudocs/HPHV-Speeds-Feeds-B173.pdf'],
+ KA:['Kennametal KenCut AL','Chart for uncoated aluminum end mills, 2023 inch catalog. Its ranges run up to 6,560 SFM, so only the low end is used, which Kennametal gives for heavy cuts and harder alloys','https://www.productivity.com/wp-content/uploads/2022/08/Kennametal-2023-Solid-Carbide-End-Milling-Inch-Master-Catalog-Interactive.pdf'],
+ KD:['Kennametal B977 drills','Chart for Kenna Universal coolant-through carbide drills, using the slower of its inch tables. Used for flood only where it is slower than the flood charts','https://www.kennametal.com/us/en/products/p.kenna-universal-b977-5-x-d-internal-coolant-whistle-notch-shank.1913769.html'],
+ IA:['ISCAR aluminum end mills','ISCAR aluminum catalog, page 103, roughing table converted from metric. Like Haas, its aluminum group stops at 100 HB, so it is not used for 7075, 7050 or 2024','https://klingseisen.de/wp-content/uploads/2024/02/ALUMINUM_MACHINING_low.pdf'],
+ ID:['ISCAR carbide drills','ISCAR 2022 inch holemaking catalog, solid carbide drills in grade IC908, read from a saved copy of the page. Used for flood only where it is slower than the flood charts','https://www.iscar.com/'],
+ HO:['Haas HOP face mill','Haas Tooling chart for its 45 degree octagon face mill and inserts','https://www.haastooling.com/content/dam/haascnc/ecommerce-assets/speeds-and-feeds/hop_feeds_speeds.pdf'],
+ HP:['Haas HPAL face mill','Haas Tooling chart for its high-positive aluminum cutter, grade HN25A','https://www.haastooling.com/content/dam/haascnc/ecommerce-assets/speeds-and-feeds/High%20Performance%20AL%20Speeds%20and%20Feeds.pdf'],
+ KF:['Kennametal Dodeka 45','Insert guide, speeds by grade and feeds by edge geometry for its 45 degree face mill','https://www.kennametal.com/us/en/products/fam.dodeka-45-.100000620.html'],
+ HB:['Handbook speeds',"Starting speeds credited to Machinery's Handbook, read from jobline.ai. In brass and plastics the HSS speed also counts for cobalt",'https://jobline.ai/tools/drill-speeds-feeds']};
+const G={e:[.125,.25,.375,.5,.625,.75,1],h:[.125,.1875,.25,.375,.5,.625,.75,1],u:[.125,.25,.5],k:[.25,.375,.5,.75],y:[.25,.375,.5,.625,.75],c:[.0469,.0785,.116,.157,.196,.238,.277,.316,.358,.397,.4375,.4688,.5],q:[.125,.1875,.25,.3125,.375,.5,.625,.75],t:[.1875,.2188,.25,.2813],i:[.1575,.258,.3955,.553,.7105],j:[.25,.3125,.4,.5,.63,.79],d:[.125,.25,.375,.5,.75,1],m:[.125,.25,.5,.75,1],a:[.125,.25,.375,.5,.625,.75]};
+const F=(g,s)=>s.split(' ').map((v,i)=>{const p=v.split('-').map(Number);return[G[g][i],(p[0]+(p[1]??p[0]))/2e4]});
+// one chart row: source, uncoated lo/hi, coated lo/hi, feeds
+const R=(k,lo,hi,cl,ch,f)=>({k,u:[lo,hi],c:[cl??lo,ch??hi],f});
+const X=(k,lo,hi,f)=>R(k,lo,hi,null,null,f);
+const eA=F('e','10-15 15-20 20-30 30-40 40-60 60-80 80-100'),eS=F('e','7-15 10-15 15-20 20-25 25-30 30-35 40-50'),
+ eT=F('e','5-10 8-10 10-15 15-20 20-30 30-40 35-45'),eD=F('e','10-15 15-20 20-30 30-40 40-60 80-120 100-120'),eC=F('e','7-15 10-15 15-20 20-25 25-50 50-80 80-100');
+const hS=F('e','10 15 20 25 30 40 60'),hM=F('e','10 15 20 25 30 35 40'),hD=F('e','10 20 30 35 40 45 50'),hA=F('e','10 20 30 40 50 60 80'),hX=F('e','5 7 10 10 12 15 20');
+const vH=F('h','5 5 10 10 10 15 20 40'),vC=F('h','10 10 20 25 30 40 40 50'),vP=F('h','10 20 30 40 60 80 100 150');
+const m1=F('m','40 60 110 130 140'),m2=F('m','30 40 80 100 110'),m3=F('m','20 30 60 70 80');
+const s1=F('a','65 100 125 150 160 180'),s2=F('a','80 125 150 190 200 220'),s3=F('a','30 50 65 70 80 90');
+const d=s=>F('d',s);
+const dAl=d('7-50 40-80 60-110 80-120 90-130 120-140'),dTS=d('7-20 30-40 40-65 60-70 65-75 70-80'),dGI=d('6-30 30-60 40-90 70-100 80-120 90-130');
+const cSS=d('25-45 40-70 55-85 70-100 85-120 100-140');
+// ---- Haas Tooling, chip loads as printed
+const HS=F('y','13-16 18-22 24-31 29-37 34-43'),H9=F('y','10-12 14-17 19-24 23-28 26-33'),HA5=F('y','10-13 14-18 21-26 23-28 25-31'),HM4=F('y','8-10 12-15 17-21 19-24 22-28'),HK=F('y','11-14 15-19 21-26 26-32 30-37'),HTi=F('y','8-10 11-14 15-19 17-21 19-23'),HX=F('y','8 11 15 17 19');
+const HAl=F('e','10 30 45 60 66 75 100'),HCu=F('e','8 20 40 50 55 60 70');
+const cA=F('c','16-31 16-31 24-39 31-47 47-63 47-63 47-71 47-71 63-87 63-87 71-94 71-94 71-94'),cB=F('c','8-20 8-20 8-24 16-31 16-39 16-39 24-47 24-47 31-55 31-55 47-71 47-71 47-71'),cN=F('c','20-35 20-35 28-43 47-63 47-71 47-71 55-79 55-79 63-87 63-87 87-110 87-110 87-110'),cT=F('c','8-20 8-20 8-24 16-31 20-35 20-35 24-39 24-39 28-51 28-51 31-55 31-55 31-55');
+const gA=F('q','24-47 31-55 63-87 71-94 75-106 83-114 98-130 110-150'),gB=F('q','16-39 28-51 47-71 55-79 59-91 67-98 75-106 79-118'),g9=F('q','12-31 20-43 39-63 47-71 51-75 55-79 63-87 67-98'),gK=F('q','31-55 47-71 79-102 87-110 98-130 106-138 122-154 126-165');
+const tS=F('t','47-71 47-71 55-79 55-79'),t4=F('t','28-43 28-43 35-51 35-51'),t3=F('t','31-47 31-47 39-55 39-55'),tA=F('t','79-102 79-102 87-110 87-110'),tT=F('t','24-39 24-39 31-47 31-47');
+// the cobalt end mill chart is for a 10% width of cut; take its built-in chip thinning (1.67x) back out
+const co8=a=>a.map(([x,f])=>[x,f*.6]);
+const n6=F('h','8 12 16 24 33 40 47 60'),n7=F('h','6 9 12 18 24 29 35 45'),hv=F('h','10 20 20 30 40 50 60 70');
+// True Precision scales chip load straight up to 1/2 in, then by diameter to the 0.65 power
+const tp=b=>G.e.map(x=>[x,b*(x<=.5?x/.5:(x/.5)**.65)]);
+const W=(w,r)=>({...r,w}); // which alloy or temper the chart row names
+const cAl=R('RL',150,300,210,420,d('30-55 50-80 65-100 80-120 100-140 120-160'));
+const soft='Soft and gummy, so built-up edge and burrs are the problem. Use sharp, polished flutes and plenty of coolant or air. No chart used here lists this temper.';
+const M=[
+{id:'a6',iso:'N',n:'Aluminum 6061',ex:'6061-T6, 6061-T651, 6061-T4, 6061-O',fl:3,t:'Use 2 or 3 polished flutes. Many AlTiN and TiAlN coatings contain aluminum and can gum up here; bare, ZrN or DLC tools suit it better.',
+ tp:[['T6',95,'Not stress-relieved, so long or thin parts can move as you remove stock.'],['T651',95,'Same hardness as T6, but stretched to relieve stress. Moves less when you hog it out.'],['T4 / T451',65,soft],['O',30,soft]],
+ e:{c:[W('Aluminum alloys',X('RL',500,500,eA)),W('6061-T6 and T651',X('HV',800,1500,hv)),W('6061',X('NX',1440,2160,n6)),W('Aluminum',X('UP',600,600,F('u','10 20 40'))),W('6061-T651',X('NO',800,1000,F('k','20-40 30-50 30-60 40-70'))),W('6061-T6',X('TP',2000,2000,tp(.005)))],
+  h:[W('Aluminum alloys',R('RL',600,800,800,1000,hA)),W('Aluminum',X('UP',300,300,F('u','10 15 20'))),W('6061-T6',X('TP',700,700,tp(.004)))]},
+ d:{h:[W('6061',X('RL',300,300,dAl)),W('6061',X('MO',325,325,m1)),W('6061',X('HB',250,250)),W('6061-T6',X('TP',250,250))],o:[W('6061',X('RL',300,300,dAl)),W('6061',X('MO',325,325,m1))],
+  c:[W('6061',cAl),W('Aluminum alloys',X('MS',700,1000,s2)),W('6061',X('HB',600,600)),W('6061-T6',X('TP',400,400))]}},
+{id:'a75',iso:'N',n:'Aluminum 7075',ex:'7075-T6, 7075-T651, 7075-T73, 7075-T7351, 7075-O',fl:3,t:'Use 2 or 3 polished flutes, bare or with a ZrN or DLC coating.',
+ tp:[['T6',150,'Peak strength and hardness. Not stress-relieved, so watch for movement on thin parts.'],['T651',150,'Peak strength, stretched to relieve stress. The usual plate temper.'],['T73',130,'Overaged, so it is a little softer than T6. The charts give it no separate speed.'],['T7351',130,'Overaged and stretched. A little softer and more stable than T651. The charts give it no separate speed.'],['O',60,soft]],
+ e:{c:[W('Aluminum alloys',X('RL',500,500,eA)),W('7075-T6',X('HV',800,1500,hv)),W('7050, 7075, 7475',X('NX',1280,1920,n7)),W('7075-T651',X('NO',600,900,F('k','20-30 20-40 30-50 30-60'))),W('7075-T6 and T651',X('TP',1500,1500,tp(.005)))],
+  h:[W('Aluminum alloys',R('RL',600,800,800,1000,hA)),W('Aluminum',X('UP',300,300,F('u','10 15 20'))),W('7075-T6 and T651',X('TP',650,650,tp(.004)))]},
+ d:{h:[W('7075',X('RL',300,300,dAl)),W('7075-T6 and T651',X('TP',250,250))],o:[W('7075',X('RL',300,300,dAl))],
+  c:[W('7075',cAl),W('Aluminum alloys',X('MS',700,1000,s2)),W('7075-T6 and T651',X('TP',325,325))]}},
+{id:'a70',iso:'N',n:'Aluminum 7050',ex:'7050-T7451, 7050-T7651',fl:3,t:'Use 2 or 3 polished flutes, bare or with a ZrN or DLC coating.',
+ tp:[['T7451',140,'Overaged and stretched, the usual temper for thick aerospace plate. Heat and part movement in deep pockets are the limits.'],['T7651',150,'Slightly harder and stronger than T7451. The charts give it no separate speed.']],
+ e:{c:[W('Aluminum alloys',X('RL',500,500,eA)),W('7050, 7075, 7475',X('NX',1280,1920,n7)),W('7050-T7451',X('NO',550,850,F('k','20-30 20-40 30-50 30-60')))],
+  h:[W('Aluminum alloys',R('RL',600,800,800,1000,hA)),W('Aluminum',X('UP',300,300,F('u','10 15 20')))]},
+ d:{h:[W('Aluminum alloys',X('RL',300,300,dAl)),W('7075-T6 and T651, borrowed',X('TP',250,250))],o:[W('Aluminum alloys',X('RL',300,300,dAl))],
+  c:[W('Aluminum alloys',cAl),W('Aluminum alloys',X('MS',700,1000,s2)),W('7075-T6 and T651, borrowed',X('TP',325,325))]}},
+{id:'al',iso:'N',n:'Aluminum, other wrought',ex:'2024, 2014, 5052',fl:3,t:'Use 2 or 3 polished flutes. Many AlTiN and TiAlN coatings contain aluminum and can gum up here; bare, ZrN or DLC tools suit it better.',
+ e:{c:[X('RL',500,500,eA),X('HV',800,1500,F('h','10 20 20 30 40 50 60 70')),X('NX',1440,2160,n6),X('UP',600,600,F('u','10 20 40'))],h:[R('RL',600,800,800,1000,hA),X('UP',300,300,F('u','10 15 20'))]},
+ d:{h:[X('RL',300,300,dAl),X('MO',325,325,m1),X('HB',250,250)],o:[X('RL',300,300,dAl),X('MO',325,325,m1)],c:[R('RL',150,300,210,420,d('30-55 50-80 65-100 80-120 100-140 120-160')),X('MS',700,1000,s2),X('HB',600,600)]}},
+{id:'ac',iso:'N',n:'Aluminum, cast high-silicon',ex:'A380, A390, 356',fl:3,t:'Silicon is abrasive. Carbide holds up far better than HSS.',
+ e:{c:[X('RL',450,450,eA),X('HV',500,1000,F('h','10 20 20 30 40 50 60 70'))]},
+ d:{h:[X('RL',60,80,dAl)],o:[X('RL',80,95,dAl)],c:[R('RL',100,200,140,280,d('25-45 40-65 55-85 70-100 90-120 100-140'))]}},
+{id:'lc',iso:'P',n:'Low-carbon steel',ex:'1018, 1020, A36, 12L14',fl:4,
+ e:{c:[R('RL',200,250,280,350,eS),X('HV',100,300,F('h','5 10 15 20 30 40 50 60')),X('UP',250,250,F('u','10 20 30'))],h:[R('RL',150,200,175,250,hS),X('UP',100,100,F('u','5 10 20'))]},
+ d:{h:[X('RL',95,95,d('9-50 60-70 90-100 100-110 110-120 120-130')),X('MO',65,110,m1),X('HB',90,90)],o:[X('RL',95,95,d('9-50 60-70 90-100 100-110 110-120 120-130')),X('MO',65,110,m1)],c:[R('RL',100,175,140,210,d('28-50 50-80 65-95 80-120 100-140 120-160')),X('MS',550,550,s1),X('HB',300,300)]}},
+{id:'as',iso:'P',n:'Alloy steel, annealed',ex:'4140, 4340, 8620, 1045',fl:4,
+ e:{c:[R('RL',200,250,280,350,eS)],h:[R('RL',75,100,100,125,hS)]},
+ d:{h:[X('RL',115,115,d('9-50 60-70 90-120 110-120 110-130 120-140')),X('MO',60,60,m2),X('HB',70,70)],o:[X('RL',115,115,d('9-50 60-70 90-120 110-120 110-130 120-140')),X('MO',60,60,m2)],c:[R('RL',125,175,175,245,d('25-45 45-75 60-90 75-110 95-135 110-150')),X('HB',250,250)]}},
+{id:'ah',iso:'P',n:'Alloy steel, pre-hard',ex:'4140 PH and 4340 at about 32 to 38 HRC',fl:4,t:'Drill numbers borrow the tool steel rows in the charts, the closest match in hardness.',
+ e:{c:[R('RL',125,175,175,245,eT),X('HV',50,250,vH)]},
+ d:{h:[X('MO',35,35,m3)],o:[X('MO',35,35,m3)],c:[R('RL',100,175,140,210,d('15-30 30-50 40-70 50-90 70-110 80-120')),X('MS',225,275,F('a','40 60 80 100'))]}},
+{id:'ts',iso:'P',n:'Tool steel, annealed',ex:'A2, D2, H13, P20, O1',fl:4,
+ e:{c:[R('RL',150,225,210,315,eT),X('HV',100,250,vH)],h:[R('RL',50,75,75,90,hS)]},
+ d:{h:[X('RL',30,65,dTS),X('MO',50,50,m2)],o:[X('RL',33,75,dTS),X('MO',50,50,m2)],c:[R('RL',100,175,140,210,d('15-30 30-50 40-70 50-90 70-110 80-120')),X('MS',175,225,s3)]}},
+{id:'s3',iso:'M',n:'Stainless, austenitic',ex:'304, 316, 321, 347',fl:4,t:'Work-hardens. Keep the tool feeding and never let it dwell.',
+ e:{c:[R('RL',200,250,280,350,eT),X('HV',100,250,F('h','1 2 5 10 15 20 30 40')),X('UP',200,200,F('u','5 10 20'))],h:[R('RL',115,150,120,170,hM),X('UP',80,80,F('u','5 10 20'))]},
+ d:{h:[X('RL',26,26,d('10-30 35-50 50-75 80-90 90-100 100-110')),X('MO',45,45,m3),X('HB',40,40)],o:[X('RL',36,36,d('10-30 35-50 50-75 80-90 90-100 100-110')),X('MO',45,45,m3)],c:[R('RL',100,175,140,210,cSS),X('MS',180,195,s3),X('HB',150,150)]}},
+{id:'s4',iso:'M',n:'Stainless, martensitic',ex:'410, 416, 420, 440',fl:4,t:'416 cuts freely. 420 and 440 want the cautious setting.',
+ e:{c:[R('RL',150,250,210,350,eT),X('HV',100,250,F('h','1 2 5 5 10 10 30 40'))],h:[R('RL',20,50,30,60,hM)]},
+ d:{h:[X('RL',50,50,d('10-24 25-37 40-55 50-60 60-70 70-80')),X('MO',60,60,m1)],o:[X('RL',72,72,d('10-24 25-37 40-55 50-60 60-70 70-80')),X('MO',60,60,m1)],c:[R('RL',100,150,140,210,cSS),X('MS',130,195,s3)]}},
+{id:'ph',iso:'M',n:'Stainless, precipitation hardening',ex:'17-4, 15-5, 13-8',fl:4,t:'Charts mostly assume solution-treated stock. Slow down for H900.',
+ e:{c:[R('RL',150,250,210,350,eT),X('HV',90,250,F('h','5 5 10 10 20 20 40 60'))],h:[R('RL',90,110,100,120,hM)]},
+ d:{h:[X('RL',20,20,d('20-30 30-40 40-50 50-60 60-70 70-80')),X('MO',20,20,m3)],o:[X('RL',30,30,d('20-30 30-40 40-50 50-60 60-70 70-80')),X('MO',20,20,m3)],c:[R('RL',125,175,175,245,cSS),X('MS',130,150,s3)]}},
+{id:'gi',iso:'K',n:'Gray cast iron',ex:'Class 20 to 40, G4000',fl:4,t:'Often cut dry with an air blast. Control the dust.',
+ e:{c:[R('RL',250,350,350,490,eA),X('HV',100,400,F('h','5 10 20 30 40 50 60 80'))],h:[R('RL',90,130,100,150,hA)]},
+ d:{h:[X('RL',80,100,dGI),X('MO',90,105,m1),X('HB',80,80)],o:[X('RL',90,115,dGI),X('MO',90,105,m1)],c:[R('RL',125,250,175,350,d('30-50 50-75 65-95 75-110 90-130 105-150')),X('MS',525,525,s2),X('HB',250,250)]}},
+{id:'di',iso:'K',n:'Ductile cast iron',ex:'60-40-18, 65-45-12, A536',fl:4,
+ e:{c:[R('RL',300,400,420,560,eD),X('HV',80,400,F('h','5 10 15 20 20 30 40 50'))],h:[R('RL',75,100,90,120,hD)]},
+ d:{h:[X('RL',45,45,dTS),X('MO',80,80,m2)],o:[X('RL',55,55,dTS),X('MO',80,80,m2)],c:[R('RL',125,250,175,350,d('27-45 45-70 60-90 70-100 85-120 100-140'))]}},
+{id:'br',iso:'N',n:'Brass and bronze',ex:'360 brass, aluminum bronze, silicon bronze',fl:3,t:'Free-cutting brass takes the top of this range. Aluminum bronze belongs near the bottom.',
+ e:{c:[R('RL',250,350,350,490,eC),X('HV',800,1500,vC),X('UP',300,300,F('u','10 20 30'))],h:[R('RL',300,400,400,500,hD),X('UP',150,150,F('u','10 20 30'))]},
+ d:{h:[X('RL',90,115,d('8-40 35-70 50-75 75-90 80-100 90-110')),X('MO',80,80,m1),X('HB',150,150)],o:[X('RL',90,130,d('8-40 35-70 50-75 75-90 80-100 90-110')),X('MO',80,80,m1),X('HB',150,150)],c:[R('RL',125,300,175,420,d('30-50 45-70 55-85 65-100 80-120 100-140')),X('MS',300,600,s1),X('HB',400,400)]}},
+{id:'cu',iso:'N',n:'Copper',ex:'C101, C110, beryllium copper',fl:3,t:'Gummy. Sharp tools and good chip clearing matter most. Beryllium copper dust is toxic.',
+ e:{c:[R('RL',300,400,420,560,eC),X('HV',700,1000,vC)],h:[R('RL',150,250,200,300,hA)]},
+ d:{h:[X('RL',108,108,d('10-35 38-65 70-90 80-110 100-120 110-130'))],o:[X('RL',125,125,d('10-35 38-65 70-90 80-110 100-120 110-130'))],c:[R('RL',150,300,210,420,d('30-50 40-65 50-80 60-90 75-110 90-130')),X('MS',400,400,s1)]}},
+{id:'mg',iso:'N',n:'Magnesium',ex:'AZ31, AZ91, ZE41',fl:3,t:'Fire hazard. Keep tools sharp and chips thick, clear chips often, avoid water-based coolant unless it is rated for magnesium, and keep a Class D extinguisher at the machine.',
+ e:{c:[X('RL',500,500,eA),X('HV',1000,1000,F('h','10 20 20 30 40 60 80 90'))],h:[R('RL',150,250,200,300,hA)]},
+ d:{h:[X('RL',90,115,d('8-40 35-70 50-75 75-90 100-120 110-130')),X('MO',325,325,m1)],o:[X('RL',90,130,d('8-40 35-70 50-75 75-90 100-120 110-130')),X('MO',325,325,m1)],c:[R('RL',200,500,280,700,d('30-50 45-70 55-85 65-100 80-120 100-140')),X('MS',900,900,s1)]}},
+{id:'ti',iso:'S',n:'Titanium',ex:'6Al-4V, commercially pure',fl:4,t:'Heat stays in the tool. Use plenty of coolant, climb mill, and never dwell.',
+ e:{c:[R('RL',200,300,280,420,eS),X('HV',50,250,F('h','5 5 5 10 10 15 20 40')),X('NX',145,215,[[.25,.0011],[.5,.0023]]),X('UP',150,150,F('u','5 10 15'))],h:[R('RL',70,100,80,120,hS),X('UP',40,40,F('u','5 10 15'))]},
+ d:{h:[X('RL',20,75,d('6-25 20-40 30-55 40-60 45-65 50-70')),X('MO',50,50,m2),X('HB',25,25)],o:[X('RL',35,90,d('6-25 20-40 30-55 40-60 45-65 50-70')),X('MO',50,50,m2)],c:[R('RL',150,200,210,280,d('20-35 35-55 45-70 55-85 70-100 80-120')),X('MS',125,150,F('a','20 30 40 45 50 50')),X('HB',100,100)]}},
+{id:'ni',iso:'S',n:'Nickel superalloy',ex:'Inconel 718 and 625, Hastelloy, Waspaloy',fl:4,t:'Work-hardens badly. Aged 718 belongs on the cautious setting.',
+ e:{c:[R('RL',125,175,175,245,eT),X('HV',40,60,F('h','5 5 10 10 20 25 30 40'))],h:[R('RL',20,30,25,35,hX)]},
+ d:{h:[X('RL',10,20,d('4-13 13-20 20-30 30-35 30-40 35-45')),X('MO',20,20,F('m','10 20 45 60 70'))],o:[X('RL',20,23,d('4-13 13-20 20-30 30-35 30-40 35-45')),X('MO',20,20,F('m','10 20 45 60 70'))],c:[R('RL',100,150,140,210,d('15-25 25-45 35-60 45-75 55-90 65-100')),X('MS',50,80,F('a','20 30 40 50 60 70'))]}},
+{id:'fe',iso:'S',n:'Iron-base superalloy',ex:'A-286, Incoloy 800',fl:4,t:'Work-hardens. Keep a steady chip.',
+ e:{c:[X('HV',50,100,F('h','5 5 10 15 20 25 30 40'))],h:[R('RL',30,40,35,45,hX)]},
+ d:{c:[R('RL',150,200,210,280,d('15-30 30-50 45-65 60-90 70-100 80-120'))]}},
+{id:'co',iso:'S',n:'Cobalt superalloy',ex:'Stellite, L-605, Haynes 25 and 188',fl:4,
+ e:{c:[R('RL',175,225,245,315,eT),X('HV',60,100,F('h','4 5 10 10 10 10 15 20'))],h:[R('RL',25,35,30,40,hX)]},
+ d:{c:[R('RL',80,150,110,210,d('12-25 20-35 30-50 35-60 45-75 50-85'))]}},
+{id:'pl',iso:'O',n:'Plastics',ex:'Acetal, nylon, acrylic, polycarbonate',fl:2,t:'Melting is the limit. If chips weld, raise feed before you drop speed.',
+ e:{c:[X('HV',200,600,vP),X('UP',600,600,F('u','10 30 60'))],h:[X('UP',400,400,F('u','10 15 20'))]},
+ d:{h:[X('MO',175,175,m3),X('HB',300,300)],o:[X('MO',175,175,m3),X('HB',300,300)],c:[X('RL',150,300,d('30-50 40-65 50-80 60-90 75-110 90-130')),X('HB',500,500)]}},
+{id:'cf',iso:'O',n:'Glass and carbon composites',ex:'G-10, FR-4, fiberglass, CFRP',fl:4,t:'Very abrasive. Diamond-coated or PCD tools last much longer. Capture the dust and back up the exit side.',
+ e:{c:[R('RL',250,1000,350,1400,eA)]},
+ d:{h:[X('RL',100,125,d('40-60 30-50 40-60 50-70 60-80 70-90')),X('MO',175,175,m3)],o:[X('RL',125,175,d('40-60 30-50 40-60 50-70 60-80 70-90')),X('MO',175,175,m3)],c:[R('RL',150,300,210,420,d('30-50 40-65 50-80 60-90 75-110 90-130'))]}}
+];
+// ---- Kennametal, chip loads as printed. Keys are Kennametal's material groups
+const kg=(g,o)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,F(g,v)]));
+const kh=kg('h',{P0:'9 13 18 27 34 39 44 49',P3:'7 11 15 23 29 34 39 45',P4:'7 10 14 20 26 30 34 39',P5:'6 9 12 18 23 27 31 36',S2:'4 6 8 12 15 18 21 24',S4:'5 8 11 17 21 25 28 33'});
+const ka=kg('h',{N1:'11 17 23 34 45 56 68 90',N2:'9 14 18 27 36 45 54 72',N4:'8 12 16 24 32 39 47 63',N5:'10 15 20 30 41 51 61 81'});
+const kd=kg('q',{P0:'20-40 30-50 40-70 40-90 50-100 60-120 70-140 90-180',P3:'30-60 40-70 50-90 60-110 80-130 90-150 100-190 130-230',P4:'20-60 30-70 50-90 60-110 70-130 80-150 90-190 110-230',P5:'20-50 30-60 40-70 50-90 60-100 70-110 90-140 100-170',M1:'20-30 20-40 30-40 40-50 40-60 50-60 60-70 60-80',K1:'40-90 50-90 60-120 80-150 90-170 100-190 120-240 150-290',K2:'40-70 50-80 60-100 80-120 90-140 100-160 120-190 150-240',N1:'30-60 40-60 50-80 60-90 80-110 90-130 110-160 130-190',N2:'30-60 40-80 50-90 60-110 80-130 90-140 110-170 130-210',S1:'10-30 20-40 20-40 30-50 40-60 40-60 50-70 60-80',S4:'10-20 10-20 20-30 20-40 20-40 30-50 30-50 40-60'});
+// ---- ISCAR, ranges as printed
+const iA=F('j','8-16 8-16 12-20 12-20 12-28 12-28'),iv=kg('i',{A:'40-70 60-100 80-120 80-140 100-160',C:'40-80 60-110 80-140 80-150 100-170',M:'20-40 20-60 20-70 30-80 40-80',G:'60-100 80-140 100-180 120-200 140-220',D:'50-80 60-100 80-140 100-160 120-180',N:'40-100 60-140 100-180 120-200 140-220',B:'30-70 50-100 80-140 100-180 120-200',S:'10-30 20-40 20-50 30-60 30-70'});
+// ---- Face mills, 2 to 3 in. [source, SFM low, high, general feed, light feed, row, dry speeds?]
+const flat=f=>f?[[1.5,f],[4,f]]:null;
+const fm=(k,lo,hi,f,l,w,dry)=>({...X(k,lo,hi,flat(f)),l:flat(l),w,dry});
+const FM={
+a6:[fm('HO',3214,3214,.0084,.0067,'HN25, wrought aluminum, hardened'),fm('HP',3936,3936,.012,null,'HN25A, 2024 and 6061'),fm('KF',3115,3890,.008,.003,'KC410M, group N2: 2024, 6061, 7075')],
+a75:[fm('HO',3214,3214,.0084,.0067,'HN25, wrought aluminum, hardened'),fm('HP',3300,3300,.010,null,'HN25A, 7075'),fm('KF',3115,3890,.008,.003,'KC410M, group N2: 2024, 6061, 7075')],
+a70:[fm('HO',3214,3214,.0084,.0067,'HN25, wrought aluminum, hardened'),fm('KF',3575,4380,.008,.003,'KC410M, group N1: 7050, 2017')],
+al:[fm('HO',3214,3214,.0084,.0067,'HN25, wrought aluminum, hardened'),fm('HP',3936,3936,.012,null,'HN25A, 2024 and 6061'),fm('KF',3115,3890,.008,.003,'KC410M, group N2: 2024, 6061, 7075')],
+ac:[fm('HO',1148,1427,.0084,.0067,'HN25, cast aluminum to 12% silicon'),fm('KF',3115,3890,.008,.003,'KC410M, cast aluminum')],
+mg:[fm('KF',3115,3890,.008,.003,'KC410M, group N2: includes magnesium')],
+br:[fm('HO',558,558,.0075,.006,'HN25, brass')],cu:[fm('HO',1017,1017,.0075,.006,'HN25, copper and lead-free bronze')],
+lc:[fm('HO',656,804,.0098,.0079,'HP30, HMP20, HMP35, 125 to 190 HB'),fm('KF',1065,1295,.010,.003,'KC522M, low-carbon steel',1)],
+as:[fm('HO',541,689,.0092,.0073,'HP30, HMP20, HMP35, 180 to 275 HB'),fm('KF',625,900,.010,.003,'KCPM40, under 330 HB',1)],
+ah:[fm('HO',426,525,.0092,.0073,'HP30, HMP20, HMP35, 300 to 350 HB'),fm('KF',525,805,.010,.003,'KCPM40, 35 to 48 HRC',1)],
+ts:[fm('HO',377,410,.0087,.0069,'HP30, HMP20, HMP35, 200 HB'),fm('KF',625,900,.010,.003,'KCPM40, under 330 HB',1)],
+s3:[fm('HO',410,426,.0069,.0055,'HMP20 and HMP35, austenitic'),fm('KF',560,950,.008,.003,'KCSM40, 304 and 316',1)],
+s4:[fm('HO',328,410,.0069,.0055,'HMP20 and HMP35, 200 to 240 HB'),fm('KF',525,675,.010,.003,'KCPM40, 400 series and PH',1)],
+ph:[fm('KF',525,675,.010,.003,'KCPM40, 400 series and PH, under 35 HRC',1)],
+gi:[fm('HO',525,886,.0108,.0087,'HK25, 180 to 260 HB'),fm('KF',920,1410,.010,.003,'KCK20B, gray iron',1)],
+di:[fm('HO',410,607,.0098,.0079,'HK25, 160 to 250 HB'),fm('KF',720,1085,.010,.003,'KCK20B, ductile iron',1)],
+ti:[fm('KF',150,295,.008,.003,'KCSM40, includes 6Al-4V')],ni:[fm('KF',115,245,.008,.003,'KCSM40, nickel alloys')],co:[fm('KF',100,215,.008,.003,'KCSM40, cobalt alloys')],fe:[fm('KF',100,195,.008,.003,'KCSM40, includes A-286')]};
+for(const k in FM)M.find(m=>m.id==k).f={m:FM[k]};
+// insert advice: [what to look for, Haas, Kennametal light / general / heavy, ISCAR]
+const INS={
+N:['Polished and very sharp, with a high-positive edge. Uncoated, or with a coating made for aluminum. Inserts meant for steel tend to smear it.','HN25 in the HOP cutter, or HN25A in the HPAL','KC410M with the sharp .F..LDJ edge for every cut','IC08 or IC28, uncoated'],
+P:['A PVD or CVD coated insert with a honed edge. Move to a stronger edge for scale, interruptions or heavy cuts.','HP30, HMP20 or HMP35',{lc:'KC522M: .E..LD light, .E..GP general. KC725M .S..HD heavy',x:'KCPK30 .E..LD light, KCPM40 .E..GP general, KCPK30 .S..HD heavy'},'IC808 for speed, IC830 for toughness'],
+M:['A tough PVD-coated insert with a positive, fairly sharp edge. A dull or heavy edge work-hardens the surface.','HMP20 or HMP35',{s3:'KC522M .E..LD light, KCSM40 .E..GM general, KCSM40 .S..HD heavy',x:'KC725M .E..LD light, KCPM40 .E..GP general, KCPM40 .S..HD heavy'},'IC830'],
+K:['A wear-resistant grade made for iron, with a strong edge. Usually run dry.','HK25 first. HMP20 also covers it','KCK20B .E..LD light, KCK20B .E..LP general, KCK15 .S..HD heavy','IC810'],
+S:['A tough PVD-coated insert with a sharp, honed positive edge, plenty of coolant and no dwelling.','The HOP chart has no row for these alloys',{fe:'KC725M .E..LD light, KCSM40 .E..GM general, KC725M .S..HD heavy',co:'KC725M .E..LD light, KCSM40 .E..GM general, KC725M .S..HD heavy',x:'KCSM40 for every cut: .E..LD light, .E..GM general, .S..HD heavy'},'IC830 or IC808']};
+const bodyMax=D=>D<=2.05?6200:D<=2.55?5000:4100, teeth=D=>D<=2.55?5:6;
+const HPU={N:.33,P:1.1,M:1.2,K:.8,S:1.5}; // rough hp per cubic inch per minute
+// Haas, ISCAR and Kennametal rows: [material, list, source, SFM low, SFM high, feeds, what the Haas row names]
+const HW='Wrought aluminum to 100 HB';
+[['a6','ec','HA',2000,3000,HAl,'Wrought aluminum'],
+['a6','ec','IA',2297,2493,iA,'Wrought aluminum, slot to 40% width'],['ac','ec','IA',1312,1804,iA,'Cast aluminum, slot to 40% width'],['br','ec','IA',1640,1706,iA,'Copper alloys and brass'],['cu','ec','IA',1148,1181,iA,'Electrolytic copper'],['cf','ec','IA',1148,1181,iA,'Thermosets and fiber plastics'],
+['lc','dc','ID',260,390,iv.A,'Non-alloy steel, 125 to 190 HB'],['as','dc','ID',160,300,iv.A,'Low-alloy steel, 275 HB'],['ah','dc','ID',160,260,iv.A,'Low-alloy steel, 300 to 350 HB'],['ts','dc','ID',200,260,iv.C,'High-alloy steel, 200 HB'],['s3','dc','ID',80,220,iv.M,'Austenitic and duplex stainless'],['s4','dc','ID',80,260,iv.M,'Martensitic stainless, 200 to 240 HB'],['gi','dc','ID',250,340,iv.G,'Gray iron, 180 to 260 HB'],['di','dc','ID',210,260,iv.D,'Ductile iron, 250 HB'],['a6','dc','ID',230,980,iv.N,HW],['a75','dc','ID',230,980,iv.N,HW],['a70','dc','ID',230,980,iv.N,HW],['al','dc','ID',230,980,iv.N,HW],['ac','dc','ID',230,660,iv.N,'Cast aluminum to 12% silicon'],['br','dc','ID',230,980,iv.B,'Brass'],['ni','dc','ID',50,110,iv.S,'Nickel and cobalt alloys'],['co','dc','ID',50,110,iv.S,'Nickel and cobalt alloys'],['fe','dc','ID',50,110,iv.S,'Iron-base superalloys'],
+['a6','ec','KA',1640,1640,ka.N2,'Group N2: 2024, 6061, 7075, low end'],['a75','ec','KA',1640,1640,ka.N2,'Group N2: 2024, 6061, 7075, low end'],['a70','ec','KA',1640,1640,ka.N1,'Group N1: 7050, 2017, low end'],['al','ec','KA',1640,1640,ka.N2,'Group N2: 2024, 6061, 7075, low end'],['ac','ec','KA',1640,1640,ka.N2,'Low and high silicon aluminum, low end'],['mg','ec','KA',1640,1640,ka.N2,'Group N2: includes magnesium, low end'],['br','ec','KA',1310,1310,ka.N4,'Copper and brass, low end'],['cu','ec','KA',1310,1310,ka.N4,'Copper and brass, low end'],['pl','ec','KA',820,820,ka.N5,'Nylon, plastics, fiberglass, low end'],
+['lc','ec','KH',490,660,kh.P0,'Low-carbon steel, under 125 HB'],['as','ec','KH',390,520,kh.P3,'Alloy and tool steel, under 330 HB'],['ts','ec','KH',390,520,kh.P3,'Alloy and tool steel, under 330 HB'],['ah','ec','KH',300,490,kh.P4,'Alloy and tool steel, 35 to 48 HRC'],['s3','ec','KH',200,380,kh.P5,'304 at the top, 316 and 321 at the bottom'],['s4','ec','KH',200,330,kh.P5,'400 series and PH, under 35 HRC'],['ph','ec','KH',200,330,kh.P5,'400 series and PH, under 35 HRC'],
+['gi','ec','KH',390,490,kh.P0,'Gray iron'],['di','ec','KH',360,460,kh.P3,'Ductile iron, up to 260 HB'],['ti','ec','KH',160,200,kh.S4,'Titanium, includes 6Al-4V'],['ni','ec','KH',80,130,kh.S2,'Nickel alloys, 30% width'],['co','ec','KH',80,130,kh.S2,'Cobalt alloys, 30% width'],['fe','ec','KH',160,300,kh.P3,'Iron-base alloys, includes A-286, 30% width'],
+['a6','dc','KD',300,890,kd.N2,'Group N2: 2024, 6061, 7075'],['a75','dc','KD',300,890,kd.N2,'Group N2: 2024, 6061, 7075'],['a70','dc','KD',300,890,kd.N1,'Group N1: 7050, 2017'],['al','dc','KD',300,890,kd.N2,'Group N2: 2024, 6061, 7075'],['ac','dc','KD',300,890,kd.N2,'Low-silicon aluminum'],['mg','dc','KD',300,890,kd.N2,'Group N2: includes magnesium'],['br','dc','KD',300,890,kd.N2,'Copper and brass'],['cu','dc','KD',300,890,kd.N2,'Copper and brass'],
+['lc','dc','KD',230,380,kd.P0,'Low-carbon steel, under 125 HB'],['as','dc','KD',160,300,kd.P3,'Alloy and tool steel, under 330 HB'],['ts','dc','KD',160,300,kd.P3,'Alloy and tool steel, under 330 HB'],['ah','dc','KD',160,330,kd.P4,'Alloy and tool steel, 35 to 48 HRC'],['s3','dc','KD',100,200,kd.M1,'304, 316, 321, 347'],['s4','dc','KD',130,230,kd.P5,'400 series and PH, under 35 HRC'],['ph','dc','KD',130,230,kd.P5,'400 series and PH, under 35 HRC'],
+['gi','dc','KD',260,520,kd.K1,'Gray iron'],['di','dc','KD',260,430,kd.K2,'Ductile iron, up to 260 HB'],['ti','dc','KD',70,130,kd.S4,'Titanium, includes 6Al-4V'],['ni','dc','KD',50,110,kd.S1,'Nickel alloys'],['co','dc','KD',30,100,kd.S1,'Cobalt alloys'],['fe','dc','KD',30,100,kd.S1,'Iron-base alloys, includes A-286'],['ac','ec','HA',600,800,HAl,'Cast aluminum'],['br','ec','HA',880,1150,HCu,'Copper alloys, bronze, brass'],['cu','ec','HA',880,1150,HCu,'Copper alloys, bronze, brass'],
+['lc','ec','HM',275,500,HS,'Non-alloy steel, 125 to 270 HB'],['as','ec','HM',275,500,HS,'Low-alloy steel, 180 to 275 HB'],['ah','ec','HM',275,400,H9,'Low-alloy steel, 300 to 350 HB'],['ts','ec','HM',230,450,HS,'Tool steel, 200 HB'],
+['s3','ec','HM',250,300,HA5,'Austenitic and PH stainless, 250 HB'],['ph','ec','HM',250,300,HA5,'Austenitic and PH stainless, 250 HB'],['s4','ec','HM',225,250,HM4,'Martensitic stainless, 200 to 240 HB'],
+['gi','ec','HM',260,370,HK,'Gray iron, 180 to 260 HB'],['di','ec','HM',260,370,HK,'Ductile iron, 160 to 250 HB'],['ti','ec','HM',160,160,HTi,'Titanium alloys'],
+['ni','ec','HM',64,90,HX,'Superalloys, 200 to 350 HB'],['fe','ec','HM',64,90,HX,'Superalloys, 200 to 350 HB'],['co','ec','HM',64,90,HX,'Superalloys, 200 to 350 HB'],
+['a6','eh','HE',305,365,null,HW],['a75','eh','HE',305,365,null,HW],['a70','eh','HE',305,365,null,HW],['al','eh','HE',305,365,null,HW],['ac','eh','HE',305,365,co8([[.25,.0008],[.375,.0019],[.5,.0022],[.75,.0029],[1,.0035]]),'Cast aluminum'],
+['lc','eh','HE',90,125,null,'Non-alloy steel, 125 to 190 HB'],['as','eh','HE',75,105,null,'Low-alloy steel, 180 to 275 HB'],['ah','eh','HE',45,50,co8([[.25,.0006],[.375,.0017],[.5,.0019],[.75,.003],[1,.003]]),'Low-alloy steel, 300 to 350 HB'],['ts','eh','HE',90,105,null,'Tool steel, 200 HB'],
+['a6','do','HC',214,214,cN,HW],['a75','do','HC',214,214,cN,HW],['a70','do','HC',214,214,cN,HW],['al','do','HC',214,214,cN,HW],['ac','do','HC',165,165,cN,'Cast aluminum to 12% silicon'],
+['lc','do','HC',115,132,cA,'Non-alloy steel, 125 to 190 HB'],['as','do','HC',99,115,cA,'Low-alloy steel, 180 to 275 HB'],['ah','do','HC',99,99,cB,'Low-alloy steel, 300 HB'],['ts','do','HC',66,66,cA,'Tool steel, 200 HB'],
+['s3','do','HC',49,49,cB,'Austenitic stainless'],['s4','do','HC',66,82,cA,'Martensitic stainless, 200 to 240 HB'],['gi','do','HC',115,132,cA,'Gray iron, 180 to 260 HB'],['di','do','HC',132,132,cA,'Ductile iron, ferritic, 160 HB'],['ti','do','HC',66,66,cT,'Pure titanium only'],['cf','do','HC',99,99,cA,'Fiber-reinforced plastic'],
+['lc','dc','HD',329,329,gA,'Non-alloy steel, 190 HB'],['as','dc','HD',263,329,gA,'Low-alloy steel, 180 to 275 HB'],['ah','dc','HD',132,263,g9,'Low-alloy steel, 300 to 350 HB'],['ts','dc','HD',230,230,gB,'Tool steel, 200 HB'],['s4','dc','HD',148,230,gB,'Martensitic stainless, 200 to 240 HB'],['gi','dc','HD',263,329,gK,'Gray iron, 180 to 260 HB'],['di','dc','HD',230,329,gA,'Ductile iron, 160 to 250 HB'],
+['a6','dc','HT',659,659,tA,HW],['a75','dc','HT',659,659,tA,HW],['a70','dc','HT',659,659,tA,HW],['al','dc','HT',659,659,tA,HW],['ac','dc','HT',494,593,tA,'Cast aluminum'],['lc','dc','HT',329,329,tS,'Non-alloy steel, 190 HB'],['as','dc','HT',230,329,tS,'Low-alloy steel, 180 to 275 HB'],
+['s3','dc','HT',198,198,t3,'Austenitic stainless'],['s4','dc','HT',132,165,t4,'Martensitic stainless, 200 to 240 HB'],['ti','dc','HT',132,132,tT,'Alpha-beta titanium, hardened']
+].forEach(([m,l,k,lo,hi,f,w])=>((M.find(x=>x.id==m)[l[0]])[l[1]]??=[]).push(W(w,{...X(k,lo,hi,f)})));
+const ISO={P:['#1c65a6','#fff'],M:['#f4c41c','#17150a'],K:['#b72a26','#fff'],N:['#20733d','#fff'],S:['#9c4f0c','#fff'],O:['#4c555d','#fff']};
+const TOOLS=[['ec','Carbide end mill'],['eh','HSS or cobalt end mill'],['dh','HSS drill'],['do','Cobalt drill'],['dc','Carbide drill'],['fm','Face mill, 2 to 3 in']];
+const NUM='.228 .221 .213 .209 .2055 .204 .201 .199 .196 .1935 .191 .189 .185 .182 .18 .177 .173 .1695 .166 .161 .159 .157 .154 .152 .1495 .147 .144 .1405 .136 .1285 .12 .116 .113 .111 .11 .1065 .104 .1015 .0995 .098 .096 .0935 .089 .086 .082 .081 .0785 .076 .073 .07 .067 .0635 .0595 .055 .052 .0465 .043 .042 .041 .04'.split(' ').map(Number);
+const LET='.234 .238 .242 .246 .25 .257 .261 .266 .272 .277 .281 .29 .295 .302 .316 .323 .332 .339 .348 .358 .368 .377 .386 .397 .404 .413'.split(' ').map(Number);
+
+/* ---------- MATH ---------- */
+function parseD(s,metric){
+ s=String(s).trim().toLowerCase().replace(/["”]|in(ch)?$/g,'').trim();let m;
+ if(m=s.match(/^(?:#|no\.? ?)(\d+)$/))return NUM[m[1]-1]||NaN;
+ if(/^[a-z]$/.test(s))return LET[s.charCodeAt(0)-97];
+ if(m=s.match(/^(\d*\.?\d+) ?mm$/))return m[1]/25.4;
+ if(m=s.match(/^(?:(\d+)[ -])?(\d+)\/(\d+)$/))return +(m[1]||0)+m[2]/m[3];
+ if(/^\d*\.?\d+$/.test(s)||/^\d+\.$/.test(s))return metric?s/25.4:+s;
+ return NaN}
+function at(f,D){
+ if(D<=f[0][0])return f[0][1]*D/f[0][0];
+ for(let i=1;i<f.length;i++)if(D<=f[i][0]){const[a,b]=[f[i-1],f[i]];return a[1]+(b[1]-a[1])*(D-a[0])/(b[0]-a[0])}
+ return f[f.length-1][1]}
+const mid=r=>(r[0]+r[1])/2;
+function calc(m,S,D){
+ const face=S.tool=='fm',mill=face||S.tool[0]=='e',thru=S.tool=='dc'&&S.tsc=='y',coated=S.coat=='y';
+ let rows=(m[S.tool[0]]||{})[S.tool[1]]||[],note=[];
+ // A coolant-through chart joins the flood charts only when it is the slower one.
+ if(S.tool=='dc'&&!thru){const tk=x=>['MS','HT','KD','ID'].includes(x.k),fl=rows.filter(x=>!tk(x)),cap=Math.min(...fl.map(x=>mid(coated?x.c:x.u)));rows=rows.filter(x=>!tk(x)||mid(x.u)<=cap)}
+ if(!rows.length)return null;
+ if(face)rows=rows.map(r=>{const q=r.dry&&S.wet=='y'?.8:1;return{...r,u:r.u.map(x=>x*q),c:r.u.map(x=>x*q),f:S.fcut=='l'?r.l:r.f}});
+ const v=rows.map(r=>({k:r.k,w:r.w,r:coated?r.c:r.u})),ms=v.map(x=>mid(x.r)),lo=Math.min(...ms),hi=Math.max(...ms);
+ const base=lo+(hi-lo)*{c:0,s:1/3,p:2/3}[S.pace];
+ let sfm=S.osfm||base,fa=rows.filter(r=>r.f),fc=fa.filter(r=>r.f[r.f.length-1][0]>=D),ft=fc.length?fc:fa,chip=S.ofd||ft.reduce((a,r)=>a+at(r.f,D),0)/ft.length,Deff=D,thin=1;
+ if(face){
+  if(S.wet=='y'&&rows.some(r=>r.dry))note.push('Kennametal gives dry speeds for this material. They are cut 20% here for coolant, as it advises.');
+ }else if(mill){
+  if(!S.osfm&&S.cut==100)sfm*=.8;
+  if(!S.osfm&&S.long=='y'){sfm*=.75;note.push('Long reach: speed cut 25%. If it chatters or deflects, cut the chip load too.')}
+  const r=S.cut/100;if(r<.5){thin=1/(2*Math.sqrt(r-r*r));chip*=thin;note.push(`Feed raised ${thin.toFixed(2)}× for chip thinning at ${S.cut}% width of cut.${S.cut==5?' For a finish pass, back it off if the surface looks rough.':''}`)}
+  if(S.shape=='b'&&S.ap>0&&S.ap<D/2){Deff=2*Math.sqrt(S.ap*(D-S.ap));note.push(`Ball end: RPM uses the ${(Deff*(S.unit=='m'?25.4:1)).toFixed(S.unit=='m'?2:3)} ${S.unit=='m'?'mm':'in'} effective diameter at this depth.`)}
+ }else{
+  if(thru){if(S.dep>5){if(!S.osfm)sfm*=.75;if(!S.ofd)chip*=.75;note.push('Past 5× diameter: speed and feed cut 25%.')}}
+  else if(S.dep>2){if(!S.osfm)sfm*=.75;note.push('Past 2× diameter: speed cut 25%.')}
+  if(S.dep>4&&!thru)note.push('Plan on pecking to clear chips at this depth.');
+ }
+ let want=sfm*12/Math.PI/Deff,rpm=want;
+ const lim=face?Math.min(S.max,bodyMax(D)):S.max;
+ if(want>lim){rpm=lim;note.unshift(lim<S.max?`Held to ${lim.toLocaleString('en-US')} RPM, the most Haas rates its cutter bodies for at this size. Check the limit marked on yours.`:`Spindle-limited. The chart speed needs ${Math.round(want).toLocaleString('en-US')} RPM, so feed is matched to your ${(+S.max).toLocaleString('en-US')} max.`)}
+ rpm=Math.floor(rpm/(rpm>=1000?10:5))*(rpm>=1000?10:5)||Math.max(1,Math.floor(rpm));
+ const z=mill?+S.fl:1;
+ const top=Math.max(...ft.map(r=>r.f[r.f.length-1][0])),bot=Math.min(...ft.map(r=>r.f[0][0]));
+ if(!S.ofd&&D>top)note.push(`Larger than the charts go (${top} in). Chip load is held at that size.`);
+ if(!S.ofd&&D<bot)note.push(`Smaller than the charts go (${bot} in). Chip load is scaled down with diameter.`);
+ if(face){const hp=.75*D*.1*rpm*chip*z*HPU[m.iso];note.push(`A pass ${S.unit=='m'?'2.5 mm':'.100 in'} deep and 75% wide takes very roughly ${hp<10?hp.toFixed(1):Math.round(hp)} hp at the cutter. Go shallower if your spindle can't pull that.`)}
+ return{rpm,ipm:rpm*chip*z,sfm:rpm*Deff*Math.PI/12,chip,v,lo,hi,base,note,mill,z}}
+
+/* ---------- STATE ---------- */
+const KEY='feeds-speeds-v1';
+const S={mat:'a6',temper:'T6',tool:'ec',dia:'1/2',fl:3,flset:false,dep:2,max:10000,cut:50,pace:'s',coat:'y',tsc:'n',shape:'s',ap:'',long:'n',wet:'y',fcut:'g',osfm:'',ofd:'',unit:'i',odia:'',q:''};
+const cur=()=>M.find(m=>m.id==S.mat)||M[0];
+function view(){const k=S.unit=='m'?1/25.4:1,num=(x,f)=>{const n=parseFloat(x);return n>0?n*f:0};
+ return{...S,max:+S.max>0?+S.max:10000,dep:+S.dep>0?+S.dep:1,ap:S.unit=='m'&&!/[a-z]/i.test(S.ap)?num(S.ap,k):parseD(S.ap,S.unit=='m')||0,osfm:num(S.osfm,S.unit=='m'?3.28084:1),ofd:num(S.ofd,k)}}
+function seg(id,opts,key,after){
+ $(id).innerHTML=opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${String(S[key])==String(v)}">${t}</button>`).join('');
+ $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;after&&after();draw()}}
+const mark=(id,key)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==String(S[key])));
+const fmt=(n,p)=>n.toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p});
+const chipT=(c,met)=>met?(c*25.4).toFixed(3):c.toFixed(4).replace(/^0/,'');
+const feedT=(f,met)=>met?fmt(f*25.4,0):fmt(f,f<100?1:0);
+function sizes(){const met=S.unit=='m';
+ seg('sizes',(S.tool=='fm'?met?['50mm','63mm','80mm']:['2','2.5','3']:met?['3mm','4mm','6mm','8mm','10mm','12mm','16mm','20mm','25mm']:['1/8','3/16','1/4','5/16','3/8','1/2','5/8','3/4','1']).map(x=>[x,x]),'dia',()=>{$('dia').value=S.dia;if(S.tool=='fm')S.flset=false})}
+
+function picture(o,V){
+ const h='stroke="currentColor" fill="none" stroke-width="3"';let g='';
+ if(o.mill){const R=62,cx=260,cy=90,face=S.tool=='fm',cut=face?75:S.cut,w=cut/100*2*R,yT=cy+R-w;
+  // top view: stock below the cutter path, cutter feeding right
+  g+=`<path d="M${cx} ${yT}H500V176H20V${cy+R}H${cx}Z" fill="var(--iso)"/>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--head)" stroke="#fff" stroke-width="3"/>`;
+  for(let i=0;i<o.z;i++){const a=360/o.z*i;g+=face?`<path transform="rotate(${a} ${cx} ${cy})" d="M${cx-9} ${cy-R+22}V${cy-R+5}L${cx-4} ${cy-R-1}H${cx+4}L${cx+9} ${cy-R+5}V${cy-R+22}Z" fill="#fff"/>`:`<path transform="rotate(${a} ${cx} ${cy})" d="M${cx} ${cy}Q${cx+22} ${cy-34} ${cx} ${cy-R}L${cx+17} ${cy-R+3}Q${cx+36} ${cy-26} ${cx+10} ${cy}Z" fill="#fff"/>`}
+  g+=`<circle cx="${cx}" cy="${cy}" r="13" fill="#fff"/><path d="M345 14H440M428 5l12 9-12 9" ${h}/><text x="345" y="40" fill="currentColor" font-size="17" font-weight="600">Feed</text>`;
+  g+=`<path d="M60 ${yT}V${cy+R}M50 ${yT}h20M50 ${cy+R}h20" ${h}/><text x="80" y="${Math.min(cy+R-w/2+6,144)}" fill="currentColor" font-size="17" font-weight="600">${cut}% width</text>`;
+ }else{const w=44,dep=Math.min(V.dep,8),L=Math.max(18,dep/8*120),x=238,y=44;
+  g+=`<path d="M20 ${y}H${x}V${y+L}L${x+w/2} ${y+L+12}L${x+w} ${y+L}V${y}H500V${Math.min(178,y+L+34)}H20Z" fill="var(--iso)"/>`;
+  g+=`<path d="M${x+3} 0V${y+L-1}L${x+w/2} ${y+L+9}L${x+w-3} ${y+L-1}V0Z" fill="#fff" stroke="var(--head)" stroke-width="2.5"/>`;
+  for(let i=y+L-14;i>-30;i-=30)g+=`<path d="M${x+3} ${i}Q${x+w/2} ${i-4} ${x+w-3} ${i-24}V${i-15}Q${x+w/2} ${i+6} ${x+3} ${i+10}Z" fill="var(--head)"/>`;
+  g+=`<path d="M320 ${y}V${y+L}M310 ${y}h20M310 ${y+L}h20" stroke="var(--on)" fill="none" stroke-width="3"/><text x="340" y="${y+L/2+6}" fill="var(--on)" font-size="17" font-weight="600">${V.dep}× diameter deep</text>`;
+ }
+ $('pic').innerHTML=g}
+
+function draw(){
+ const m=cur(),V=view(),met=S.unit=='m',D=parseD(S.dia,met),ok=S.tool=='fm'?D>=1.9&&D<=3.2:D>=.01&&D<=3,face=S.tool=='fm',mill=face||S.tool[0]=='e';
+ if(!S.flset){S.fl=face&&D?teeth(D):m.fl;$('fl').value=S.fl;V.fl=S.fl}
+ for(const[i,k]of[['unit','unit'],['tool','tool'],['cut','cut'],['pace','pace'],['coat','coat'],['tsc','tsc'],['shape','shape'],['long','long'],['wet','wet'],['fcut','fcut'],['sizes','dia']])mark(i,k);
+ const [bg,on]=ISO[m.iso];document.documentElement.style.setProperty('--iso',bg);document.documentElement.style.setProperty('--on',on);
+ const T0=m.tp&&(m.tp.find(t=>t[0]==S.temper)||m.tp[0]);S.temper=T0?T0[0]:'';
+ $('temperw').hidden=!T0;if(T0&&$('temper').dataset.m!=m.id){$('temper').dataset.m=m.id;seg('temper',m.tp.map(t=>[t[0],t[0]]),'temper')}if(T0)mark('temper','temper');
+ const name=T0?m.n+'-'+T0[0].split(' ')[0]:m.n;
+ $('ex').textContent=T0?`Typical hardness ${T0[1]} HB (Brinell)`:m.ex;
+ for(const[i,s]of[['flw',mill],['woc',mill&&!face],['shapew',mill&&!face],['longw',mill&&!face],['apw',mill&&!face&&S.shape=='b'],['depw',!mill],['tscw',S.tool=='dc'],['coatw',mill&&!face||S.tool=='dc'],['wetw',face],['fcutw',face],['ins',face]])$(i).hidden=!s,$(i).style.display=s?'':'none';
+ $('osl').textContent="Maker's speed, "+(met?'m/min':'SFM');$('ofl').textContent=(mill?"Maker's chip load, ":"Maker's feed/rev, ")+(met?'mm':'in');$('apl').textContent='Ball depth of cut, '+(met?'mm':'in');
+ $('err').textContent=ok?'':face?'Face mill data covers 2 to 3 inches, or 50 to 80 mm.':'Enter a diameter from .010 to 3 inches, such as 1/2 or 12mm.';
+ $('diah').textContent=face?'Pick 2, 2.5 or 3 in, or type a size between 50 and 80 mm.':'Type 1/2, .375, 12mm, #7 or a letter size such as F.';
+ $('fllab').textContent=face?'Inserts in the cutter':'Flutes';
+ if(face){const I=INS[m.iso];$('ins').innerHTML=I?`<h3>Insert to use</h3><p>${I[0]}</p><dl>${[['Haas',I[1]],['Kennametal',typeof I[2]=='string'?I[2]:I[2][m.id]||I[2].x],['ISCAR',I[3]]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`:'';if(!I)$('ins').style.display='none'}
+ $('su').textContent=met?'Surface, m/min':'Surface, SFM';$('cu').textContent=(mill?'Per tooth, ':'Per rev, ')+(met?'mm':'in');$('xu').textContent=mill?(met?'Per rev, mm':'Per rev, in'):'Tip angle';$('fu').textContent=met?'Feed, mm/min':'Feed, in/min';
+ const tn=face?'Face mill':TOOLS.find(t=>t[0]==S.tool)[1],lab=/^\d*\.?\d+$/.test(S.dia.trim())?S.dia.trim()+(met?' mm':' in'):S.dia.trim().replace(/^[a-z]$/,c=>c.toUpperCase())+(/\d\/\d+$/.test(S.dia)?' in':'');
+ $('what').textContent=(ok?lab+' ':'')+(mill?S.fl+(face?'-insert ':'-flute '):'')+tn.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())+' in '+name.replace(/^./,c=>c.toLowerCase());
+ const o=ok?calc(m,V,D):null;
+ const sfmT=x=>fmt(met?x*.3048:x,0);
+ if(o){
+  $('rpm').textContent=fmt(o.rpm,0);$('feed').textContent=feedT(o.ipm,met);$('sfm').textContent=sfmT(o.sfm);$('chip').textContent=chipT(o.chip,met);
+  $('xx').textContent=mill?chipT(o.chip*o.z,met):(['s3','ph','ti','ni','fe','co','ah','ts'].includes(m.id)?'135–140°':'118–135°');
+  $('gc').textContent=`S${o.rpm} F${met?Math.round(o.ipm*25.4):o.ipm.toFixed(1)}`;$('copy').disabled=false;
+  const N=[...o.note];if(o.hi/o.lo>=2&&!V.osfm)N.push('The charts differ by '+(o.hi/o.lo).toFixed(1)+'× here. Check the bars below before you push it.');if(o.v.length==1&&!V.osfm)N.push('Only one chart covers this pairing, so there is nothing to check it against. Start cautiously.');if(T0)N.push(T0[2]);if(m.t&&(mill&&!face||!m.t.startsWith('Use 2 or 3')))N.push(m.t);
+  $('notes').innerHTML=N.map(x=>`<li>${esc(x)}</li>`).join('');picture(o,V);$('pic').style.display='';
+  $('m1').textContent=fmt(o.rpm,0)+' RPM';$('m2').textContent=feedT(o.ipm,met)+(met?' mm/min':' in/min');
+ }else{
+  for(const i of['rpm','feed','sfm','chip','xx'])$(i).textContent='–';$('gc').textContent='No number';$('copy').disabled=true;$('pic').style.display='none';
+  $('m1').textContent='No number';$('m2').textContent='';
+  $('notes').innerHTML=ok?`<li>None of the charts used here give a dependable number for this pairing. ${face?'The insert charts used here do not cover it.':mill?'Use a carbide end mill.':'Use a carbide drill.'}</li>`:'';
+ }
+ // sources
+ const any=calc(m,V,ok?D:.5);
+ if(any){const mx=Math.max(...any.v.map(x=>x.r[1]),any.base)*1.05,u=met?'m/min':'SFM',b=V.osfm||any.base;
+  $('sh').textContent=any.v.length>1?`${any.v.length} charts, ${sfmT(any.lo)} to ${sfmT(any.hi)} ${u}`:`One chart covers this: ${sfmT(any.lo)} ${u}`;
+  $('sp').textContent=`Published surface speeds for ${tn.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())}s in ${name.replace(/^./,c=>c.toLowerCase())}. The small print shows what each chart's own row names. The upright line marks the ${V.osfm?"maker's speed you entered":'speed picked'}, ${sfmT(b)} ${u}, before any slotting, reach or depth reduction.`;
+  $('srcs').innerHTML=any.v.map(x=>`<div class="src"><span><b>${SRC[x.k][0]}</b>${x.w?`<small>${x.w}</small>`:''}</span><div class="bar"><i data-css="left:${x.r[0]==x.r[1]?`calc(${x.r[0]/mx*100}% - 3px)`:x.r[0]/mx*100+'%'};width:${(x.r[1]-x.r[0])/mx*100}%"></i><u data-css="left:${Math.min(b/mx*100,100)}%"></u></div><span>${x.r[0]==x.r[1]?sfmT(x.r[0]):sfmT(x.r[0])+'–'+sfmT(x.r[1])}</span></div>`).join('')
+ }else{$('sh').textContent='No chart for this pairing';$('sp').textContent=face?'The insert charts used here do not cover this material.':'Try carbide for this material.';$('srcs').innerHTML=''}
+ // chart
+ $('ch').textContent=ok?`Every material for a ${lab} ${tn.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())}`:'Every material for this tool';
+ $('t1').textContent=met?'m/min':'SFM';$('t2').textContent=mill?(met?'mm/tooth':'in/tooth'):(met?'mm/rev':'in/rev');$('t3').textContent=met?'mm/min':'in/min';
+ const q=S.q.trim().toLowerCase();
+ const list=M.filter(x=>!q||(x.n+' '+x.ex).toLowerCase().includes(q));
+ $('chart').tBodies[0].innerHTML=list.map(x=>{const c=ok?calc(x,{...V,osfm:0,ofd:0,fl:S.flset||face?S.fl:x.fl},D):null;
+  return`<tr${x.id==m.id?' aria-current="true"':''}><td><button type="button" data-m="${x.id}" data-css="--c:${ISO[x.iso][0]}">${x.n}</button></td>`+(c?`<td>${sfmT(c.sfm)}</td><td>${fmt(c.rpm,0)}</td><td>${chipT(c.chip,met)}</td><td>${feedT(c.ipm,met)}</td>`:'<td colspan="4">No dependable chart</td>')+'</tr>'}).join('')||'<tr><td colspan="5">No material matches that.</td></tr>';
+ document.querySelectorAll('[data-css]').forEach(e=>e.style.cssText=e.dataset.css);
+ try{localStorage.setItem(KEY,JSON.stringify({...S,q:''}))}catch(e){}
+}
+
+/* ---------- END MILL GUIDE ---------- */
+const body=(tip,ex='')=>`<svg viewBox="0 0 52 112" aria-hidden="true"><path d="M13 0H39V44H13Z" fill="var(--mute)"/><path d="${tip}" fill="var(--ink)"/>${ex||[52,70,88].map(y=>`<path d="M12 ${y+10}L40 ${y-6}V${y}L12 ${y+16}Z" fill="var(--bg)"/>`).join('')}</svg>`;
+const T=[
+['Square end',body('M12 44H40V110H12Z'),'The default for slots, pockets and walls with sharp floors. The corners chip first, so pick a radius when the print allows one.'],
+['Corner radius',body('M12 44H40V102Q40 110 32 110H20Q12 110 12 102Z'),'The same work with a stronger corner. A good first choice for roughing steel, stainless and titanium.'],
+['Ball nose',body('M12 44H40V96A14 14 0 0 1 12 96Z'),'3D surfacing and fillets. At shallow depths it cuts on a much smaller diameter, so set the ball shape above and enter the depth.'],
+['Rougher',body('M12 44H40L37 50 40 56 37 62 40 68 37 74 40 80 37 86 40 92 37 98 40 104V110H12L15 104 12 98 15 92 12 86 15 80 12 74 15 68 12 62 15 56 12 50Z'),'Serrated edges break chips and lower cutting force. Leaves a rough wall, so plan a finish pass.'],
+['Variable helix, 5 to 7 flutes',body('M12 44H40V110H12Z',[48,58,69,79,92].map((y,i)=>`<path d="M12 ${y+12}L40 ${y-(i%2?2:8)}V${y+(i%2?1:-5)}L12 ${y+15}Z" fill="var(--bg)"/>`).join('')),'Uneven flutes fight chatter. Made for light stepovers at full flute depth in steel, stainless and titanium.'],
+['High-helix, 2 or 3 flutes',body('M12 44H40V110H12Z',[56,86].map(y=>`<path d="M12 ${y+18}L40 ${y-12}V${y}L12 ${y+28}Z" fill="var(--bg)"/>`).join('')),'Deep polished flutes for aluminum, brass and plastics, where clearing chips sets the pace.'],
+['High-feed',body('M12 44H40V104L34 110H18L12 104Z'),'A shallow lead angle thins the chip at very small depths. The chip loads here do not apply; use the maker\'s feed.'],
+['Chamfer',body('M12 44H40V84L27 110H25L12 84Z',' '),'Edge breaks and countersinks. Work the RPM from the diameter where it touches the part, not the shank size.']];
+
+const FMS=[['45° octagon, positive (HOP)','Everyday facing in steel, stainless, iron and aluminum. Cuts freely on light machines.','8 edges, single-sided','.138 in'],
+['45° square, double-sided (HSNP)','Heavier facing in steel, stainless and iron. Needs a stiffer setup.','8 edges, extra thick, wiper flat','.275 in'],
+['90° shoulder (HS6NP, HRNP)','Facing up to a wall, or facing thin parts that a 45° cutter would push down.','6 edges on the HS6NP','.303 in, HRNP .571 in'],
+['90° high-positive (HPAL)','Aluminum only, at high speed.','Polished, very sharp','.67 in'],
+['High-feed (HSHF)','Removing stock fast at tiny depths in steel and stainless. Use its own chart, since its feeds are several times higher than these.','4 edges','.071 in']];
+
+/* ---------- START ---------- */
+function start(d){
+ let L={};try{L=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ for(const o of[L,d||{}])for(const k in S)if(k in o&&typeof o[k]!='object')S[k]=o[k];
+ if(!TOOLS.some(t=>t[0]==S.tool))S.tool='ec';
+ S.dia=String(S.dia);S.odia=String(S.odia);S.q=String(S.q);S.ap=String(S.ap);
+ const GN={P:'Steel',M:'Stainless steel',K:'Cast iron',N:'Nonferrous',S:'Titanium and superalloys',O:'Plastics and composites'};
+ $('mat').innerHTML=Object.keys(GN).map(g=>`<optgroup label="${GN[g]}">${M.filter(m=>m.iso==g).map(m=>`<option value="${m.id}">${m.n}</option>`).join('')}</optgroup>`).join('');
+ $('fl').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option>${n}</option>`).join('');
+ seg('unit',[['i','Inch'],['m','Metric']],'unit',()=>{S.osfm=S.ofd=S.ap='';for(const i of['osfm','ofd','ap'])$(i).value='';
+  const D=parseD(S.dia,S.unit!='m');if(D>0&&/^[\d.]+$/.test(S.dia.trim())){S.dia=S.unit=='m'?+(D*25.4).toFixed(2)+'mm':String(+D.toFixed(4));$('dia').value=S.dia}sizes()});
+ seg('tool',TOOLS,'tool',()=>{const f=S.tool=='fm',D=parseD(S.dia,S.unit=='m');S.flset=false;if(f&&!(D>=1.9&&D<=3.2)){S.odia=S.dia;S.dia=S.unit=='m'?'50mm':'2'}else if(!f&&D>=1.9)S.dia=S.odia&&parseD(S.odia,S.unit=='m')<1.9?S.odia:S.unit=='m'?'12mm':'1/2';$('dia').value=S.dia;sizes();S.osfm=S.ofd='';$('osfm').value=$('ofd').value=''});
+ seg('cut',[[100,'Full slot'],[50,'50%'],[25,'25%'],[10,'10%'],[5,'5% finish']],'cut');
+ seg('pace',[['c','Cautious'],['s','Start'],['p','Push']],'pace');
+ seg('coat',[['y','Coated'],['n','Uncoated']],'coat');seg('tsc',[['n','Flood'],['y','Through the tool']],'tsc');
+ seg('shape',[['s','Square or radius'],['b','Ball']],'shape');seg('long',[['n','Standard'],['y','Extra long']],'long');seg('wet',[['y','Flood'],['n','Dry or air']],'wet');seg('fcut',[['g','General'],['l','Light finish']],'fcut');sizes();
+ for(const i of['mat','dia','fl','dep','max','ap','osfm','ofd','q']){$(i).value=S[i];$(i).addEventListener('input',()=>{S[i]=$(i).value;if(i=='fl')S.flset=true;if(i=='mat')S.flset=false;draw()})}
+ $('chart').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mat=b.dataset.m;S.flset=false;const nt=cur().tp?.find(t=>t[0].split(' / ').some(x=>S.q.trim().toUpperCase().endsWith('-'+x)));if(nt)S.temper=nt[0];$('mat').value=S.mat;draw();$('app').scrollIntoView({block:'start'})};
+ $('copy').onclick=async()=>{let t='Copied';try{await navigator.clipboard.writeText($('gc').textContent)}catch(e){t='Select it'}$('copy').textContent=t;setTimeout(()=>$('copy').textContent='Copy',1500)};
+ $('types').innerHTML=T.map(t=>`<div>${t[1]}<section><h3>${t[0]}</h3><p>${t[2]}</p></section></div>`).join('');
+ $('fms').innerHTML=FMS.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('');
+ $('links').innerHTML=Object.values(SRC).map(s=>`<li><a href="${s[2]}">${s[0]}</a>. ${s[1]}.</li>`).join('');
+ draw()}
+start();
+}
+</script>
+</body>
+</html>
