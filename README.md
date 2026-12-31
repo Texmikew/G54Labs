@@ -12,4 +12,4 @@ This is the portfolio site of Mike Watkins, a software engineer turned manufactu
 - An autonomous drone project, with code and pictures for each phase
 - Projects, experience and certifications
 
-The site is four HTML pages with no build step. The only JavaScript library is `xlsx.bundle.js` (xlsx-js-style, Apache 2.0), which loads when someone exports to Excel. Open `index.html` in a browser to run it. The 3D view needs WebGL and falls back to a top view without it.
+The site is four HTML pages with no build step. The only JavaScript library is `xlsx.bundle.js` (xlsx-js-style, Apache 2.0), which loads when someone exports to Excel. Open `index.html` in a browser to run it. The pages are dark charcoal with blue and gold accents, and an open project shows on a light sheet. The 3D view needs WebGL and falls back to a top view without it.
