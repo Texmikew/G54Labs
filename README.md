@@ -9,7 +9,7 @@ This is the portfolio site of Mike Watkins, a software engineer turned manufactu
 - CNC Runtime Analysis, which turns machine run logs into cycle times and a schedule (`cnc-runtime.html`)
 - GD&T inspection tools for holes, surfaces and bench setups (`gdt-tools.html`)
 - A two-page GD&T quick reference card (PDF)
-- An autonomous drone project, with code and pictures for each phase
+- An autonomous drone project, with real code for the parts that work in simulation
 - ATLAS, a voice assistant for Windows, with screenshots and code samples
 - Projects, experience and certifications
 
